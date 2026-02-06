@@ -405,7 +405,7 @@ function PartRow({
 			<span className='text-xs font-bold opacity-70 w-16'>{label}</span>
 			<span className='font-medium truncate flex-1 text-right'>{part.name}</span>
 			{part.isFake && <span className='ml-2 text-[10px] text-red-400'>COUNTERFEIT</span>}
-			{isLowStock && <span className='ml-2 text-[10px] font-bold text-orange-400'>STOCK ERR</span>}
+			{isLowStock && <span className='ml-2 text-[10px] font-bold text-orange-400'>LOW STOCK</span>}
 		</div>
 	)
 }
