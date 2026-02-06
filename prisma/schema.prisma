@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Part {
+  id        String   @id @default(cuid())
+  name      String
+  type      String   // "BLADE", "RATCHET", "BIT", "ASSIST_BLADE"
+  isFake    Boolean  @default(false)
+  image     String?  // Optional image URL/path
+  quantity  Int      @default(0)
+  
+  // Specific to type=BLADE
+  isCX      Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Usage in Free Builds
+  freeBuildBlades       FreeBuild[] @relation("FreeBuildBlade")
+  freeBuildRatchets     FreeBuild[] @relation("FreeBuildRatchet")
+  freeBuildBits         FreeBuild[] @relation("FreeBuildBit")
+  freeBuildAssistBlades FreeBuild[] @relation("FreeBuildAssistBlade")
+
+  // Usage in Tournament Decks
+  deckBuildBlades       DeckBuild[] @relation("DeckBuildBlade")
+  deckBuildRatchets     DeckBuild[] @relation("DeckBuildRatchet")
+  deckBuildBits         DeckBuild[] @relation("DeckBuildBit")
+  deckBuildAssistBlades DeckBuild[] @relation("DeckBuildAssistBlade")
+}
+
+model FreeBuild {
+  id String @id @default(cuid())
+  name String
+
+  bladeId String?
+  blade   Part?   @relation("FreeBuildBlade", fields: [bladeId], references: [id], onDelete: SetNull)
+
+  ratchetId String?
+  ratchet   Part?   @relation("FreeBuildRatchet", fields: [ratchetId], references: [id], onDelete: SetNull)
+
+  bitId String?
+  bit   Part?   @relation("FreeBuildBit", fields: [bitId], references: [id], onDelete: SetNull)
+
+  assistBladeId String?
+  assistBlade   Part?   @relation("FreeBuildAssistBlade", fields: [assistBladeId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Deck {
+  id String @id @default(cuid())
+  name String
+  
+  builds DeckBuild[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DeckBuild {
+  id String @id @default(cuid())
+  
+  deckId String
+  deck   Deck   @relation(fields: [deckId], references: [id], onDelete: Cascade)
+
+  // In a deck, we only allow ORIGINAL parts (isFake: false) - enforced by application logic
+  bladeId String?
+  blade   Part?   @relation("DeckBuildBlade", fields: [bladeId], references: [id], onDelete: SetNull)
+
+  ratchetId String?
+  ratchet   Part?   @relation("DeckBuildRatchet", fields: [ratchetId], references: [id], onDelete: SetNull)
+
+  bitId String?
+  bit   Part?   @relation("DeckBuildBit", fields: [bitId], references: [id], onDelete: SetNull)
+
+  assistBladeId String?
+  assistBlade   Part?   @relation("DeckBuildAssistBlade", fields: [assistBladeId], references: [id], onDelete: SetNull)
+}
