@@ -12,6 +12,7 @@ type PartWithCounts = Prisma.PartGetPayload<{
 				freeBuildRatchets: true
 				freeBuildBits: true
 				freeBuildAssistBlades: true
+				freeBuildLockChips: true
 			}
 		}
 	}
@@ -32,6 +33,7 @@ export async function getParts(): Promise<PartWithUsage[]> {
 					freeBuildRatchets: true,
 					freeBuildBits: true,
 					freeBuildAssistBlades: true,
+					freeBuildLockChips: true,
 				},
 			},
 		},
@@ -41,7 +43,11 @@ export async function getParts(): Promise<PartWithUsage[]> {
 	// Map to flatten used count
 	return parts.map(p => {
 		const used =
-			p._count.freeBuildBlades + p._count.freeBuildRatchets + p._count.freeBuildBits + p._count.freeBuildAssistBlades
+			p._count.freeBuildBlades +
+			p._count.freeBuildRatchets +
+			p._count.freeBuildBits +
+			p._count.freeBuildAssistBlades +
+			p._count.freeBuildLockChips
 		// destructure to remove _count from result
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		const {_count, ...rest} = p
@@ -148,6 +154,7 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 					freeBuildRatchets: true,
 					freeBuildBits: true,
 					freeBuildAssistBlades: true,
+					freeBuildLockChips: true,
 				},
 			},
 		},
@@ -170,6 +177,7 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 						freeBuildRatchets: true,
 						freeBuildBits: true,
 						freeBuildAssistBlades: true,
+						freeBuildLockChips: true,
 					},
 				},
 			},
@@ -182,6 +190,7 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 		fake._count.freeBuildBlades +
 		fake._count.freeBuildRatchets +
 		fake._count.freeBuildBits +
+		fake._count.freeBuildLockChips +
 		fake._count.freeBuildAssistBlades
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -206,6 +215,7 @@ export async function getFreeBuilds() {
 			ratchet: true,
 			bit: true,
 			assistBlade: true,
+			lockChip: true,
 		},
 		orderBy: {createdAt: 'desc'},
 	})
@@ -218,6 +228,7 @@ export async function createFreeBuild(data: {
 	ratchetId?: string | null
 	bitId?: string | null
 	assistBladeId?: string | null
+	lockChipId?: string | null
 }) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const createData: any = {
@@ -228,6 +239,7 @@ export async function createFreeBuild(data: {
 	if (data.ratchetId) createData.ratchet = {connect: {id: data.ratchetId}}
 	if (data.bitId) createData.bit = {connect: {id: data.bitId}}
 	if (data.assistBladeId) createData.assistBlade = {connect: {id: data.assistBladeId}}
+	if (data.lockChipId) createData.lockChip = {connect: {id: data.lockChipId}}
 
 	await prisma.freeBuild.create({
 		data: createData,
@@ -243,6 +255,7 @@ export async function updateFreeBuild(
 		ratchetId?: string | null
 		bitId?: string | null
 		assistBladeId?: string | null
+		lockChipId?: string | null
 	},
 ) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -255,6 +268,8 @@ export async function updateFreeBuild(
 	if (data.bitId !== undefined) updateData.bit = data.bitId ? {connect: {id: data.bitId}} : {disconnect: true}
 	if (data.assistBladeId !== undefined)
 		updateData.assistBlade = data.assistBladeId ? {connect: {id: data.assistBladeId}} : {disconnect: true}
+	if (data.lockChipId !== undefined)
+		updateData.lockChip = data.lockChipId ? {connect: {id: data.lockChipId}} : {disconnect: true}
 
 	await prisma.freeBuild.update({
 		where: {id},
@@ -277,6 +292,7 @@ export async function getDecks() {
 					ratchet: true,
 					bit: true,
 					assistBlade: true,
+					lockChip: true,
 				},
 			},
 		},
@@ -290,6 +306,7 @@ export async function getDecks() {
 					ratchet: true
 					bit: true
 					assistBlade: true
+					lockChip: true
 				}
 			}
 		}
@@ -303,6 +320,7 @@ export async function saveDeck(
 		ratchetId?: string | null
 		bitId?: string | null
 		assistBladeId?: string | null
+		lockChipId?: string | null
 	}>,
 ) {
 	await prisma.deck.create({
@@ -314,6 +332,7 @@ export async function saveDeck(
 					ratchetId: b.ratchetId,
 					bitId: b.bitId,
 					assistBladeId: b.assistBladeId,
+					lockChipId: b.lockChipId,
 				})),
 			},
 		},
@@ -331,6 +350,7 @@ export async function updateDeck(
 			ratchetId?: string | null
 			bitId?: string | null
 			assistBladeId?: string | null
+			lockChipId?: string | null
 		}>
 	},
 ) {
@@ -353,6 +373,7 @@ export async function updateDeck(
 					if (build.ratchetId !== undefined) updateData.ratchetId = build.ratchetId
 					if (build.bitId !== undefined) updateData.bitId = build.bitId
 					if (build.assistBladeId !== undefined) updateData.assistBladeId = build.assistBladeId
+					if (build.lockChipId !== undefined) updateData.lockChipId = build.lockChipId
 
 					await tx.deckBuild.update({
 						where: {id: build.id},

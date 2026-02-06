@@ -32,11 +32,19 @@ function getBuildStatus(build: FreeBuildWithRelations, usageMap?: Map<string, nu
 	checkStock(build.bit, 'Bit')
 
 	if (build.blade?.isCX && !build.assistBlade) missingParts.push('Assist Blade (required for CX)')
+	if (build.blade?.isCX && !build.lockChip) missingParts.push('Lock Chip (required for CX)')
 
 	if (build.assistBlade) {
 		const usedAll = usageMap ? usageMap.get(build.assistBlade.id) || 0 : 1
 		if (build.assistBlade.quantity < usedAll || build.assistBlade.quantity <= 0) {
 			lowStockParts.push(`Assist (${build.assistBlade.quantity} owned, ${usedAll} used in total)`)
+		}
+	}
+
+	if (build.lockChip) {
+		const usedAll = usageMap ? usageMap.get(build.lockChip.id) || 0 : 1
+		if (build.lockChip.quantity < usedAll || build.lockChip.quantity <= 0) {
+			lowStockParts.push(`Lock Chip (${build.lockChip.quantity} owned, ${usedAll} used in total)`)
 		}
 	}
 
@@ -59,6 +67,7 @@ function calculateGlobalUsage(builds: FreeBuildWithRelations[]) {
 		add(b.ratchet?.id)
 		add(b.bit?.id)
 		add(b.assistBlade?.id)
+		add(b.lockChip?.id)
 	})
 	return usage
 }
@@ -72,6 +81,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 		ratchet?: PartWithUsage | null
 		bit?: PartWithUsage | null
 		assistBlade?: PartWithUsage | null
+		lockChip?: PartWithUsage | null
 	}>({name: ''})
 
 	const globalUsage = calculateGlobalUsage(builds)
@@ -86,6 +96,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 			ratchet: build.ratchet as PartWithUsage | null,
 			bit: build.bit as PartWithUsage | null,
 			assistBlade: build.assistBlade as PartWithUsage | null,
+			lockChip: build.lockChip as PartWithUsage | null,
 		})
 	}
 
@@ -94,15 +105,21 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 
 		// Logic for CX
 		if (pickingSlot === 'BLADE') {
-			// If switching from CX to non-CX, clear Assist Blade
-			if (!part.isCX && newBuild.assistBlade) {
-				setNewBuild(prev => ({...prev, blade: part, assistBlade: null}))
+			// If switching from CX to non-CX, clear Assist Blade and LockChip
+			if (!part.isCX) {
+				if (newBuild.assistBlade || newBuild.lockChip) {
+					setNewBuild(prev => ({...prev, blade: part, assistBlade: null, lockChip: null}))
+				} else {
+					setNewBuild(prev => ({...prev, blade: part}))
+				}
 			} else {
+				// CX blade selected
 				setNewBuild(prev => ({...prev, blade: part}))
 			}
 		} else if (pickingSlot === 'RATCHET') setNewBuild(prev => ({...prev, ratchet: part}))
 		else if (pickingSlot === 'BIT') setNewBuild(prev => ({...prev, bit: part}))
 		else if (pickingSlot === 'ASSIST_BLADE') setNewBuild(prev => ({...prev, assistBlade: part}))
+		else if (pickingSlot === 'LOCK_CHIP') setNewBuild(prev => ({...prev, lockChip: part}))
 
 		setPickingSlot(null)
 	}
@@ -119,6 +136,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 				ratchetId: newBuild.ratchet?.id || null,
 				bitId: newBuild.bit?.id || null,
 				assistBladeId: newBuild.assistBlade?.id || null,
+				lockChipId: newBuild.lockChip?.id || null,
 			})
 			setEditingId(null)
 		} else {
@@ -129,6 +147,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 				ratchetId: newBuild.ratchet?.id,
 				bitId: newBuild.bit?.id,
 				assistBladeId: newBuild.assistBlade?.id,
+				lockChipId: newBuild.lockChip?.id,
 			})
 		}
 
@@ -224,6 +243,20 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 								/>
 								{!canAddAssist && <div className='text-xs text-center text-slate-500 mt-1'>Requires CX Blade</div>}
 							</div>
+
+							{/* Lock Chip Slot */}
+							<div className={`transition-opacity ${canAddAssist ? 'opacity-100' : 'opacity-30 grayscale'}`}>
+								<BuildSlot
+									label='Lock Chip'
+									part={newBuild.lockChip}
+									icon={<Hexagon size={16} />}
+									onClick={() => canAddAssist && setPickingSlot('LOCK_CHIP')}
+									onRemove={() => setNewBuild(prev => ({...prev, lockChip: null}))}
+									isEmpty={!canAddAssist}
+									color='text-yellow-400'
+								/>
+								{!canAddAssist && <div className='text-xs text-center text-slate-500 mt-1'>Requires CX Blade</div>}
+							</div>
 						</div>
 
 						<div className='flex justify-end'>
@@ -279,6 +312,9 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 									<PartRow label='Bit' part={build.bit} usageMap={globalUsage} />
 									{build.assistBlade && (
 										<PartRow label='Assist' part={build.assistBlade} usageMap={globalUsage} highlight />
+									)}
+									{build.lockChip && (
+										<PartRow label='Lock Chip' part={build.lockChip} usageMap={globalUsage} highlight />
 									)}
 								</div>
 

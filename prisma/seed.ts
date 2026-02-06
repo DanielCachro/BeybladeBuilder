@@ -37,7 +37,7 @@ async function main() {
 		} else if (rawType === 'Cx Assist Blade') {
 			type = 'ASSIST_BLADE'
 		} else if (rawType === 'Cx Lock Chip') {
-			continue
+			type = 'LOCK_CHIP'
 		} else {
 			if (rawType.includes('Blade')) {
 				type = 'BLADE'

@@ -29,12 +29,14 @@ model Part {
   freeBuildRatchets     FreeBuild[] @relation("FreeBuildRatchet")
   freeBuildBits         FreeBuild[] @relation("FreeBuildBit")
   freeBuildAssistBlades FreeBuild[] @relation("FreeBuildAssistBlade")
+  freeBuildLockChips    FreeBuild[] @relation("FreeBuildLockChip")
 
   // Usage in Tournament Decks
   deckBuildBlades       DeckBuild[] @relation("DeckBuildBlade")
   deckBuildRatchets     DeckBuild[] @relation("DeckBuildRatchet")
   deckBuildBits         DeckBuild[] @relation("DeckBuildBit")
   deckBuildAssistBlades DeckBuild[] @relation("DeckBuildAssistBlade")
+  deckBuildLockChips    DeckBuild[] @relation("DeckBuildLockChip")
 }
 
 model FreeBuild {
@@ -52,6 +54,9 @@ model FreeBuild {
 
   assistBladeId String?
   assistBlade   Part?   @relation("FreeBuildAssistBlade", fields: [assistBladeId], references: [id], onDelete: SetNull)
+
+  lockChipId    String?
+  lockChip      Part?   @relation("FreeBuildLockChip", fields: [lockChipId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -85,4 +90,7 @@ model DeckBuild {
 
   assistBladeId String?
   assistBlade   Part?   @relation("DeckBuildAssistBlade", fields: [assistBladeId], references: [id], onDelete: SetNull)
+
+  lockChipId    String?
+  lockChip      Part?   @relation("DeckBuildLockChip", fields: [lockChipId], references: [id], onDelete: SetNull)
 }

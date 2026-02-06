@@ -43,6 +43,15 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 		}
 	}
 
+	if (build.blade?.isCX && !build.lockChip) missingParts.push('Lock Chip')
+	// Lock Chip check
+	if (build.lockChip) {
+		const usedInDeck = usageMap ? usageMap.get(build.lockChip.id) || 0 : 1
+		if (build.lockChip.quantity < usedInDeck || build.lockChip.quantity <= 0) {
+			lowStockParts.push(`Lock Chip (${build.lockChip.quantity} owned, ${usedInDeck} used)`)
+		}
+	}
+
 	return {
 		isValid: missingParts.length === 0 && lowStockParts.length === 0,
 		isIncomplete: missingParts.length > 0,
@@ -62,6 +71,7 @@ function calculateDeckUsage(builds: DeckWithRelations['builds']) {
 		add(b.ratchet?.id)
 		add(b.bit?.id)
 		add(b.assistBlade?.id)
+		add(b.lockChip?.id)
 	})
 	return usage
 }
@@ -80,6 +90,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			ratchet?: PartWithUsage | null
 			bit?: PartWithUsage | null
 			assistBlade?: PartWithUsage | null
+			lockChip?: PartWithUsage | null
 		}>
 	>([{}, {}, {}]) // Start with 3 empty slots
 
@@ -95,6 +106,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 				ratchet: b.ratchet as PartWithUsage | null,
 				bit: b.bit as PartWithUsage | null,
 				assistBlade: b.assistBlade as PartWithUsage | null,
+				lockChip: b.lockChip as PartWithUsage | null,
 			})),
 		)
 	}
@@ -116,8 +128,9 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 		const currentBuild = newBuilds[buildIndex]
 
 		if (partType === 'BLADE') {
-			if (!part.isCX && currentBuild.assistBlade) {
+			if (!part.isCX) {
 				currentBuild.assistBlade = null // Clear assist if incompatible
+				currentBuild.lockChip = null // Clear lock chip if incompatible
 			}
 			currentBuild.blade = part
 		} else if (partType === 'RATCHET') {
@@ -126,6 +139,8 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			currentBuild.bit = part
 		} else if (partType === 'ASSIST_BLADE') {
 			currentBuild.assistBlade = part
+		} else if (partType === 'LOCK_CHIP') {
+			currentBuild.lockChip = part
 		}
 
 		setCurrentBuilds(newBuilds)
@@ -143,6 +158,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			if (b.ratchet?.id === part.id) usedInDeck++
 			if (b.bit?.id === part.id) usedInDeck++
 			if (b.assistBlade?.id === part.id) usedInDeck++
+			if (b.lockChip?.id === part.id) usedInDeck++
 		})
 
 		return part.quantity - usedInDeck
@@ -158,6 +174,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			ratchetId: b.ratchet?.id || null,
 			bitId: b.bit?.id || null,
 			assistBladeId: b.assistBlade?.id || null,
+			lockChipId: b.lockChip?.id || null,
 		}))
 
 		if (editingId) {
@@ -269,17 +286,32 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 											}}
 										/>
 										{build.blade?.isCX && (
-											<DeckSlot
-												label='Assist'
-												part={build.assistBlade}
-												onClick={() => setActiveSlot({buildIndex: idx, partType: 'ASSIST_BLADE'})}
-												onRemove={() => {
-													const newBuilds = [...currentBuilds]
-													newBuilds[idx] = {...newBuilds[idx], assistBlade: null}
-													setCurrentBuilds(newBuilds)
-												}}
-												isExtra
-											/>
+											<>
+												<DeckSlot
+													label='Assist'
+													part={build.assistBlade}
+													onClick={() => setActiveSlot({buildIndex: idx, partType: 'ASSIST_BLADE'})}
+													onRemove={() => {
+														const newBuilds = [...currentBuilds]
+														newBuilds[idx] = {...newBuilds[idx], assistBlade: null}
+														setCurrentBuilds(newBuilds)
+													}}
+													isExtra
+												/>
+												<DeckSlot
+													label='Lock'
+													part={build.lockChip}
+													onClick={() => setActiveSlot({buildIndex: idx, partType: 'LOCK_CHIP'})}
+													onRemove={() => {
+														const newBuilds = [...currentBuilds]
+														newBuilds[idx] = {...newBuilds[idx], lockChip: null}
+														setCurrentBuilds(newBuilds)
+													}}
+													isExtra
+													color='text-yellow-400'
+													bg='bg-yellow-900/10 hover:bg-yellow-900/20 border-yellow-500/20'
+												/>
+											</>
 										)}
 									</div>
 								</div>
@@ -390,6 +422,20 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 													</span>
 												</>
 											)}
+											{build.lockChip && (
+												<>
+													<span className='text-yellow-500'>L:</span>
+													<span
+														className={
+															build.lockChip.quantity < (deckUsage.get(build.lockChip.id) || 1) ||
+															build.lockChip.quantity <= 0
+																? 'text-orange-400 truncate'
+																: 'text-yellow-200 truncate'
+														}>
+														{build.lockChip.name}
+													</span>
+												</>
+											)}
 										</div>
 										{!status.isValid && (
 											<div
@@ -432,21 +478,31 @@ function DeckSlot({
 	onClick,
 	onRemove,
 	isExtra,
+	color,
+	bg,
 }: {
 	label: string
 	part?: {name: string} | null
 	onClick: () => void
 	onRemove?: () => void
 	isExtra?: boolean
+	color?: string
+	bg?: string
 }) {
+	const defaultBg = isExtra
+		? 'bg-purple-900/10 hover:bg-purple-900/20 border border-purple-500/20'
+		: 'bg-black/20 hover:bg-black/40 border border-slate-700/50'
+
+	const defaultColor = isExtra ? 'text-purple-400' : 'text-slate-500'
+
 	return (
 		<div className='relative'>
 			<button
 				onClick={onClick}
 				className={`w-full text-left flex items-center justify-between p-2 rounded 
-                ${isExtra ? 'bg-purple-900/10 hover:bg-purple-900/20 border border-purple-500/20' : 'bg-black/20 hover:bg-black/40 border border-slate-700/50'}
+                ${bg || defaultBg}
             `}>
-				<span className={`text-xs font-bold w-12 ${isExtra ? 'text-purple-400' : 'text-slate-500'}`}>{label}</span>
+				<span className={`text-xs font-bold w-12 ${color || defaultColor}`}>{label}</span>
 				<span className={`truncate flex-1 font-medium ${part ? 'text-white' : 'text-slate-600'}`}>
 					{part ? part.name : 'Select...'}
 				</span>

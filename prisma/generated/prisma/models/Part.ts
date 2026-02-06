@@ -252,10 +252,12 @@ export type PartWhereInput = {
   freeBuildRatchets?: Prisma.FreeBuildListRelationFilter
   freeBuildBits?: Prisma.FreeBuildListRelationFilter
   freeBuildAssistBlades?: Prisma.FreeBuildListRelationFilter
+  freeBuildLockChips?: Prisma.FreeBuildListRelationFilter
   deckBuildBlades?: Prisma.DeckBuildListRelationFilter
   deckBuildRatchets?: Prisma.DeckBuildListRelationFilter
   deckBuildBits?: Prisma.DeckBuildListRelationFilter
   deckBuildAssistBlades?: Prisma.DeckBuildListRelationFilter
+  deckBuildLockChips?: Prisma.DeckBuildListRelationFilter
 }
 
 export type PartOrderByWithRelationInput = {
@@ -272,10 +274,12 @@ export type PartOrderByWithRelationInput = {
   freeBuildRatchets?: Prisma.FreeBuildOrderByRelationAggregateInput
   freeBuildBits?: Prisma.FreeBuildOrderByRelationAggregateInput
   freeBuildAssistBlades?: Prisma.FreeBuildOrderByRelationAggregateInput
+  freeBuildLockChips?: Prisma.FreeBuildOrderByRelationAggregateInput
   deckBuildBlades?: Prisma.DeckBuildOrderByRelationAggregateInput
   deckBuildRatchets?: Prisma.DeckBuildOrderByRelationAggregateInput
   deckBuildBits?: Prisma.DeckBuildOrderByRelationAggregateInput
   deckBuildAssistBlades?: Prisma.DeckBuildOrderByRelationAggregateInput
+  deckBuildLockChips?: Prisma.DeckBuildOrderByRelationAggregateInput
 }
 
 export type PartWhereUniqueInput = Prisma.AtLeast<{
@@ -295,10 +299,12 @@ export type PartWhereUniqueInput = Prisma.AtLeast<{
   freeBuildRatchets?: Prisma.FreeBuildListRelationFilter
   freeBuildBits?: Prisma.FreeBuildListRelationFilter
   freeBuildAssistBlades?: Prisma.FreeBuildListRelationFilter
+  freeBuildLockChips?: Prisma.FreeBuildListRelationFilter
   deckBuildBlades?: Prisma.DeckBuildListRelationFilter
   deckBuildRatchets?: Prisma.DeckBuildListRelationFilter
   deckBuildBits?: Prisma.DeckBuildListRelationFilter
   deckBuildAssistBlades?: Prisma.DeckBuildListRelationFilter
+  deckBuildLockChips?: Prisma.DeckBuildListRelationFilter
 }, "id">
 
 export type PartOrderByWithAggregationInput = {
@@ -347,10 +353,12 @@ export type PartCreateInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateInput = {
@@ -367,10 +375,12 @@ export type PartUncheckedCreateInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUpdateInput = {
@@ -387,10 +397,12 @@ export type PartUpdateInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateInput = {
@@ -407,10 +419,12 @@ export type PartUncheckedUpdateInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartCreateManyInput = {
@@ -546,6 +560,12 @@ export type PartCreateNestedOneWithoutFreeBuildAssistBladesInput = {
   connect?: Prisma.PartWhereUniqueInput
 }
 
+export type PartCreateNestedOneWithoutFreeBuildLockChipsInput = {
+  create?: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutFreeBuildLockChipsInput>
+  connectOrCreate?: Prisma.PartCreateOrConnectWithoutFreeBuildLockChipsInput
+  connect?: Prisma.PartWhereUniqueInput
+}
+
 export type PartUpdateOneWithoutFreeBuildBladesNestedInput = {
   create?: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildBladesInput, Prisma.PartUncheckedCreateWithoutFreeBuildBladesInput>
   connectOrCreate?: Prisma.PartCreateOrConnectWithoutFreeBuildBladesInput
@@ -586,6 +606,16 @@ export type PartUpdateOneWithoutFreeBuildAssistBladesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartUpdateToOneWithWhereWithoutFreeBuildAssistBladesInput, Prisma.PartUpdateWithoutFreeBuildAssistBladesInput>, Prisma.PartUncheckedUpdateWithoutFreeBuildAssistBladesInput>
 }
 
+export type PartUpdateOneWithoutFreeBuildLockChipsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutFreeBuildLockChipsInput>
+  connectOrCreate?: Prisma.PartCreateOrConnectWithoutFreeBuildLockChipsInput
+  upsert?: Prisma.PartUpsertWithoutFreeBuildLockChipsInput
+  disconnect?: Prisma.PartWhereInput | boolean
+  delete?: Prisma.PartWhereInput | boolean
+  connect?: Prisma.PartWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartUpdateToOneWithWhereWithoutFreeBuildLockChipsInput, Prisma.PartUpdateWithoutFreeBuildLockChipsInput>, Prisma.PartUncheckedUpdateWithoutFreeBuildLockChipsInput>
+}
+
 export type PartCreateNestedOneWithoutDeckBuildBladesInput = {
   create?: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildBladesInput, Prisma.PartUncheckedCreateWithoutDeckBuildBladesInput>
   connectOrCreate?: Prisma.PartCreateOrConnectWithoutDeckBuildBladesInput
@@ -607,6 +637,12 @@ export type PartCreateNestedOneWithoutDeckBuildBitsInput = {
 export type PartCreateNestedOneWithoutDeckBuildAssistBladesInput = {
   create?: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildAssistBladesInput, Prisma.PartUncheckedCreateWithoutDeckBuildAssistBladesInput>
   connectOrCreate?: Prisma.PartCreateOrConnectWithoutDeckBuildAssistBladesInput
+  connect?: Prisma.PartWhereUniqueInput
+}
+
+export type PartCreateNestedOneWithoutDeckBuildLockChipsInput = {
+  create?: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutDeckBuildLockChipsInput>
+  connectOrCreate?: Prisma.PartCreateOrConnectWithoutDeckBuildLockChipsInput
   connect?: Prisma.PartWhereUniqueInput
 }
 
@@ -650,6 +686,16 @@ export type PartUpdateOneWithoutDeckBuildAssistBladesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartUpdateToOneWithWhereWithoutDeckBuildAssistBladesInput, Prisma.PartUpdateWithoutDeckBuildAssistBladesInput>, Prisma.PartUncheckedUpdateWithoutDeckBuildAssistBladesInput>
 }
 
+export type PartUpdateOneWithoutDeckBuildLockChipsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutDeckBuildLockChipsInput>
+  connectOrCreate?: Prisma.PartCreateOrConnectWithoutDeckBuildLockChipsInput
+  upsert?: Prisma.PartUpsertWithoutDeckBuildLockChipsInput
+  disconnect?: Prisma.PartWhereInput | boolean
+  delete?: Prisma.PartWhereInput | boolean
+  connect?: Prisma.PartWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartUpdateToOneWithWhereWithoutDeckBuildLockChipsInput, Prisma.PartUpdateWithoutDeckBuildLockChipsInput>, Prisma.PartUncheckedUpdateWithoutDeckBuildLockChipsInput>
+}
+
 export type PartCreateWithoutFreeBuildBladesInput = {
   id?: string
   name: string
@@ -663,10 +709,12 @@ export type PartCreateWithoutFreeBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutFreeBuildBladesInput = {
@@ -682,10 +730,12 @@ export type PartUncheckedCreateWithoutFreeBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutFreeBuildBladesInput = {
@@ -706,10 +756,12 @@ export type PartCreateWithoutFreeBuildRatchetsInput = {
   freeBuildBlades?: Prisma.FreeBuildCreateNestedManyWithoutBladeInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutFreeBuildRatchetsInput = {
@@ -725,10 +777,12 @@ export type PartUncheckedCreateWithoutFreeBuildRatchetsInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBladeInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutFreeBuildRatchetsInput = {
@@ -749,10 +803,12 @@ export type PartCreateWithoutFreeBuildBitsInput = {
   freeBuildBlades?: Prisma.FreeBuildCreateNestedManyWithoutBladeInput
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutFreeBuildBitsInput = {
@@ -768,10 +824,12 @@ export type PartUncheckedCreateWithoutFreeBuildBitsInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBladeInput
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutFreeBuildBitsInput = {
@@ -792,10 +850,12 @@ export type PartCreateWithoutFreeBuildAssistBladesInput = {
   freeBuildBlades?: Prisma.FreeBuildCreateNestedManyWithoutBladeInput
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutFreeBuildAssistBladesInput = {
@@ -811,15 +871,64 @@ export type PartUncheckedCreateWithoutFreeBuildAssistBladesInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBladeInput
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutFreeBuildAssistBladesInput = {
   where: Prisma.PartWhereUniqueInput
   create: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildAssistBladesInput, Prisma.PartUncheckedCreateWithoutFreeBuildAssistBladesInput>
+}
+
+export type PartCreateWithoutFreeBuildLockChipsInput = {
+  id?: string
+  name: string
+  type: string
+  isFake?: boolean
+  image?: string | null
+  quantity?: number
+  isCX?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeBuildBlades?: Prisma.FreeBuildCreateNestedManyWithoutBladeInput
+  freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
+  freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
+  freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
+  deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
+  deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
+  deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
+}
+
+export type PartUncheckedCreateWithoutFreeBuildLockChipsInput = {
+  id?: string
+  name: string
+  type: string
+  isFake?: boolean
+  image?: string | null
+  quantity?: number
+  isCX?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeBuildBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBladeInput
+  freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
+  freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
+  deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
+  deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
+}
+
+export type PartCreateOrConnectWithoutFreeBuildLockChipsInput = {
+  where: Prisma.PartWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutFreeBuildLockChipsInput>
 }
 
 export type PartUpsertWithoutFreeBuildBladesInput = {
@@ -846,10 +955,12 @@ export type PartUpdateWithoutFreeBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutFreeBuildBladesInput = {
@@ -865,10 +976,12 @@ export type PartUncheckedUpdateWithoutFreeBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutFreeBuildRatchetsInput = {
@@ -895,10 +1008,12 @@ export type PartUpdateWithoutFreeBuildRatchetsInput = {
   freeBuildBlades?: Prisma.FreeBuildUpdateManyWithoutBladeNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutFreeBuildRatchetsInput = {
@@ -914,10 +1029,12 @@ export type PartUncheckedUpdateWithoutFreeBuildRatchetsInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutBladeNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutFreeBuildBitsInput = {
@@ -944,10 +1061,12 @@ export type PartUpdateWithoutFreeBuildBitsInput = {
   freeBuildBlades?: Prisma.FreeBuildUpdateManyWithoutBladeNestedInput
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutFreeBuildBitsInput = {
@@ -963,10 +1082,12 @@ export type PartUncheckedUpdateWithoutFreeBuildBitsInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutBladeNestedInput
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutFreeBuildAssistBladesInput = {
@@ -993,10 +1114,12 @@ export type PartUpdateWithoutFreeBuildAssistBladesInput = {
   freeBuildBlades?: Prisma.FreeBuildUpdateManyWithoutBladeNestedInput
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutFreeBuildAssistBladesInput = {
@@ -1012,10 +1135,65 @@ export type PartUncheckedUpdateWithoutFreeBuildAssistBladesInput = {
   freeBuildBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutBladeNestedInput
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
+}
+
+export type PartUpsertWithoutFreeBuildLockChipsInput = {
+  update: Prisma.XOR<Prisma.PartUpdateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedUpdateWithoutFreeBuildLockChipsInput>
+  create: Prisma.XOR<Prisma.PartCreateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutFreeBuildLockChipsInput>
+  where?: Prisma.PartWhereInput
+}
+
+export type PartUpdateToOneWithWhereWithoutFreeBuildLockChipsInput = {
+  where?: Prisma.PartWhereInput
+  data: Prisma.XOR<Prisma.PartUpdateWithoutFreeBuildLockChipsInput, Prisma.PartUncheckedUpdateWithoutFreeBuildLockChipsInput>
+}
+
+export type PartUpdateWithoutFreeBuildLockChipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  isFake?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeBuildBlades?: Prisma.FreeBuildUpdateManyWithoutBladeNestedInput
+  freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
+  freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
+  deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
+  deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
+}
+
+export type PartUncheckedUpdateWithoutFreeBuildLockChipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  isFake?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeBuildBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutBladeNestedInput
+  freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
+  freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
+  deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
+  deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartCreateWithoutDeckBuildBladesInput = {
@@ -1032,9 +1210,11 @@ export type PartCreateWithoutDeckBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutDeckBuildBladesInput = {
@@ -1051,9 +1231,11 @@ export type PartUncheckedCreateWithoutDeckBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutDeckBuildBladesInput = {
@@ -1075,9 +1257,11 @@ export type PartCreateWithoutDeckBuildRatchetsInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutDeckBuildRatchetsInput = {
@@ -1094,9 +1278,11 @@ export type PartUncheckedCreateWithoutDeckBuildRatchetsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutDeckBuildRatchetsInput = {
@@ -1118,9 +1304,11 @@ export type PartCreateWithoutDeckBuildBitsInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutDeckBuildBitsInput = {
@@ -1137,9 +1325,11 @@ export type PartUncheckedCreateWithoutDeckBuildBitsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutDeckBuildBitsInput = {
@@ -1161,9 +1351,11 @@ export type PartCreateWithoutDeckBuildAssistBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
+  deckBuildLockChips?: Prisma.DeckBuildCreateNestedManyWithoutLockChipInput
 }
 
 export type PartUncheckedCreateWithoutDeckBuildAssistBladesInput = {
@@ -1180,14 +1372,63 @@ export type PartUncheckedCreateWithoutDeckBuildAssistBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
   freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
   deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutLockChipInput
 }
 
 export type PartCreateOrConnectWithoutDeckBuildAssistBladesInput = {
   where: Prisma.PartWhereUniqueInput
   create: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildAssistBladesInput, Prisma.PartUncheckedCreateWithoutDeckBuildAssistBladesInput>
+}
+
+export type PartCreateWithoutDeckBuildLockChipsInput = {
+  id?: string
+  name: string
+  type: string
+  isFake?: boolean
+  image?: string | null
+  quantity?: number
+  isCX?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeBuildBlades?: Prisma.FreeBuildCreateNestedManyWithoutBladeInput
+  freeBuildRatchets?: Prisma.FreeBuildCreateNestedManyWithoutRatchetInput
+  freeBuildBits?: Prisma.FreeBuildCreateNestedManyWithoutBitInput
+  freeBuildAssistBlades?: Prisma.FreeBuildCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildCreateNestedManyWithoutLockChipInput
+  deckBuildBlades?: Prisma.DeckBuildCreateNestedManyWithoutBladeInput
+  deckBuildRatchets?: Prisma.DeckBuildCreateNestedManyWithoutRatchetInput
+  deckBuildBits?: Prisma.DeckBuildCreateNestedManyWithoutBitInput
+  deckBuildAssistBlades?: Prisma.DeckBuildCreateNestedManyWithoutAssistBladeInput
+}
+
+export type PartUncheckedCreateWithoutDeckBuildLockChipsInput = {
+  id?: string
+  name: string
+  type: string
+  isFake?: boolean
+  image?: string | null
+  quantity?: number
+  isCX?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeBuildBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBladeInput
+  freeBuildRatchets?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutRatchetInput
+  freeBuildBits?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutBitInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedCreateNestedManyWithoutLockChipInput
+  deckBuildBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBladeInput
+  deckBuildRatchets?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutRatchetInput
+  deckBuildBits?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutBitInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutAssistBladeInput
+}
+
+export type PartCreateOrConnectWithoutDeckBuildLockChipsInput = {
+  where: Prisma.PartWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutDeckBuildLockChipsInput>
 }
 
 export type PartUpsertWithoutDeckBuildBladesInput = {
@@ -1215,9 +1456,11 @@ export type PartUpdateWithoutDeckBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutDeckBuildBladesInput = {
@@ -1234,9 +1477,11 @@ export type PartUncheckedUpdateWithoutDeckBuildBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutDeckBuildRatchetsInput = {
@@ -1264,9 +1509,11 @@ export type PartUpdateWithoutDeckBuildRatchetsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutDeckBuildRatchetsInput = {
@@ -1283,9 +1530,11 @@ export type PartUncheckedUpdateWithoutDeckBuildRatchetsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutDeckBuildBitsInput = {
@@ -1313,9 +1562,11 @@ export type PartUpdateWithoutDeckBuildBitsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutDeckBuildBitsInput = {
@@ -1332,9 +1583,11 @@ export type PartUncheckedUpdateWithoutDeckBuildBitsInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUpsertWithoutDeckBuildAssistBladesInput = {
@@ -1362,9 +1615,11 @@ export type PartUpdateWithoutDeckBuildAssistBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUpdateManyWithoutLockChipNestedInput
 }
 
 export type PartUncheckedUpdateWithoutDeckBuildAssistBladesInput = {
@@ -1381,9 +1636,64 @@ export type PartUncheckedUpdateWithoutDeckBuildAssistBladesInput = {
   freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
   freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
   freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
   deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
   deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
   deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
+  deckBuildLockChips?: Prisma.DeckBuildUncheckedUpdateManyWithoutLockChipNestedInput
+}
+
+export type PartUpsertWithoutDeckBuildLockChipsInput = {
+  update: Prisma.XOR<Prisma.PartUpdateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedUpdateWithoutDeckBuildLockChipsInput>
+  create: Prisma.XOR<Prisma.PartCreateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedCreateWithoutDeckBuildLockChipsInput>
+  where?: Prisma.PartWhereInput
+}
+
+export type PartUpdateToOneWithWhereWithoutDeckBuildLockChipsInput = {
+  where?: Prisma.PartWhereInput
+  data: Prisma.XOR<Prisma.PartUpdateWithoutDeckBuildLockChipsInput, Prisma.PartUncheckedUpdateWithoutDeckBuildLockChipsInput>
+}
+
+export type PartUpdateWithoutDeckBuildLockChipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  isFake?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeBuildBlades?: Prisma.FreeBuildUpdateManyWithoutBladeNestedInput
+  freeBuildRatchets?: Prisma.FreeBuildUpdateManyWithoutRatchetNestedInput
+  freeBuildBits?: Prisma.FreeBuildUpdateManyWithoutBitNestedInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUpdateManyWithoutLockChipNestedInput
+  deckBuildBlades?: Prisma.DeckBuildUpdateManyWithoutBladeNestedInput
+  deckBuildRatchets?: Prisma.DeckBuildUpdateManyWithoutRatchetNestedInput
+  deckBuildBits?: Prisma.DeckBuildUpdateManyWithoutBitNestedInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUpdateManyWithoutAssistBladeNestedInput
+}
+
+export type PartUncheckedUpdateWithoutDeckBuildLockChipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  isFake?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeBuildBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutBladeNestedInput
+  freeBuildRatchets?: Prisma.FreeBuildUncheckedUpdateManyWithoutRatchetNestedInput
+  freeBuildBits?: Prisma.FreeBuildUncheckedUpdateManyWithoutBitNestedInput
+  freeBuildAssistBlades?: Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
+  freeBuildLockChips?: Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput
+  deckBuildBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutBladeNestedInput
+  deckBuildRatchets?: Prisma.DeckBuildUncheckedUpdateManyWithoutRatchetNestedInput
+  deckBuildBits?: Prisma.DeckBuildUncheckedUpdateManyWithoutBitNestedInput
+  deckBuildAssistBlades?: Prisma.DeckBuildUncheckedUpdateManyWithoutAssistBladeNestedInput
 }
 
 
@@ -1396,10 +1706,12 @@ export type PartCountOutputType = {
   freeBuildRatchets: number
   freeBuildBits: number
   freeBuildAssistBlades: number
+  freeBuildLockChips: number
   deckBuildBlades: number
   deckBuildRatchets: number
   deckBuildBits: number
   deckBuildAssistBlades: number
+  deckBuildLockChips: number
 }
 
 export type PartCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1407,10 +1719,12 @@ export type PartCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   freeBuildRatchets?: boolean | PartCountOutputTypeCountFreeBuildRatchetsArgs
   freeBuildBits?: boolean | PartCountOutputTypeCountFreeBuildBitsArgs
   freeBuildAssistBlades?: boolean | PartCountOutputTypeCountFreeBuildAssistBladesArgs
+  freeBuildLockChips?: boolean | PartCountOutputTypeCountFreeBuildLockChipsArgs
   deckBuildBlades?: boolean | PartCountOutputTypeCountDeckBuildBladesArgs
   deckBuildRatchets?: boolean | PartCountOutputTypeCountDeckBuildRatchetsArgs
   deckBuildBits?: boolean | PartCountOutputTypeCountDeckBuildBitsArgs
   deckBuildAssistBlades?: boolean | PartCountOutputTypeCountDeckBuildAssistBladesArgs
+  deckBuildLockChips?: boolean | PartCountOutputTypeCountDeckBuildLockChipsArgs
 }
 
 /**
@@ -1454,6 +1768,13 @@ export type PartCountOutputTypeCountFreeBuildAssistBladesArgs<ExtArgs extends ru
 /**
  * PartCountOutputType without action
  */
+export type PartCountOutputTypeCountFreeBuildLockChipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreeBuildWhereInput
+}
+
+/**
+ * PartCountOutputType without action
+ */
 export type PartCountOutputTypeCountDeckBuildBladesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DeckBuildWhereInput
 }
@@ -1479,6 +1800,13 @@ export type PartCountOutputTypeCountDeckBuildAssistBladesArgs<ExtArgs extends ru
   where?: Prisma.DeckBuildWhereInput
 }
 
+/**
+ * PartCountOutputType without action
+ */
+export type PartCountOutputTypeCountDeckBuildLockChipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeckBuildWhereInput
+}
+
 
 export type PartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1494,10 +1822,12 @@ export type PartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   freeBuildRatchets?: boolean | Prisma.Part$freeBuildRatchetsArgs<ExtArgs>
   freeBuildBits?: boolean | Prisma.Part$freeBuildBitsArgs<ExtArgs>
   freeBuildAssistBlades?: boolean | Prisma.Part$freeBuildAssistBladesArgs<ExtArgs>
+  freeBuildLockChips?: boolean | Prisma.Part$freeBuildLockChipsArgs<ExtArgs>
   deckBuildBlades?: boolean | Prisma.Part$deckBuildBladesArgs<ExtArgs>
   deckBuildRatchets?: boolean | Prisma.Part$deckBuildRatchetsArgs<ExtArgs>
   deckBuildBits?: boolean | Prisma.Part$deckBuildBitsArgs<ExtArgs>
   deckBuildAssistBlades?: boolean | Prisma.Part$deckBuildAssistBladesArgs<ExtArgs>
+  deckBuildLockChips?: boolean | Prisma.Part$deckBuildLockChipsArgs<ExtArgs>
   _count?: boolean | Prisma.PartCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["part"]>
 
@@ -1543,10 +1873,12 @@ export type PartInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   freeBuildRatchets?: boolean | Prisma.Part$freeBuildRatchetsArgs<ExtArgs>
   freeBuildBits?: boolean | Prisma.Part$freeBuildBitsArgs<ExtArgs>
   freeBuildAssistBlades?: boolean | Prisma.Part$freeBuildAssistBladesArgs<ExtArgs>
+  freeBuildLockChips?: boolean | Prisma.Part$freeBuildLockChipsArgs<ExtArgs>
   deckBuildBlades?: boolean | Prisma.Part$deckBuildBladesArgs<ExtArgs>
   deckBuildRatchets?: boolean | Prisma.Part$deckBuildRatchetsArgs<ExtArgs>
   deckBuildBits?: boolean | Prisma.Part$deckBuildBitsArgs<ExtArgs>
   deckBuildAssistBlades?: boolean | Prisma.Part$deckBuildAssistBladesArgs<ExtArgs>
+  deckBuildLockChips?: boolean | Prisma.Part$deckBuildLockChipsArgs<ExtArgs>
   _count?: boolean | Prisma.PartCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PartIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1559,10 +1891,12 @@ export type $PartPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     freeBuildRatchets: Prisma.$FreeBuildPayload<ExtArgs>[]
     freeBuildBits: Prisma.$FreeBuildPayload<ExtArgs>[]
     freeBuildAssistBlades: Prisma.$FreeBuildPayload<ExtArgs>[]
+    freeBuildLockChips: Prisma.$FreeBuildPayload<ExtArgs>[]
     deckBuildBlades: Prisma.$DeckBuildPayload<ExtArgs>[]
     deckBuildRatchets: Prisma.$DeckBuildPayload<ExtArgs>[]
     deckBuildBits: Prisma.$DeckBuildPayload<ExtArgs>[]
     deckBuildAssistBlades: Prisma.$DeckBuildPayload<ExtArgs>[]
+    deckBuildLockChips: Prisma.$DeckBuildPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1972,10 +2306,12 @@ export interface Prisma__PartClient<T, Null = never, ExtArgs extends runtime.Typ
   freeBuildRatchets<T extends Prisma.Part$freeBuildRatchetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$freeBuildRatchetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreeBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   freeBuildBits<T extends Prisma.Part$freeBuildBitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$freeBuildBitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreeBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   freeBuildAssistBlades<T extends Prisma.Part$freeBuildAssistBladesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$freeBuildAssistBladesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreeBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freeBuildLockChips<T extends Prisma.Part$freeBuildLockChipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$freeBuildLockChipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreeBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deckBuildBlades<T extends Prisma.Part$deckBuildBladesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$deckBuildBladesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deckBuildRatchets<T extends Prisma.Part$deckBuildRatchetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$deckBuildRatchetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deckBuildBits<T extends Prisma.Part$deckBuildBitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$deckBuildBitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deckBuildAssistBlades<T extends Prisma.Part$deckBuildAssistBladesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$deckBuildAssistBladesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deckBuildLockChips<T extends Prisma.Part$deckBuildLockChipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part$deckBuildLockChipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2496,6 +2832,30 @@ export type Part$freeBuildAssistBladesArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
+ * Part.freeBuildLockChips
+ */
+export type Part$freeBuildLockChipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreeBuild
+   */
+  select?: Prisma.FreeBuildSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreeBuild
+   */
+  omit?: Prisma.FreeBuildOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreeBuildInclude<ExtArgs> | null
+  where?: Prisma.FreeBuildWhereInput
+  orderBy?: Prisma.FreeBuildOrderByWithRelationInput | Prisma.FreeBuildOrderByWithRelationInput[]
+  cursor?: Prisma.FreeBuildWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreeBuildScalarFieldEnum | Prisma.FreeBuildScalarFieldEnum[]
+}
+
+/**
  * Part.deckBuildBlades
  */
 export type Part$deckBuildBladesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2571,6 +2931,30 @@ export type Part$deckBuildBitsArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * Part.deckBuildAssistBlades
  */
 export type Part$deckBuildAssistBladesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeckBuild
+   */
+  select?: Prisma.DeckBuildSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeckBuild
+   */
+  omit?: Prisma.DeckBuildOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeckBuildInclude<ExtArgs> | null
+  where?: Prisma.DeckBuildWhereInput
+  orderBy?: Prisma.DeckBuildOrderByWithRelationInput | Prisma.DeckBuildOrderByWithRelationInput[]
+  cursor?: Prisma.DeckBuildWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeckBuildScalarFieldEnum | Prisma.DeckBuildScalarFieldEnum[]
+}
+
+/**
+ * Part.deckBuildLockChips
+ */
+export type Part$deckBuildLockChipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the DeckBuild
    */

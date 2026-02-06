@@ -46,6 +46,7 @@ function InventorySection({parts}: {parts: GroupedPart[]}) {
 		ASSIST_BLADE: parts.filter(p => p.original.type === 'ASSIST_BLADE'),
 		RATCHET: parts.filter(p => p.original.type === 'RATCHET'),
 		BIT: parts.filter(p => p.original.type === 'BIT'),
+		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP'),
 	}
 
 	return (

@@ -31,6 +31,7 @@ export type FreeBuildMinAggregateOutputType = {
   ratchetId: string | null
   bitId: string | null
   assistBladeId: string | null
+  lockChipId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type FreeBuildMaxAggregateOutputType = {
   ratchetId: string | null
   bitId: string | null
   assistBladeId: string | null
+  lockChipId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type FreeBuildCountAggregateOutputType = {
   ratchetId: number
   bitId: number
   assistBladeId: number
+  lockChipId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type FreeBuildMinAggregateInputType = {
   ratchetId?: true
   bitId?: true
   assistBladeId?: true
+  lockChipId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type FreeBuildMaxAggregateInputType = {
   ratchetId?: true
   bitId?: true
   assistBladeId?: true
+  lockChipId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type FreeBuildCountAggregateInputType = {
   ratchetId?: true
   bitId?: true
   assistBladeId?: true
+  lockChipId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type FreeBuildGroupByOutputType = {
   ratchetId: string | null
   bitId: string | null
   assistBladeId: string | null
+  lockChipId: string | null
   createdAt: Date
   updatedAt: Date
   _count: FreeBuildCountAggregateOutputType | null
@@ -204,12 +211,14 @@ export type FreeBuildWhereInput = {
   ratchetId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   bitId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   assistBladeId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
+  lockChipId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
   blade?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   ratchet?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   bit?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   assistBlade?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
+  lockChip?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
 }
 
 export type FreeBuildOrderByWithRelationInput = {
@@ -219,12 +228,14 @@ export type FreeBuildOrderByWithRelationInput = {
   ratchetId?: Prisma.SortOrderInput | Prisma.SortOrder
   bitId?: Prisma.SortOrderInput | Prisma.SortOrder
   assistBladeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockChipId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   blade?: Prisma.PartOrderByWithRelationInput
   ratchet?: Prisma.PartOrderByWithRelationInput
   bit?: Prisma.PartOrderByWithRelationInput
   assistBlade?: Prisma.PartOrderByWithRelationInput
+  lockChip?: Prisma.PartOrderByWithRelationInput
 }
 
 export type FreeBuildWhereUniqueInput = Prisma.AtLeast<{
@@ -237,12 +248,14 @@ export type FreeBuildWhereUniqueInput = Prisma.AtLeast<{
   ratchetId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   bitId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   assistBladeId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
+  lockChipId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
   blade?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   ratchet?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   bit?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
   assistBlade?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
+  lockChip?: Prisma.XOR<Prisma.PartNullableScalarRelationFilter, Prisma.PartWhereInput> | null
 }, "id">
 
 export type FreeBuildOrderByWithAggregationInput = {
@@ -252,6 +265,7 @@ export type FreeBuildOrderByWithAggregationInput = {
   ratchetId?: Prisma.SortOrderInput | Prisma.SortOrder
   bitId?: Prisma.SortOrderInput | Prisma.SortOrder
   assistBladeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockChipId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FreeBuildCountOrderByAggregateInput
@@ -269,6 +283,7 @@ export type FreeBuildScalarWhereWithAggregatesInput = {
   ratchetId?: Prisma.StringNullableWithAggregatesFilter<"FreeBuild"> | string | null
   bitId?: Prisma.StringNullableWithAggregatesFilter<"FreeBuild"> | string | null
   assistBladeId?: Prisma.StringNullableWithAggregatesFilter<"FreeBuild"> | string | null
+  lockChipId?: Prisma.StringNullableWithAggregatesFilter<"FreeBuild"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FreeBuild"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"FreeBuild"> | Date | string
 }
@@ -282,6 +297,7 @@ export type FreeBuildCreateInput = {
   ratchet?: Prisma.PartCreateNestedOneWithoutFreeBuildRatchetsInput
   bit?: Prisma.PartCreateNestedOneWithoutFreeBuildBitsInput
   assistBlade?: Prisma.PartCreateNestedOneWithoutFreeBuildAssistBladesInput
+  lockChip?: Prisma.PartCreateNestedOneWithoutFreeBuildLockChipsInput
 }
 
 export type FreeBuildUncheckedCreateInput = {
@@ -291,6 +307,7 @@ export type FreeBuildUncheckedCreateInput = {
   ratchetId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -304,6 +321,7 @@ export type FreeBuildUpdateInput = {
   ratchet?: Prisma.PartUpdateOneWithoutFreeBuildRatchetsNestedInput
   bit?: Prisma.PartUpdateOneWithoutFreeBuildBitsNestedInput
   assistBlade?: Prisma.PartUpdateOneWithoutFreeBuildAssistBladesNestedInput
+  lockChip?: Prisma.PartUpdateOneWithoutFreeBuildLockChipsNestedInput
 }
 
 export type FreeBuildUncheckedUpdateInput = {
@@ -313,6 +331,7 @@ export type FreeBuildUncheckedUpdateInput = {
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +343,7 @@ export type FreeBuildCreateManyInput = {
   ratchetId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -342,6 +362,7 @@ export type FreeBuildUncheckedUpdateManyInput = {
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -363,6 +384,7 @@ export type FreeBuildCountOrderByAggregateInput = {
   ratchetId?: Prisma.SortOrder
   bitId?: Prisma.SortOrder
   assistBladeId?: Prisma.SortOrder
+  lockChipId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -374,6 +396,7 @@ export type FreeBuildMaxOrderByAggregateInput = {
   ratchetId?: Prisma.SortOrder
   bitId?: Prisma.SortOrder
   assistBladeId?: Prisma.SortOrder
+  lockChipId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -385,6 +408,7 @@ export type FreeBuildMinOrderByAggregateInput = {
   ratchetId?: Prisma.SortOrder
   bitId?: Prisma.SortOrder
   assistBladeId?: Prisma.SortOrder
+  lockChipId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +441,13 @@ export type FreeBuildCreateNestedManyWithoutAssistBladeInput = {
   connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
 }
 
+export type FreeBuildCreateNestedManyWithoutLockChipInput = {
+  create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput> | Prisma.FreeBuildCreateWithoutLockChipInput[] | Prisma.FreeBuildUncheckedCreateWithoutLockChipInput[]
+  connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutLockChipInput | Prisma.FreeBuildCreateOrConnectWithoutLockChipInput[]
+  createMany?: Prisma.FreeBuildCreateManyLockChipInputEnvelope
+  connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+}
+
 export type FreeBuildUncheckedCreateNestedManyWithoutBladeInput = {
   create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutBladeInput, Prisma.FreeBuildUncheckedCreateWithoutBladeInput> | Prisma.FreeBuildCreateWithoutBladeInput[] | Prisma.FreeBuildUncheckedCreateWithoutBladeInput[]
   connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutBladeInput | Prisma.FreeBuildCreateOrConnectWithoutBladeInput[]
@@ -442,6 +473,13 @@ export type FreeBuildUncheckedCreateNestedManyWithoutAssistBladeInput = {
   create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutAssistBladeInput, Prisma.FreeBuildUncheckedCreateWithoutAssistBladeInput> | Prisma.FreeBuildCreateWithoutAssistBladeInput[] | Prisma.FreeBuildUncheckedCreateWithoutAssistBladeInput[]
   connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutAssistBladeInput | Prisma.FreeBuildCreateOrConnectWithoutAssistBladeInput[]
   createMany?: Prisma.FreeBuildCreateManyAssistBladeInputEnvelope
+  connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+}
+
+export type FreeBuildUncheckedCreateNestedManyWithoutLockChipInput = {
+  create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput> | Prisma.FreeBuildCreateWithoutLockChipInput[] | Prisma.FreeBuildUncheckedCreateWithoutLockChipInput[]
+  connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutLockChipInput | Prisma.FreeBuildCreateOrConnectWithoutLockChipInput[]
+  createMany?: Prisma.FreeBuildCreateManyLockChipInputEnvelope
   connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
 }
 
@@ -501,6 +539,20 @@ export type FreeBuildUpdateManyWithoutAssistBladeNestedInput = {
   deleteMany?: Prisma.FreeBuildScalarWhereInput | Prisma.FreeBuildScalarWhereInput[]
 }
 
+export type FreeBuildUpdateManyWithoutLockChipNestedInput = {
+  create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput> | Prisma.FreeBuildCreateWithoutLockChipInput[] | Prisma.FreeBuildUncheckedCreateWithoutLockChipInput[]
+  connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutLockChipInput | Prisma.FreeBuildCreateOrConnectWithoutLockChipInput[]
+  upsert?: Prisma.FreeBuildUpsertWithWhereUniqueWithoutLockChipInput | Prisma.FreeBuildUpsertWithWhereUniqueWithoutLockChipInput[]
+  createMany?: Prisma.FreeBuildCreateManyLockChipInputEnvelope
+  set?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  disconnect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  delete?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  update?: Prisma.FreeBuildUpdateWithWhereUniqueWithoutLockChipInput | Prisma.FreeBuildUpdateWithWhereUniqueWithoutLockChipInput[]
+  updateMany?: Prisma.FreeBuildUpdateManyWithWhereWithoutLockChipInput | Prisma.FreeBuildUpdateManyWithWhereWithoutLockChipInput[]
+  deleteMany?: Prisma.FreeBuildScalarWhereInput | Prisma.FreeBuildScalarWhereInput[]
+}
+
 export type FreeBuildUncheckedUpdateManyWithoutBladeNestedInput = {
   create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutBladeInput, Prisma.FreeBuildUncheckedCreateWithoutBladeInput> | Prisma.FreeBuildCreateWithoutBladeInput[] | Prisma.FreeBuildUncheckedCreateWithoutBladeInput[]
   connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutBladeInput | Prisma.FreeBuildCreateOrConnectWithoutBladeInput[]
@@ -557,6 +609,20 @@ export type FreeBuildUncheckedUpdateManyWithoutAssistBladeNestedInput = {
   deleteMany?: Prisma.FreeBuildScalarWhereInput | Prisma.FreeBuildScalarWhereInput[]
 }
 
+export type FreeBuildUncheckedUpdateManyWithoutLockChipNestedInput = {
+  create?: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput> | Prisma.FreeBuildCreateWithoutLockChipInput[] | Prisma.FreeBuildUncheckedCreateWithoutLockChipInput[]
+  connectOrCreate?: Prisma.FreeBuildCreateOrConnectWithoutLockChipInput | Prisma.FreeBuildCreateOrConnectWithoutLockChipInput[]
+  upsert?: Prisma.FreeBuildUpsertWithWhereUniqueWithoutLockChipInput | Prisma.FreeBuildUpsertWithWhereUniqueWithoutLockChipInput[]
+  createMany?: Prisma.FreeBuildCreateManyLockChipInputEnvelope
+  set?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  disconnect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  delete?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  connect?: Prisma.FreeBuildWhereUniqueInput | Prisma.FreeBuildWhereUniqueInput[]
+  update?: Prisma.FreeBuildUpdateWithWhereUniqueWithoutLockChipInput | Prisma.FreeBuildUpdateWithWhereUniqueWithoutLockChipInput[]
+  updateMany?: Prisma.FreeBuildUpdateManyWithWhereWithoutLockChipInput | Prisma.FreeBuildUpdateManyWithWhereWithoutLockChipInput[]
+  deleteMany?: Prisma.FreeBuildScalarWhereInput | Prisma.FreeBuildScalarWhereInput[]
+}
+
 export type FreeBuildCreateWithoutBladeInput = {
   id?: string
   name: string
@@ -565,6 +631,7 @@ export type FreeBuildCreateWithoutBladeInput = {
   ratchet?: Prisma.PartCreateNestedOneWithoutFreeBuildRatchetsInput
   bit?: Prisma.PartCreateNestedOneWithoutFreeBuildBitsInput
   assistBlade?: Prisma.PartCreateNestedOneWithoutFreeBuildAssistBladesInput
+  lockChip?: Prisma.PartCreateNestedOneWithoutFreeBuildLockChipsInput
 }
 
 export type FreeBuildUncheckedCreateWithoutBladeInput = {
@@ -573,6 +640,7 @@ export type FreeBuildUncheckedCreateWithoutBladeInput = {
   ratchetId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -594,6 +662,7 @@ export type FreeBuildCreateWithoutRatchetInput = {
   blade?: Prisma.PartCreateNestedOneWithoutFreeBuildBladesInput
   bit?: Prisma.PartCreateNestedOneWithoutFreeBuildBitsInput
   assistBlade?: Prisma.PartCreateNestedOneWithoutFreeBuildAssistBladesInput
+  lockChip?: Prisma.PartCreateNestedOneWithoutFreeBuildLockChipsInput
 }
 
 export type FreeBuildUncheckedCreateWithoutRatchetInput = {
@@ -602,6 +671,7 @@ export type FreeBuildUncheckedCreateWithoutRatchetInput = {
   bladeId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -623,6 +693,7 @@ export type FreeBuildCreateWithoutBitInput = {
   blade?: Prisma.PartCreateNestedOneWithoutFreeBuildBladesInput
   ratchet?: Prisma.PartCreateNestedOneWithoutFreeBuildRatchetsInput
   assistBlade?: Prisma.PartCreateNestedOneWithoutFreeBuildAssistBladesInput
+  lockChip?: Prisma.PartCreateNestedOneWithoutFreeBuildLockChipsInput
 }
 
 export type FreeBuildUncheckedCreateWithoutBitInput = {
@@ -631,6 +702,7 @@ export type FreeBuildUncheckedCreateWithoutBitInput = {
   bladeId?: string | null
   ratchetId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -652,6 +724,7 @@ export type FreeBuildCreateWithoutAssistBladeInput = {
   blade?: Prisma.PartCreateNestedOneWithoutFreeBuildBladesInput
   ratchet?: Prisma.PartCreateNestedOneWithoutFreeBuildRatchetsInput
   bit?: Prisma.PartCreateNestedOneWithoutFreeBuildBitsInput
+  lockChip?: Prisma.PartCreateNestedOneWithoutFreeBuildLockChipsInput
 }
 
 export type FreeBuildUncheckedCreateWithoutAssistBladeInput = {
@@ -660,6 +733,7 @@ export type FreeBuildUncheckedCreateWithoutAssistBladeInput = {
   bladeId?: string | null
   ratchetId?: string | null
   bitId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -671,6 +745,37 @@ export type FreeBuildCreateOrConnectWithoutAssistBladeInput = {
 
 export type FreeBuildCreateManyAssistBladeInputEnvelope = {
   data: Prisma.FreeBuildCreateManyAssistBladeInput | Prisma.FreeBuildCreateManyAssistBladeInput[]
+}
+
+export type FreeBuildCreateWithoutLockChipInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  blade?: Prisma.PartCreateNestedOneWithoutFreeBuildBladesInput
+  ratchet?: Prisma.PartCreateNestedOneWithoutFreeBuildRatchetsInput
+  bit?: Prisma.PartCreateNestedOneWithoutFreeBuildBitsInput
+  assistBlade?: Prisma.PartCreateNestedOneWithoutFreeBuildAssistBladesInput
+}
+
+export type FreeBuildUncheckedCreateWithoutLockChipInput = {
+  id?: string
+  name: string
+  bladeId?: string | null
+  ratchetId?: string | null
+  bitId?: string | null
+  assistBladeId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FreeBuildCreateOrConnectWithoutLockChipInput = {
+  where: Prisma.FreeBuildWhereUniqueInput
+  create: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput>
+}
+
+export type FreeBuildCreateManyLockChipInputEnvelope = {
+  data: Prisma.FreeBuildCreateManyLockChipInput | Prisma.FreeBuildCreateManyLockChipInput[]
 }
 
 export type FreeBuildUpsertWithWhereUniqueWithoutBladeInput = {
@@ -699,6 +804,7 @@ export type FreeBuildScalarWhereInput = {
   ratchetId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   bitId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   assistBladeId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
+  lockChipId?: Prisma.StringNullableFilter<"FreeBuild"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FreeBuild"> | Date | string
 }
@@ -751,12 +857,29 @@ export type FreeBuildUpdateManyWithWhereWithoutAssistBladeInput = {
   data: Prisma.XOR<Prisma.FreeBuildUpdateManyMutationInput, Prisma.FreeBuildUncheckedUpdateManyWithoutAssistBladeInput>
 }
 
+export type FreeBuildUpsertWithWhereUniqueWithoutLockChipInput = {
+  where: Prisma.FreeBuildWhereUniqueInput
+  update: Prisma.XOR<Prisma.FreeBuildUpdateWithoutLockChipInput, Prisma.FreeBuildUncheckedUpdateWithoutLockChipInput>
+  create: Prisma.XOR<Prisma.FreeBuildCreateWithoutLockChipInput, Prisma.FreeBuildUncheckedCreateWithoutLockChipInput>
+}
+
+export type FreeBuildUpdateWithWhereUniqueWithoutLockChipInput = {
+  where: Prisma.FreeBuildWhereUniqueInput
+  data: Prisma.XOR<Prisma.FreeBuildUpdateWithoutLockChipInput, Prisma.FreeBuildUncheckedUpdateWithoutLockChipInput>
+}
+
+export type FreeBuildUpdateManyWithWhereWithoutLockChipInput = {
+  where: Prisma.FreeBuildScalarWhereInput
+  data: Prisma.XOR<Prisma.FreeBuildUpdateManyMutationInput, Prisma.FreeBuildUncheckedUpdateManyWithoutLockChipInput>
+}
+
 export type FreeBuildCreateManyBladeInput = {
   id?: string
   name: string
   ratchetId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -767,6 +890,7 @@ export type FreeBuildCreateManyRatchetInput = {
   bladeId?: string | null
   bitId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -777,6 +901,7 @@ export type FreeBuildCreateManyBitInput = {
   bladeId?: string | null
   ratchetId?: string | null
   assistBladeId?: string | null
+  lockChipId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -787,6 +912,18 @@ export type FreeBuildCreateManyAssistBladeInput = {
   bladeId?: string | null
   ratchetId?: string | null
   bitId?: string | null
+  lockChipId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FreeBuildCreateManyLockChipInput = {
+  id?: string
+  name: string
+  bladeId?: string | null
+  ratchetId?: string | null
+  bitId?: string | null
+  assistBladeId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -799,6 +936,7 @@ export type FreeBuildUpdateWithoutBladeInput = {
   ratchet?: Prisma.PartUpdateOneWithoutFreeBuildRatchetsNestedInput
   bit?: Prisma.PartUpdateOneWithoutFreeBuildBitsNestedInput
   assistBlade?: Prisma.PartUpdateOneWithoutFreeBuildAssistBladesNestedInput
+  lockChip?: Prisma.PartUpdateOneWithoutFreeBuildLockChipsNestedInput
 }
 
 export type FreeBuildUncheckedUpdateWithoutBladeInput = {
@@ -807,6 +945,7 @@ export type FreeBuildUncheckedUpdateWithoutBladeInput = {
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -817,6 +956,7 @@ export type FreeBuildUncheckedUpdateManyWithoutBladeInput = {
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -829,6 +969,7 @@ export type FreeBuildUpdateWithoutRatchetInput = {
   blade?: Prisma.PartUpdateOneWithoutFreeBuildBladesNestedInput
   bit?: Prisma.PartUpdateOneWithoutFreeBuildBitsNestedInput
   assistBlade?: Prisma.PartUpdateOneWithoutFreeBuildAssistBladesNestedInput
+  lockChip?: Prisma.PartUpdateOneWithoutFreeBuildLockChipsNestedInput
 }
 
 export type FreeBuildUncheckedUpdateWithoutRatchetInput = {
@@ -837,6 +978,7 @@ export type FreeBuildUncheckedUpdateWithoutRatchetInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -847,6 +989,7 @@ export type FreeBuildUncheckedUpdateManyWithoutRatchetInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -859,6 +1002,7 @@ export type FreeBuildUpdateWithoutBitInput = {
   blade?: Prisma.PartUpdateOneWithoutFreeBuildBladesNestedInput
   ratchet?: Prisma.PartUpdateOneWithoutFreeBuildRatchetsNestedInput
   assistBlade?: Prisma.PartUpdateOneWithoutFreeBuildAssistBladesNestedInput
+  lockChip?: Prisma.PartUpdateOneWithoutFreeBuildLockChipsNestedInput
 }
 
 export type FreeBuildUncheckedUpdateWithoutBitInput = {
@@ -867,6 +1011,7 @@ export type FreeBuildUncheckedUpdateWithoutBitInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -877,6 +1022,7 @@ export type FreeBuildUncheckedUpdateManyWithoutBitInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -889,6 +1035,7 @@ export type FreeBuildUpdateWithoutAssistBladeInput = {
   blade?: Prisma.PartUpdateOneWithoutFreeBuildBladesNestedInput
   ratchet?: Prisma.PartUpdateOneWithoutFreeBuildRatchetsNestedInput
   bit?: Prisma.PartUpdateOneWithoutFreeBuildBitsNestedInput
+  lockChip?: Prisma.PartUpdateOneWithoutFreeBuildLockChipsNestedInput
 }
 
 export type FreeBuildUncheckedUpdateWithoutAssistBladeInput = {
@@ -897,6 +1044,7 @@ export type FreeBuildUncheckedUpdateWithoutAssistBladeInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -907,6 +1055,40 @@ export type FreeBuildUncheckedUpdateManyWithoutAssistBladeInput = {
   bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockChipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FreeBuildUpdateWithoutLockChipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blade?: Prisma.PartUpdateOneWithoutFreeBuildBladesNestedInput
+  ratchet?: Prisma.PartUpdateOneWithoutFreeBuildRatchetsNestedInput
+  bit?: Prisma.PartUpdateOneWithoutFreeBuildBitsNestedInput
+  assistBlade?: Prisma.PartUpdateOneWithoutFreeBuildAssistBladesNestedInput
+}
+
+export type FreeBuildUncheckedUpdateWithoutLockChipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FreeBuildUncheckedUpdateManyWithoutLockChipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratchetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistBladeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -920,12 +1102,14 @@ export type FreeBuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   ratchetId?: boolean
   bitId?: boolean
   assistBladeId?: boolean
+  lockChipId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }, ExtArgs["result"]["freeBuild"]>
 
 export type FreeBuildSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -935,12 +1119,14 @@ export type FreeBuildSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   ratchetId?: boolean
   bitId?: boolean
   assistBladeId?: boolean
+  lockChipId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }, ExtArgs["result"]["freeBuild"]>
 
 export type FreeBuildSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -950,12 +1136,14 @@ export type FreeBuildSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   ratchetId?: boolean
   bitId?: boolean
   assistBladeId?: boolean
+  lockChipId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }, ExtArgs["result"]["freeBuild"]>
 
 export type FreeBuildSelectScalar = {
@@ -965,28 +1153,32 @@ export type FreeBuildSelectScalar = {
   ratchetId?: boolean
   bitId?: boolean
   assistBladeId?: boolean
+  lockChipId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FreeBuildOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "bladeId" | "ratchetId" | "bitId" | "assistBladeId" | "createdAt" | "updatedAt", ExtArgs["result"]["freeBuild"]>
+export type FreeBuildOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "bladeId" | "ratchetId" | "bitId" | "assistBladeId" | "lockChipId" | "createdAt" | "updatedAt", ExtArgs["result"]["freeBuild"]>
 export type FreeBuildInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }
 export type FreeBuildIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }
 export type FreeBuildIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   blade?: boolean | Prisma.FreeBuild$bladeArgs<ExtArgs>
   ratchet?: boolean | Prisma.FreeBuild$ratchetArgs<ExtArgs>
   bit?: boolean | Prisma.FreeBuild$bitArgs<ExtArgs>
   assistBlade?: boolean | Prisma.FreeBuild$assistBladeArgs<ExtArgs>
+  lockChip?: boolean | Prisma.FreeBuild$lockChipArgs<ExtArgs>
 }
 
 export type $FreeBuildPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -996,6 +1188,7 @@ export type $FreeBuildPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     ratchet: Prisma.$PartPayload<ExtArgs> | null
     bit: Prisma.$PartPayload<ExtArgs> | null
     assistBlade: Prisma.$PartPayload<ExtArgs> | null
+    lockChip: Prisma.$PartPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1004,6 +1197,7 @@ export type $FreeBuildPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     ratchetId: string | null
     bitId: string | null
     assistBladeId: string | null
+    lockChipId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["freeBuild"]>
@@ -1404,6 +1598,7 @@ export interface Prisma__FreeBuildClient<T, Null = never, ExtArgs extends runtim
   ratchet<T extends Prisma.FreeBuild$ratchetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FreeBuild$ratchetArgs<ExtArgs>>): Prisma.Prisma__PartClient<runtime.Types.Result.GetResult<Prisma.$PartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bit<T extends Prisma.FreeBuild$bitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FreeBuild$bitArgs<ExtArgs>>): Prisma.Prisma__PartClient<runtime.Types.Result.GetResult<Prisma.$PartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assistBlade<T extends Prisma.FreeBuild$assistBladeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FreeBuild$assistBladeArgs<ExtArgs>>): Prisma.Prisma__PartClient<runtime.Types.Result.GetResult<Prisma.$PartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  lockChip<T extends Prisma.FreeBuild$lockChipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FreeBuild$lockChipArgs<ExtArgs>>): Prisma.Prisma__PartClient<runtime.Types.Result.GetResult<Prisma.$PartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1439,6 +1634,7 @@ export interface FreeBuildFieldRefs {
   readonly ratchetId: Prisma.FieldRef<"FreeBuild", 'String'>
   readonly bitId: Prisma.FieldRef<"FreeBuild", 'String'>
   readonly assistBladeId: Prisma.FieldRef<"FreeBuild", 'String'>
+  readonly lockChipId: Prisma.FieldRef<"FreeBuild", 'String'>
   readonly createdAt: Prisma.FieldRef<"FreeBuild", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"FreeBuild", 'DateTime'>
 }
@@ -1895,6 +2091,25 @@ export type FreeBuild$bitArgs<ExtArgs extends runtime.Types.Extensions.InternalA
  * FreeBuild.assistBlade
  */
 export type FreeBuild$assistBladeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Part
+   */
+  select?: Prisma.PartSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Part
+   */
+  omit?: Prisma.PartOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartInclude<ExtArgs> | null
+  where?: Prisma.PartWhereInput
+}
+
+/**
+ * FreeBuild.lockChip
+ */
+export type FreeBuild$lockChipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Part
    */

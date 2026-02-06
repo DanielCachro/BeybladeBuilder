@@ -761,6 +761,7 @@ export const FreeBuildScalarFieldEnum = {
   ratchetId: 'ratchetId',
   bitId: 'bitId',
   assistBladeId: 'assistBladeId',
+  lockChipId: 'lockChipId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -784,7 +785,8 @@ export const DeckBuildScalarFieldEnum = {
   bladeId: 'bladeId',
   ratchetId: 'ratchetId',
   bitId: 'bitId',
-  assistBladeId: 'assistBladeId'
+  assistBladeId: 'assistBladeId',
+  lockChipId: 'lockChipId'
 } as const
 
 export type DeckBuildScalarFieldEnum = (typeof DeckBuildScalarFieldEnum)[keyof typeof DeckBuildScalarFieldEnum]
