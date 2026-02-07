@@ -3,7 +3,7 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import Image from 'next/image'
 import {motion} from 'framer-motion'
-import {useState} from 'react'
+import {useState, useEffect, useRef} from 'react'
 import {PartWithUsage, ensureFakePart} from '../actions'
 
 type PartPickerProps = {
@@ -22,6 +22,12 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	// And inside that card allow selecting Real or Fake
 
 	const [loadingFakes, setLoadingFakes] = useState<Set<string>>(new Set())
+	const [visibleCount, setVisibleCount] = useState(20)
+	const observerTarget = useRef<HTMLDivElement>(null)
+
+	useEffect(() => {
+		setVisibleCount(20)
+	}, [type, search])
 
 	const handleSelectFake = async (part: PartWithUsage, fakeVariant?: PartWithUsage) => {
 		if (fakeVariant) {
@@ -46,9 +52,6 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 		}
 	}
 
-	const genuineParts = parts.filter(
-		p => p.type === type && !p.isFake && p.name.toLowerCase().includes(search.toLowerCase()),
-	)
 	const fakeParts = parts.filter(
 		p => p.type === type && p.isFake && p.name.toLowerCase().includes(search.toLowerCase()),
 	)
@@ -56,9 +59,51 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	// Create a map of fakes for quick lookup
 	const fakesMap = new Map(fakeParts.map(p => [`${p.name}-${p.isCX ? 'CX' : ''}`, p]))
 
+	// Helper to calculate available count consistently
+	const getAvailable = (p: PartWithUsage) => {
+		return getAvailableCount ? getAvailableCount(p) : p.quantity - p.usedInFreeBuilds
+	}
+
+	const genuineParts = parts
+		.filter(p => p.type === type && !p.isFake && p.name.toLowerCase().includes(search.toLowerCase()))
+		.sort((a, b) => {
+			const fakeA = fakesMap.get(`${a.name}-${a.isCX ? 'CX' : ''}`)
+			const totalA = getAvailable(a) + (fakeA ? getAvailable(fakeA) : 0)
+
+			const fakeB = fakesMap.get(`${b.name}-${b.isCX ? 'CX' : ''}`)
+			const totalB = getAvailable(b) + (fakeB ? getAvailable(fakeB) : 0)
+
+			if (totalA !== totalB) {
+				return totalB - totalA // Descending by total available quantity
+			}
+			return a.name.localeCompare(b.name) // Ascending by name
+		})
+
+	const visibleParts = genuineParts.slice(0, visibleCount)
+
+	useEffect(() => {
+		const observer = new IntersectionObserver(
+			entries => {
+				if (entries[0].isIntersecting) {
+					setVisibleCount(prev => Math.min(prev + 20, genuineParts.length))
+				}
+			},
+			{threshold: 0.1, rootMargin: '100px'},
+		)
+
+		if (observerTarget.current) {
+			observer.observe(observerTarget.current)
+		}
+
+		return () => observer.disconnect()
+	}, [genuineParts.length])
+
 	return (
-		<div className='fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4'>
+		<div
+			className='fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4'
+			onClick={onClose}>
 			<motion.div
+				onClick={e => e.stopPropagation()}
 				initial={{scale: 0.9, opacity: 0}}
 				animate={{scale: 1, opacity: 1}}
 				className='bg-slate-900 w-full max-w-5xl max-h-[85vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl shadow-black'>
@@ -72,15 +117,11 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 				</div>
 
 				<div className='p-4 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'>
-					{genuineParts.map(part => {
+					{visibleParts.map(part => {
 						const fakeVariant = fakesMap.get(`${part.name}-${part.isCX ? 'CX' : ''}`)
 
-						const realAvailable = getAvailableCount ? getAvailableCount(part) : part.quantity - part.usedInFreeBuilds
-						const fakeAvailable = fakeVariant
-							? getAvailableCount
-								? getAvailableCount(fakeVariant)
-								: fakeVariant.quantity - fakeVariant.usedInFreeBuilds
-							: 0
+						const realAvailable = getAvailable(part)
+						const fakeAvailable = fakeVariant ? getAvailable(fakeVariant) : 0
 
 						const isRealMissing = realAvailable <= 0
 						const isFakeMissing = fakeAvailable <= 0
@@ -167,6 +208,12 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 						<div className='col-span-full h-64 flex flex-col items-center justify-center text-slate-500 gap-2'>
 							<div className='text-4xl'>🔍</div>
 							<p>No parts found matching &quot;{search}&quot;</p>
+						</div>
+					)}
+
+					{visibleCount < genuineParts.length && (
+						<div ref={observerTarget} className='col-span-full h-10 flex justify-center items-center'>
+							<div className='animate-pulse text-slate-600 text-xs'>Loading more...</div>
 						</div>
 					)}
 				</div>
