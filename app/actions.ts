@@ -360,26 +360,21 @@ export async function updateDeck(
 		}
 
 		if (data.builds) {
+			// Replace all builds: Delete existing -> Create new
+			// This handles reordering, adding/removing slots (3 vs 4), and updates simply.
+			await tx.deckBuild.deleteMany({where: {deckId: id}})
+
 			for (const build of data.builds) {
-				if (build.id) {
-					// Update existing
-					// eslint-disable-next-line @typescript-eslint/no-explicit-any
-					const updateData: any = {}
-					// Only update fields that are explicitly provided (checking undefined)
-					// But usually in forms we pass null for clear.
-					// Let's assume passed values are authoritative.
-
-					if (build.bladeId !== undefined) updateData.bladeId = build.bladeId
-					if (build.ratchetId !== undefined) updateData.ratchetId = build.ratchetId
-					if (build.bitId !== undefined) updateData.bitId = build.bitId
-					if (build.assistBladeId !== undefined) updateData.assistBladeId = build.assistBladeId
-					if (build.lockChipId !== undefined) updateData.lockChipId = build.lockChipId
-
-					await tx.deckBuild.update({
-						where: {id: build.id},
-						data: updateData,
-					})
-				}
+				await tx.deckBuild.create({
+					data: {
+						deckId: id,
+						bladeId: build.bladeId,
+						ratchetId: build.ratchetId,
+						bitId: build.bitId,
+						assistBladeId: build.assistBladeId,
+						lockChipId: build.lockChipId,
+					},
+				})
 			}
 		}
 	})

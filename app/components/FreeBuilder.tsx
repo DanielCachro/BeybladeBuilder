@@ -5,6 +5,8 @@ import {motion, AnimatePresence} from 'framer-motion'
 import {Plus, X, Trash, Edit2, Shield, Hexagon, Circle} from 'lucide-react'
 import {PartWithUsage, createFreeBuild, deleteFreeBuild} from '../actions'
 import PartPicker from './PartPicker'
+import PartTile from './PartTile'
+import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
 
 type FreeBuildWithRelations = Awaited<ReturnType<typeof import('../actions').getFreeBuilds>>[number]
 
@@ -287,12 +289,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 										: 'bg-slate-800/50 border border-slate-700'
 							}`}
 							title={status.messages.length > 0 ? status.messages.join(', ') : undefined}>
-							{status.isIncomplete && (
-								<div className='absolute inset-0 rounded-2xl bg-linear-to-r from-red-500/10 to-transparent pointer-events-none' />
-							)}
-							{status.hasLowStock && !status.isIncomplete && (
-								<div className='absolute inset-0 rounded-2xl bg-linear-to-r from-orange-500/10 to-transparent pointer-events-none' />
-							)}
+							<BuildStatusOverlay status={status} />
 							<div className='relative z-10'>
 								<div className='flex justify-between items-start mb-4'>
 									<h4 className='font-bold text-xl text-white'>{build.name}</h4>
@@ -327,13 +324,8 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 								)}
 
 								{!status.isValid && (
-									<div
-										className={`mt-3 p-2 rounded text-xs border ${
-											status.isIncomplete
-												? 'bg-red-900/40 border-red-700/50 text-red-200'
-												: 'bg-orange-900/40 border-orange-700/50 text-orange-200'
-										}`}>
-										{status.isIncomplete ? '⚠️ Missing parts:' : '⚠️ Low stock:'} {status.messages.join(', ')}
+									<div className='relative z-10'>
+										<BuildStatusAlert status={status} />
 									</div>
 								)}
 							</div>
@@ -404,7 +396,7 @@ function BuildSlot({
 						<div className='font-bold text-white text-sm line-clamp-2'>{part.name}</div>
 						<div
 							className={`text-[10px] mt-1 px-1.5 rounded ${part.isFake ? 'bg-red-900/50 text-red-200' : 'bg-blue-900/50 text-blue-200'}`}>
-							{part.isFake ? 'FAKE' : 'GENUINE'}
+							{part.isFake ? 'COUNTERFEIT' : 'ORIGINAL'}
 						</div>
 					</>
 				) : (
@@ -425,72 +417,4 @@ function BuildSlot({
 	)
 }
 
-function PartTile({
-	label,
-	part,
-	isExtra,
-	usageMap,
-}: {
-	label: string
-	part: {
-		id: string
-		name: string
-		isFake: boolean
-		quantity: number
-		image?: string | null
-	} | null
-	isExtra?: boolean
-	usageMap?: Map<string, number>
-}) {
-	if (!part) {
-		return (
-			<div className='flex flex-col items-center justify-center p-2 rounded bg-red-900/20 text-red-300 border border-red-900/30 min-h-24'>
-				<span className='text-[10px] font-bold opacity-70 mb-1'>{label}</span>
-				<span className='font-medium text-red-400 italic text-xs'>Missing</span>
-			</div>
-		)
-	}
-
-	const usedAll = usageMap ? usageMap.get(part.id) || 0 : 1
-	const isLowStock = part.quantity <= 0 || part.quantity < usedAll
-
-	return (
-		<div
-			className={`flex flex-col items-center p-2 rounded relative overflow-hidden group/tile ${
-				isLowStock
-					? 'bg-orange-900/20 text-orange-200 border border-orange-700/30'
-					: isExtra
-						? 'bg-purple-900/10 text-purple-200 border border-purple-500/20'
-						: 'bg-slate-900/30 text-slate-300 border border-slate-700/30'
-			}`}>
-			<span className='text-[10px] font-bold opacity-50 uppercase tracking-wider mb-2 z-10'>{label}</span>
-
-			<div className={`flex-1 flex items-center justify-center mb-2 z-10 w-full relative ${isExtra ? 'h-12' : 'h-16'}`}>
-				{part.image ? (
-					/* eslint-disable-next-line @next/next/no-img-element */
-					<img src={part.image} alt={part.name} className='w-full h-full object-contain drop-shadow-md' />
-				) : (
-					<div className='w-full h-full flex items-center justify-center bg-slate-950/20 rounded text-xs text-slate-600'>
-						No Img
-					</div>
-				)}
-			</div>
-
-			<span className='font-bold text-xs text-center line-clamp-2 min-h-[2.5em] z-10 px-1 leading-tight'>
-				{part.name}
-			</span>
-
-			{/* Status Badges */}
-			<div className='absolute top-1 right-1 flex flex-col gap-1 items-end z-20'>
-				{part.isFake && (
-					<span className='text-[8px] font-bold px-1 rounded bg-red-900/80 text-red-100 border border-red-500/50'>
-						FAKE
-					</span>
-				)}
-				{isLowStock && (
-					<span className='text-[8px] font-bold px-1 rounded bg-orange-600 text-white shadow-sm'>LOW</span>
-				)}
-			</div>
-		</div>
-	)
-}
+// PartTile moved to ./PartTile.tsx
