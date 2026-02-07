@@ -306,17 +306,21 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 									</div>
 								</div>
 
-								<div className='space-y-2 text-sm'>
-									<PartRow label='Blade' part={build.blade} usageMap={globalUsage} />
-									<PartRow label='Ratchet' part={build.ratchet} usageMap={globalUsage} />
-									<PartRow label='Bit' part={build.bit} usageMap={globalUsage} />
-									{build.assistBlade && (
-										<PartRow label='Assist' part={build.assistBlade} usageMap={globalUsage} highlight />
-									)}
-									{build.lockChip && (
-										<PartRow label='Lock Chip' part={build.lockChip} usageMap={globalUsage} highlight />
-									)}
+								<div className='grid grid-cols-3 gap-2 mb-2'>
+									<PartTile label='Blade' part={build.blade} usageMap={globalUsage} />
+									<PartTile label='Ratchet' part={build.ratchet} usageMap={globalUsage} />
+									<PartTile label='Bit' part={build.bit} usageMap={globalUsage} />
 								</div>
+								{(build.assistBlade || build.lockChip) && (
+									<div className='grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-slate-700/50'>
+										{build.assistBlade && (
+											<PartTile label='Assist' part={build.assistBlade} usageMap={globalUsage} isExtra />
+										)}
+										{build.lockChip && (
+											<PartTile label='Lock Chip' part={build.lockChip} usageMap={globalUsage} isExtra />
+										)}
+									</div>
+								)}
 
 								{!status.isValid && (
 									<div
@@ -362,7 +366,11 @@ function BuildSlot({
 	isEmpty,
 }: {
 	label: string
-	part?: {name: string; isFake: boolean} | null
+	part?: {
+		name: string
+		isFake: boolean
+		image?: string | null
+	} | null
 	icon: React.ReactNode
 	onClick: () => void
 	onRemove?: () => void
@@ -378,7 +386,14 @@ function BuildSlot({
         ${part ? 'bg-slate-800 border-slate-600' : 'bg-slate-900/50 border-slate-700 hover:border-slate-500'}
         ${isEmpty ? 'cursor-not-allowed border-none bg-slate-900/20' : ''}
       `}>
-				<div className={`mb-2 ${color}`}>{icon}</div>
+				{!part?.image && <div className={`mb-2 ${color}`}>{icon}</div>}
+				{part?.image && (
+					<div className='mb-2 h-14 flex items-center justify-center relative'>
+						{/* eslint-disable-next-line @next/next/no-img-element */}
+						<img src={part.image} alt={part.name} className='w-full h-full object-contain drop-shadow-lg' />
+					</div>
+				)}
+
 				<div className='text-xs text-slate-500 uppercase font-bold tracking-wider mb-1'>{label}</div>
 				{part ? (
 					<>
@@ -406,22 +421,28 @@ function BuildSlot({
 	)
 }
 
-function PartRow({
+function PartTile({
 	label,
 	part,
-	highlight,
+	isExtra,
 	usageMap,
 }: {
 	label: string
-	part: {id: string; name: string; isFake: boolean; quantity: number} | null
-	highlight?: boolean
+	part: {
+		id: string
+		name: string
+		isFake: boolean
+		quantity: number
+		image?: string | null
+	} | null
+	isExtra?: boolean
 	usageMap?: Map<string, number>
 }) {
 	if (!part) {
 		return (
-			<div className='flex justify-between items-center p-2 rounded bg-red-900/30 text-red-300'>
-				<span className='text-xs font-bold opacity-70 w-16'>{label}</span>
-				<span className='font-medium text-red-400 italic'>Missing</span>
+			<div className='flex flex-col items-center justify-center p-2 rounded bg-red-900/20 text-red-300 border border-red-900/30 min-h-24'>
+				<span className='text-[10px] font-bold opacity-70 mb-1'>{label}</span>
+				<span className='font-medium text-red-400 italic text-xs'>Missing</span>
 			</div>
 		)
 	}
@@ -431,17 +452,41 @@ function PartRow({
 
 	return (
 		<div
-			className={`flex justify-between items-center p-2 rounded ${
+			className={`flex flex-col items-center p-2 rounded relative overflow-hidden group/tile ${
 				isLowStock
-					? 'bg-orange-900/30 text-orange-300 border border-orange-700/50'
-					: highlight
-						? 'bg-purple-900/20 text-purple-200'
-						: 'bg-slate-900/50 text-slate-300'
+					? 'bg-orange-900/20 text-orange-200 border border-orange-700/30'
+					: isExtra
+						? 'bg-purple-900/10 text-purple-200 border border-purple-500/20'
+						: 'bg-slate-900/30 text-slate-300 border border-slate-700/30'
 			}`}>
-			<span className='text-xs font-bold opacity-70 w-16'>{label}</span>
-			<span className='font-medium truncate flex-1 text-right'>{part.name}</span>
-			{part.isFake && <span className='ml-2 text-[10px] text-red-400'>COUNTERFEIT</span>}
-			{isLowStock && <span className='ml-2 text-[10px] font-bold text-orange-400'>LOW STOCK</span>}
+			<span className='text-[10px] font-bold opacity-50 uppercase tracking-wider mb-2 z-10'>{label}</span>
+
+			<div className={`flex-1 flex items-center justify-center mb-2 z-10 w-full relative ${isExtra ? 'h-12' : 'h-16'}`}>
+				{part.image ? (
+					/* eslint-disable-next-line @next/next/no-img-element */
+					<img src={part.image} alt={part.name} className='w-full h-full object-contain drop-shadow-md' />
+				) : (
+					<div className='w-full h-full flex items-center justify-center bg-slate-950/20 rounded text-xs text-slate-600'>
+						No Img
+					</div>
+				)}
+			</div>
+
+			<span className='font-bold text-xs text-center line-clamp-2 min-h-[2.5em] z-10 px-1 leading-tight'>
+				{part.name}
+			</span>
+
+			{/* Status Badges */}
+			<div className='absolute top-1 right-1 flex flex-col gap-1 items-end z-20'>
+				{part.isFake && (
+					<span className='text-[8px] font-bold px-1 rounded bg-red-900/80 text-red-100 border border-red-500/50'>
+						FAKE
+					</span>
+				)}
+				{isLowStock && (
+					<span className='text-[8px] font-bold px-1 rounded bg-orange-600 text-white shadow-sm'>LOW</span>
+				)}
+			</div>
 		</div>
 	)
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import {useState} from 'react'
+import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
 import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
@@ -41,12 +42,14 @@ export default function Inventory({parts}: {parts: PartWithUsage[]}) {
 function InventorySection({parts}: {parts: GroupedPart[]}) {
 	if (parts.length === 0) return null
 
+	const sortByName = (a: GroupedPart, b: GroupedPart) => a.original.name.localeCompare(b.original.name)
+
 	const grouped = {
-		BLADE: parts.filter(p => p.original.type === 'BLADE'),
-		ASSIST_BLADE: parts.filter(p => p.original.type === 'ASSIST_BLADE'),
-		RATCHET: parts.filter(p => p.original.type === 'RATCHET'),
-		BIT: parts.filter(p => p.original.type === 'BIT'),
-		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP'),
+		BLADE: parts.filter(p => p.original.type === 'BLADE').sort(sortByName),
+		ASSIST_BLADE: parts.filter(p => p.original.type === 'ASSIST_BLADE').sort(sortByName),
+		RATCHET: parts.filter(p => p.original.type === 'RATCHET').sort(sortByName),
+		BIT: parts.filter(p => p.original.type === 'BIT').sort(sortByName),
+		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
 	}
 
 	return (
@@ -125,15 +128,20 @@ function PartCard({item}: {item: GroupedPart}) {
 			{/* Image */}
 			{original.image && (
 				<div className='mb-3 h-24 w-full flex items-center justify-center bg-slate-950/30 rounded-lg overflow-hidden relative'>
-					<img src={original.image} alt={original.name} className='h-full object-contain' />
+					<Image
+						src={original.image}
+						alt={original.name}
+						fill
+						sizes='(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw'
+						className='object-contain p-2'
+					/>
 					{original.isCX && (
-						<span className='absolute top-1 right-1 text-[8px] uppercase font-bold px-1.5 py-0.5 rounded bg-purple-900 text-purple-100 border border-purple-500'>
+						<span className='absolute top-1 right-1 text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-purple-900 text-purple-100 border border-purple-500 z-10'>
 							CX
 						</span>
 					)}
 				</div>
 			)}
-
 			<div className='mb-2'>
 				<div className='text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-0.5'>
 					{original.type.replace('_', ' ')}
@@ -142,7 +150,6 @@ function PartCard({item}: {item: GroupedPart}) {
 					{original.name}
 				</h4>
 			</div>
-
 			{/* Controls Container */}
 			<div className='space-y-2 mt-3'>
 				{/* Genuine Controls */}
@@ -183,7 +190,6 @@ function PartCard({item}: {item: GroupedPart}) {
 					</div>
 				</div>
 			</div>
-
 			<div className='flex justify-between items-center mt-2 h-3'>
 				<div className='text-[10px] text-slate-400'>
 					Used: {original.usedInFreeBuilds}

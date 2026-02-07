@@ -50,11 +50,33 @@ async function main() {
 		}
 
 		try {
+			// Find existing part
 			const existing = await prisma.part.findFirst({
 				where: {name: item.name, type: type, isFake: false},
 			})
 
-			if (!existing) {
+			if (existing) {
+				// Update image if it changed
+				if (existing.image !== item.imageUrl) {
+					console.log(`Updating image for ${item.name}...`)
+					await prisma.part.update({
+						where: {id: existing.id},
+						data: {image: item.imageUrl},
+					})
+				}
+
+				// Ensure fakes are synced (even if genuine didn't change this run)
+				await prisma.part.updateMany({
+					where: {
+						name: item.name,
+						type: type,
+						isFake: true,
+						NOT: {image: item.imageUrl},
+					},
+					data: {image: item.imageUrl},
+				})
+			} else {
+				console.log(`Creating new part ${item.name}...`)
 				await prisma.part.create({
 					data: {
 						name: item.name,

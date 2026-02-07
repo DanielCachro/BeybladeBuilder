@@ -1,1292 +1,1322 @@
 [
-  {
-    "name": "Accel",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitAccel.webp",
-    "stats": "ATK:40, DEF:10, STM:10, Waga:2.6g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Ball",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitBall.webp",
-    "stats": "ATK:15, DEF:25, STM:50, Waga:2.1g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Bound Spike",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitBoundSpike.webp",
-    "stats": "ATK:5, DEF:60, STM:30, Waga:2g, DASH:5, B-RES:30"
-  },
-  {
-    "name": "Cyclone",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitCyclone.webp",
-    "stats": "ATK:40, DEF:5, STM:10, Waga:2.1g, DASH:45, B-RES:80"
-  },
-  {
-    "name": "Disk Ball",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitDiskBall.webp",
-    "stats": "ATK:15, DEF:20, STM:55, Waga:3.2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Dot",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitDot.webp",
-    "stats": "ATK:10, DEF:55, STM:25, Waga:2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Elevate",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitElevate.webp",
-    "stats": "ATK:30, DEF:15, STM:20, Waga:3.2g, DASH:35, B-RES:30"
-  },
-  {
-    "name": "Flat",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitFlat.webp",
-    "stats": "ATK:40, DEF:15, STM:10, Waga:2.2g, DASH:35, B-RES:80"
-  },
-  {
-    "name": "Free Ball",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitFreeBall.webp",
-    "stats": "ATK:10, DEF:25, STM:60, Waga:1.9g, DASH:15, B-RES:30"
-  },
-  {
-    "name": "Gear Ball",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGearBall.webp",
-    "stats": "ATK:10, DEF:15, STM:45, Waga:2g, DASH:30, B-RES:30"
-  },
-  {
-    "name": "Gear Flat",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGearFlat.webp",
-    "stats": "ATK:50, DEF:5, STM:5, Waga:2.3g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Gear Needle",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGearNeedle.webp",
-    "stats": "ATK:20, DEF:40, STM:10, Waga:2g, DASH:30, B-RES:30"
-  },
-  {
-    "name": "Gear Point",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGearPoint.webp",
-    "stats": "ATK:30, DEF:25, STM:15, Waga:2.3g, DASH:30, B-RES:80"
-  },
-  {
-    "name": "Gear Rush",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGearRush.webp",
-    "stats": "ATK:45, DEF:10, STM:10, Waga:2.1g, DASH:35, B-RES:80"
-  },
-  {
-    "name": "Glide",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitGlide.webp",
-    "stats": "ATK:20, DEF:10, STM:55, Waga:2.5g, DASH:15, B-RES:30"
-  },
-  {
-    "name": "Hexa",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitHexa.webp",
-    "stats": "ATK:30, DEF:35, STM:20, Waga:2.6g, DASH:15, B-RES:80"
-  },
-  {
-    "name": "High Needle",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitHighNeedle.webp",
-    "stats": "ATK:15, DEF:55, STM:20, Waga:2.2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "High Taper",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitHighTaper.webp",
-    "stats": "ATK:30, DEF:25, STM:20, Waga:2.2g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Jolt BETA",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitJolt.png",
-    "stats": "ATK:35, DEF:10, STM:15, Waga:0g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Kick",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitKick.webp",
-    "stats": "ATK:35, DEF:25, STM:15, Waga:2.2g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Level",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitLevel.webp",
-    "stats": "ATK:40, DEF:5, STM:15, Waga:2.7g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Low Flat",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitLowFlat.webp",
-    "stats": "ATK:45, DEF:5, STM:10, Waga:2.1g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Low Orb",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitLowOrb.webp",
-    "stats": "ATK:5, DEF:25, STM:55, Waga:1.85g, DASH:15, B-RES:30"
-  },
-  {
-    "name": "Low Rush",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitLowRush.webp",
-    "stats": "ATK:45, DEF:5, STM:10, Waga:1.9g, DASH:35, B-RES:80"
-  },
-  {
-    "name": "Merge",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitMerge.webp",
-    "stats": "ATK:50, DEF:20, STM:10, Waga:3.4g, DASH:20, B-RES:80"
-  },
-  {
-    "name": "Metal Needle",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitMetalNeedle.webp",
-    "stats": "ATK:8, DEF:57, STM:30, Waga:2.8g, DASH:5, B-RES:30"
-  },
-  {
-    "name": "Needle",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitNeedle.webp",
-    "stats": "ATK:10, DEF:50, STM:30, Waga:2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Orb",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitOrb.webp",
-    "stats": "ATK:10, DEF:30, STM:50, Waga:2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Point",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitPoint.webp",
-    "stats": "ATK:25, DEF:25, STM:25, Waga:2.2g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Quake",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitQuake.webp",
-    "stats": "ATK:55, DEF:15, STM:5, Waga:2.2g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Rubber Accel",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitRubberAccel.webp",
-    "stats": "ATK:60, DEF:17, STM:3, Waga:3.1g, DASH:20, B-RES:80"
-  },
-  {
-    "name": "Rush",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitRush.webp",
-    "stats": "ATK:40, DEF:10, STM:20, Waga:2.1g, DASH:30, B-RES:80"
-  },
-  {
-    "name": "Spike",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitSpike.webp",
-    "stats": "ATK:10, DEF:45, STM:35, Waga:2g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Taper",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitTaper.webp",
-    "stats": "ATK:35, DEF:20, STM:20, Waga:2.2g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Trans Kick",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitTransKick.webp",
-    "stats": "ATK:35, DEF:30, STM:20, Waga:2.3g, DASH:15, B-RES:80"
-  },
-  {
-    "name": "Trans Point",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitTransPoint.webp",
-    "stats": "ATK:35, DEF:25, STM:25, Waga:2.4g, DASH:15, B-RES:80"
-  },
-  {
-    "name": "Under Flat",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitUnderFlat.webp",
-    "stats": "ATK:55, DEF:5, STM:5, Waga:2g, DASH:35, B-RES:80"
-  },
-  {
-    "name": "Under Needle",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitUnderNeedle.webp",
-    "stats": "ATK:10, DEF:60, STM:20, Waga:1.9g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Unite",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitUnite.webp",
-    "stats": "ATK:25, DEF:25, STM:30, Waga:2.1g, DASH:25, B-RES:80"
-  },
-  {
-    "name": "Vortex",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitVortex.webp",
-    "stats": "ATK:45, DEF:10, STM:5, Waga:2.2g, DASH:40, B-RES:80"
-  },
-  {
-    "name": "Wall Ball",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitWallBall.webp",
-    "stats": "ATK:15, DEF:30, STM:45, Waga:2.41g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Wedge",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitWedge.webp",
-    "stats": "ATK:5, DEF:55, STM:30, Waga:1.83g, DASH:10, B-RES:30"
-  },
-  {
-    "name": "Zap",
-    "type": "Bit",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BitZap.webp",
-    "stats": "ATK:30, DEF:20, STM:15, Waga:2.5g, DASH:35, B-RES:80"
-  },
-  {
-    "name": "BearScratch",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSavage-Bear.webp",
-    "stats": "ATK:25, DEF:45, STM:30, Waga:29.6g"
-  },
-  {
-    "name": "Bite Croc",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeBite-Croc.webp",
-    "stats": "ATK:60, DEF:22, STM:18, Waga:34.1g"
-  },
-  {
-    "name": "BlackShell",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeBlackShell.webp",
-    "stats": "ATK:10, DEF:65, STM:25, Waga:32.4g"
-  },
-  {
-    "name": "Bumblebee",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeBumblebee.webp",
-    "stats": "ATK:21, DEF:55, STM:24, Waga:34.8g"
-  },
-  {
-    "name": "Captain America",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeCaptainAmerica.webp",
-    "stats": "ATK:55, DEF:28, STM:17, Waga:32.3g"
-  },
-  {
-    "name": "Chewbacca",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeChewbacca.webp",
-    "stats": "ATK:22, DEF:23, STM:55, Waga:31.8g"
-  },
-  {
-    "name": "CobaltDragoon",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeCobaltDragoon.webp",
-    "stats": "ATK:60, DEF:15, STM:25, Waga:37.8g"
-  },
-  {
-    "name": "CobaltDrake",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeCobaltDrake.webp",
-    "stats": "ATK:65, DEF:30, STM:20, Waga:37.3g"
-  },
-  {
-    "name": "CrimsonGaruda",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeCrimsonGaruda.webp",
-    "stats": "ATK:45, DEF:25, STM:30, Waga:35g"
-  },
-  {
-    "name": "Darth Vader",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDarth_Vader.webp",
-    "stats": "ATK:28, DEF:60, STM:12, Waga:30.7g"
-  },
-  {
-    "name": "DracielShield",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDracielShield.webp",
-    "stats": "ATK:30, DEF:50, STM:20, Waga:28g"
-  },
-  {
-    "name": "DragoonStorm",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDragoon-Storm.webp",
-    "stats": "ATK:55, DEF:30, STM:15, Waga:25.1g"
-  },
-  {
-    "name": "DranDagger",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDranDagger.webp",
-    "stats": "ATK:50, DEF:25, STM:25, Waga:36g"
-  },
-  {
-    "name": "DranSword",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDranSword.webp",
-    "stats": "ATK:55, DEF:25, STM:20, Waga:35.1g"
-  },
-  {
-    "name": "DranzerSpiral",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDranzerSpiral.webp",
-    "stats": "ATK:35, DEF:30, STM:35, Waga:27.7g"
-  },
-  {
-    "name": "DrigerSlash",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDrigerSlash.webp",
-    "stats": "ATK:40, DEF:35, STM:25, Waga:28.6g"
-  },
-  {
-    "name": "General Grievous",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeGeneral_Grievous.webp",
-    "stats": "ATK:22, DEF:55, STM:28, Waga:31g"
-  },
-  {
-    "name": "GillShark",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeGill-Shark.webp",
-    "stats": "ATK:20, DEF:25, STM:55, Waga:29.6g"
-  },
-  {
-    "name": "GoatTackle",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTackle-Goat.webp",
-    "stats": "ATK:13, DEF:65, STM:22, Waga:31.5g"
-  },
-  {
-    "name": "Green Goblin",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeGreen_Goblin.webp",
-    "stats": "ATK:17, DEF:28, STM:55, Waga:31.7g"
-  },
-  {
-    "name": "HellsChain",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeHellsChain.webp",
-    "stats": "ATK:35, DEF:40, STM:25, Waga:32.2g"
-  },
-  {
-    "name": "HellsScythe",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeHellsScythe.webp",
-    "stats": "ATK:30, DEF:35, STM:35, Waga:33g"
-  },
-  {
-    "name": "Iron Man",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeIron_Man.webp",
-    "stats": "ATK:17, DEF:55, STM:28, Waga:33.6g"
-  },
-  {
-    "name": "KnightLance",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeKnightLance.webp",
-    "stats": "ATK:25, DEF:60, STM:15, Waga:32.9g"
-  },
-  {
-    "name": "KnightShield",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeKnightShield.webp",
-    "stats": "ATK:20, DEF:55, STM:25, Waga:34.8g"
-  },
-  {
-    "name": "KongYell",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeYell-Kong.webp",
-    "stats": "ATK:13, DEF:37, STM:50, Waga:31.1g"
-  },
-  {
-    "name": "LeonClaw",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeLeonClaw.webp",
-    "stats": "ATK:40, DEF:40, STM:20, Waga:31.4g"
-  },
-  {
-    "name": "Lightning L-Drago (Rapid-Hit Type)",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeLightningL_(Rapid-Hit_Type).webp",
-    "stats": "ATK:50, DEF:30, STM:20, Waga:33.5g"
-  },
-  {
-    "name": "Lightning L-Drago (Upper Type)",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeLightningL_(Upper_Type).webp",
-    "stats": "ATK:55, DEF:25, STM:20, Waga:34g"
-  },
-  {
-    "name": "Luke Skywalker",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeLuke_Skywalker.webp",
-    "stats": "ATK:23, DEF:55, STM:22, Waga:31.5g"
-  },
-  {
-    "name": "MammothTusk",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTusk-Mammoth.webp",
-    "stats": "ATK:33, DEF:35, STM:32, Waga:32g"
-  },
-  {
-    "name": "Mandalorian",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMandalorian.webp",
-    "stats": "ATK:30.3, DEF:40, STM:43, Waga:17g"
-  },
-  {
-    "name": "Megatron",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMegatron.webp",
-    "stats": "ATK:27, DEF:35, STM:38, Waga:31.1g"
-  },
-  {
-    "name": "Miles Morales",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMiles_Morales.webp",
-    "stats": "ATK:12, DEF:33, STM:55, Waga:31.7g"
-  },
-  {
-    "name": "Moff Gideon",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMoff_Gideon.webp",
-    "stats": "ATK:32, DEF:35, STM:33, Waga:30.5g"
-  },
-  {
-    "name": "Obi-Wan Kenobi",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeObi-Wan_Kenobi.webp",
-    "stats": "ATK:23, DEF:60, STM:17, Waga:30.6g"
-  },
-  {
-    "name": "Optimus Primal",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeOptimus_Primal.webp",
-    "stats": "ATK:60, DEF:27, STM:13, Waga:35.7g"
-  },
-  {
-    "name": "Optimus Prime",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeOptimus_Prime.webp",
-    "stats": "ATK:22, DEF:55, STM:23, Waga:33.3g"
-  },
-  {
-    "name": "PhoenixFeather",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladePhoenixFeather.webp",
-    "stats": "ATK:50, DEF:20, STM:30, Waga:33.3g"
-  },
-  {
-    "name": "PhoenixWing",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladePhoenixWing.webp",
-    "stats": "ATK:60, DEF:25, STM:15, Waga:39g"
-  },
-  {
-    "name": "PteraSwing",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTalon-Ptera.webp",
-    "stats": "ATK:27, DEF:23, STM:50, Waga:34.4g"
-  },
-  {
-    "name": "Quetzalcoatlus",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeQuetzalcoatlus.webp",
-    "stats": "ATK:27, DEF:23, STM:50, Waga:34.3g"
-  },
-  {
-    "name": "Red Hulk",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeRed_Hulk.webp",
-    "stats": "ATK:65, DEF:27, STM:8, Waga:36.3g"
-  },
-  {
-    "name": "RhinoHorn",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeRhinoHorn.webp",
-    "stats": "ATK:20, DEF:50, STM:30, Waga:32.7g"
-  },
-  {
-    "name": "Rock Leone",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeRock-Leone.webp",
-    "stats": "ATK:30, DEF:55, STM:15, Waga:29.8g"
-  },
-  {
-    "name": "SamuraiCalibur",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSamuraiCalibur.webp",
-    "stats": "ATK:40, DEF:30, STM:30, Waga:36g"
-  },
-  {
-    "name": "SamuraiSteel",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSteel-Samurai.webp",
-    "stats": "ATK:40, DEF:37, STM:23, Waga:31.2g"
-  },
-  {
-    "name": "SharkEdge",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSharkEdge.webp",
-    "stats": "ATK:60, DEF:25, STM:15, Waga:34.5g"
-  },
-  {
-    "name": "ShelterDrake",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeShelterDrake.webp",
-    "stats": "ATK:25, DEF:40, STM:35, Waga:32.6g"
-  },
-  {
-    "name": "ShinobiKnife",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeKnifeShinobi.webp",
-    "stats": "ATK:23, DEF:50, STM:27, Waga:30.9g"
-  },
-  {
-    "name": "Shockwave",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeShockwave.webp",
-    "stats": "ATK:32, DEF:18, STM:50, Waga:34.7g"
-  },
-  {
-    "name": "SphinxCowl",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSphinxCowl.webp",
-    "stats": "ATK:35, DEF:55, STM:10, Waga:32.7g"
-  },
-  {
-    "name": "Spider-Man",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSpider-Man.webp",
-    "stats": "ATK:33, DEF:17, STM:50, Waga:33.2g"
-  },
-  {
-    "name": "Spinosaurus",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSpinosaurus.webp",
-    "stats": "ATK:60, DEF:28, STM:12, Waga:36g"
-  },
-  {
-    "name": "Starscream",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeStarscream.webp",
-    "stats": "ATK:18, DEF:27, STM:55, Waga:29.5g"
-  },
-  {
-    "name": "StormPegasis",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeStorm-Pegasis.webp",
-    "stats": "ATK:55, DEF:15, STM:30, Waga:31g"
-  },
-  {
-    "name": "Stormtrooper",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeStormtrooper.webp",
-    "stats": "ATK:18, DEF:50, STM:32, Waga:33.6g"
-  },
-  {
-    "name": "T.Rex",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeT._Rex.webp",
-    "stats": "ATK:65, DEF:30, STM:5, Waga:37g"
-  },
-  {
-    "name": "Thanos",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeThanos.webp",
-    "stats": "ATK:22, DEF:60, STM:18, Waga:29.5g"
-  },
-  {
-    "name": "TriceraPress",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTriceraPress.webp",
-    "stats": "ATK:20, DEF:65, STM:15, Waga:36.5g"
-  },
-  {
-    "name": "TriceraSpiky",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTriceraSpiky.webp",
-    "stats": "ATK:32, DEF:55, STM:13, Waga:29.9g"
-  },
-  {
-    "name": "Trypio BETA",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Trypio_3-60N.webp",
-    "stats": "ATK:0, DEF:0, STM:0, Waga:0g"
-  },
-  {
-    "name": "TyrannoBeat",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeTyrannoBeat.webp",
-    "stats": "ATK:65, DEF:30, STM:5, Waga:37g"
-  },
-  {
-    "name": "TyrannoRoar",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeRoar-Tyranno.webp",
-    "stats": "ATK:60, DEF:28, STM:12, Waga:36g"
-  },
-  {
-    "name": "UnicornSting",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeUnicornSting.webp",
-    "stats": "ATK:35, DEF:35, STM:30, Waga:34g"
-  },
-  {
-    "name": "Venom",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeVenom.webp",
-    "stats": "ATK:55, DEF:22, STM:23, Waga:34.3g"
-  },
-  {
-    "name": "VictoryValkyrie",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeVictory-Valkyrie.webp",
-    "stats": "ATK:55, DEF:20, STM:25, Waga:33.2g"
-  },
-  {
-    "name": "ViperTail",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeViperTail.webp",
-    "stats": "ATK:30, DEF:20, STM:50, Waga:34.7g"
-  },
-  {
-    "name": "WeissTiger",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWeissTiger.webp",
-    "stats": "ATK:45, DEF:30, STM:25, Waga:34.6g"
-  },
-  {
-    "name": "WhaleWave",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWhaleWave.webp",
-    "stats": "ATK:45, DEF:35, STM:20, Waga:38.2g"
-  },
-  {
-    "name": "WizardArrow",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWizardArrow.webp",
-    "stats": "ATK:15, DEF:30, STM:55, Waga:31.8g"
-  },
-  {
-    "name": "WyvernGale",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWyvernGale.webp",
-    "stats": "ATK:10, DEF:40, STM:50, Waga:31.9g"
-  },
-  {
-    "name": "XenoXcalibur",
-    "type": "Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeXenoXcalibur.webp",
-    "stats": "ATK:65, DEF:25, STM:10, Waga:31g"
-  },
-  {
-    "name": "Assault",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeAssault.webp",
-    "stats": "ATK:25, DEF:10, STM:5, Waga:5g"
-  },
-  {
-    "name": "Bumper",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeBumper.webp",
-    "stats": "ATK:10, DEF:20, STM:10, Waga:5.3g"
-  },
-  {
-    "name": "Charge",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeCharge.webp",
-    "stats": "ATK:15, DEF:20, STM:5, Waga:5g"
-  },
-  {
-    "name": "Dual (Upper)",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeDual.webp",
-    "stats": "ATK:17, DEF:13, STM:10, Waga:5.9g"
-  },
-  {
-    "name": "Free",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeFree.webp",
-    "stats": "ATK:5, DEF:20, STM:25, Waga:5.8g"
-  },
-  {
-    "name": "Heavy",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeHeavy.webp",
-    "stats": "ATK:17, DEF:17, STM:11, Waga:7.8g"
-  },
-  {
-    "name": "Jaggy",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeJaggy.webp",
-    "stats": "ATK:20, DEF:15, STM:5, Waga:4.9g"
-  },
-  {
-    "name": "Massive",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeMassive.webp",
-    "stats": "ATK:15, DEF:15, STM:10, Waga:5.3g"
-  },
-  {
-    "name": "Round",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeRound.webp",
-    "stats": "ATK:10, DEF:10, STM:20, Waga:4.7g"
-  },
-  {
-    "name": "Slash",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeSlash.webp",
-    "stats": "ATK:10, DEF:20, STM:10, Waga:4.7g"
-  },
-  {
-    "name": "Turn (Stamina)",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeTurn.webp",
-    "stats": "ATK:10, DEF:10, STM:20, Waga:5.9g"
-  },
-  {
-    "name": "Wheel",
-    "type": "Cx Assist Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/AssistBladeWheel.webp",
-    "stats": "ATK:5, DEF:15, STM:20, Waga:7.2g"
-  },
-  {
-    "name": "Cerberus",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipCerberus.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Dran",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipDran.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Emperor",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipEmperor.webp",
-    "stats": "Waga:4.7g"
-  },
-  {
-    "name": "Fox",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipFox.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Hells",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipHells.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Hornet",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipHornet.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Kraken",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipKraken.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Leon",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipLeon.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Pegasus",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipPegasus.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Perseus",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipPerseus.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Rhino",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipRhino.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Sol",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipSol.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Stag",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipStag.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Valkyrie",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipValkyrie.webp",
-    "stats": "Waga:5.6g"
-  },
-  {
-    "name": "Whale",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipWhale.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Wizard",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipWizard.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Wolf",
-    "type": "Cx Lock Chip",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/LockChipWolf.webp",
-    "stats": "Waga:1.7g"
-  },
-  {
-    "name": "Antler",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Antler.webp",
-    "stats": "ATK:8, DEF:15, STM:37, Waga:28.8g"
-  },
-  {
-    "name": "Arc",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeArc.webp",
-    "stats": "ATK:10, DEF:10, STM:40, Waga:29.2g"
-  },
-  {
-    "name": "Blast",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeBlast.webp",
-    "stats": "ATK:50, DEF:10, STM:15, Waga:32.8g"
-  },
-  {
-    "name": "Brave",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeBrave.webp",
-    "stats": "ATK:40, DEF:10, STM:10, Waga:31.2g"
-  },
-  {
-    "name": "Brush",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeBrush.webp",
-    "stats": "ATK:40, DEF:15, STM:5, Waga:30.3g"
-  },
-  {
-    "name": "Dark",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeDark.webp",
-    "stats": "ATK:10, DEF:40, STM:10, Waga:30.3g"
-  },
-  {
-    "name": "Eclipse (Upper)",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/eclipse.webp",
-    "stats": "ATK:30, DEF:20, STM:10, Waga:32.3g"
-  },
-  {
-    "name": "Fang",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeFang.webp",
-    "stats": "ATK:35, DEF:10, STM:15, Waga:29.1g"
-  },
-  {
-    "name": "Flame",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeFlame.webp",
-    "stats": "ATK:5, DEF:15, STM:40, Waga:28.5g"
-  },
-  {
-    "name": "Fort",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeFort.webp",
-    "stats": "ATK:24, DEF:12, STM:24, Waga:29g"
-  },
-  {
-    "name": "Hunt",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeHunt.webp",
-    "stats": "ATK:20, DEF:10, STM:30, Waga:31.6g"
-  },
-  {
-    "name": "Might",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeMight.webp",
-    "stats": "ATK:25, DEF:25, STM:25, Waga:33.1g"
-  },
-  {
-    "name": "Reaper",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeReaper.webp",
-    "stats": "ATK:25, DEF:10, STM:25, Waga:29g"
-  },
-  {
-    "name": "Volt",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeVolt.webp",
-    "stats": "ATK:45, DEF:15, STM:15, Waga:31g"
-  },
-  {
-    "name": "Wriggle",
-    "type": "Cx Main Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/MainBladeWriggle.webp",
-    "stats": "ATK:18, DEF:2, STM:40, Waga:29.3g"
-  },
-  {
-    "name": "0-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet0-60.webp",
-    "stats": "ATK:3, DEF:14, STM:13, Waga:6.9g"
-  },
-  {
-    "name": "0-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet0-70.webp",
-    "stats": "ATK:3, DEF:13, STM:14, Waga:7g"
-  },
-  {
-    "name": "0-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet0-80.webp",
-    "stats": "ATK:3, DEF:12, STM:15, Waga:7.6g"
-  },
-  {
-    "name": "1-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet1-60.webp",
-    "stats": "ATK:17, DEF:9, STM:4, Waga:6g"
-  },
-  {
-    "name": "1-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet1-70.webp",
-    "stats": "ATK:17, DEF:6, STM:7, Waga:7.3g"
-  },
-  {
-    "name": "1-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet1-80.webp",
-    "stats": "ATK:17, DEF:4, STM:9, Waga:6.7g"
-  },
-  {
-    "name": "2-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet2-60.webp",
-    "stats": "ATK:16, DEF:8, STM:6, Waga:6.2g"
-  },
-  {
-    "name": "2-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet2-70.webp",
-    "stats": "ATK:10, DEF:12, STM:8, Waga:6.4g"
-  },
-  {
-    "name": "2-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet2-80.webp",
-    "stats": "ATK:10, DEF:11, STM:9, Waga:6.9g"
-  },
-  {
-    "name": "3-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet3-60.webp",
-    "stats": "ATK:15, DEF:9, STM:6, Waga:6.4g"
-  },
-  {
-    "name": "3-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet3-70.webp",
-    "stats": "ATK:15, DEF:8, STM:7, Waga:6.4g"
-  },
-  {
-    "name": "3-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet3-80.webp",
-    "stats": "ATK:15, DEF:7, STM:8, Waga:7.1g"
-  },
-  {
-    "name": "3-85",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet3-85.webp",
-    "stats": "ATK:5, DEF:15, STM:10, Waga:4.7g"
-  },
-  {
-    "name": "4-50",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet4-50.webp",
-    "stats": "ATK:12, DEF:13, STM:5, Waga:5.9g"
-  },
-  {
-    "name": "4-55",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet4-55.webp",
-    "stats": "ATK:7, DEF:11, STM:12, Waga:4.8g"
-  },
-  {
-    "name": "4-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet4-60.webp",
-    "stats": "ATK:11, DEF:13, STM:6, Waga:6.3g"
-  },
-  {
-    "name": "4-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet4-70.webp",
-    "stats": "ATK:11, DEF:12, STM:7, Waga:6.4g"
-  },
-  {
-    "name": "4-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet4-80.webp",
-    "stats": "ATK:11, DEF:11, STM:8, Waga:7g"
-  },
-  {
-    "name": "5-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet5-60.webp",
-    "stats": "ATK:12, DEF:9, STM:9, Waga:6.6g"
-  },
-  {
-    "name": "5-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet5-70.webp",
-    "stats": "ATK:12, DEF:8, STM:10, Waga:6.7g"
-  },
-  {
-    "name": "5-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet5-80.webp",
-    "stats": "ATK:12, DEF:8, STM:10, Waga:7.3g"
-  },
-  {
-    "name": "6-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet6-60.webp",
-    "stats": "ATK:14, DEF:8, STM:8, Waga:6.1g"
-  },
-  {
-    "name": "6-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet6-70.webp",
-    "stats": "ATK:14, DEF:7, STM:9, Waga:7.3g"
-  },
-  {
-    "name": "6-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet6-80.webp",
-    "stats": "ATK:14, DEF:6, STM:10, Waga:6.9g"
-  },
-  {
-    "name": "7-55 BETA",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet7-55.webp",
-    "stats": "ATK:6, DEF:14, STM:10, Waga:0g"
-  },
-  {
-    "name": "7-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet7-60.webp",
-    "stats": "ATK:8, DEF:14, STM:8, Waga:7.1g"
-  },
-  {
-    "name": "7-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet7-70.webp",
-    "stats": "ATK:8, DEF:12, STM:10, Waga:7.3g"
-  },
-  {
-    "name": "7-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet7-80.webp",
-    "stats": "ATK:7, DEF:14, STM:9, Waga:7.8g"
-  },
-  {
-    "name": "9-60",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet9-60.webp",
-    "stats": "ATK:13, DEF:10, STM:7, Waga:6.2g"
-  },
-  {
-    "name": "9-65",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet9-65.webp",
-    "stats": "ATK:8, DEF:19, STM:13, Waga:10.6g"
-  },
-  {
-    "name": "9-70",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet9-70.webp",
-    "stats": "ATK:13, DEF:10, STM:7, Waga:6.3g"
-  },
-  {
-    "name": "9-80",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/Ratchet9-80.webp",
-    "stats": "ATK:13, DEF:10, STM:7, Waga:6.9g"
-  },
-  {
-    "name": "M-85",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/RatchetM-85.webp",
-    "stats": "ATK:8, DEF:19, STM:13, Waga:10.6g"
-  },
-  {
-    "name": "Operate (Defence)",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/RachetBitOperate.webp",
-    "stats": "ATK:20, DEF:50, STM:50, Waga:14.13g"
-  },
-  {
-    "name": "Turbo (Stamina)",
-    "type": "Rachet",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/RatchetBitTurbo.webp",
-    "stats": "ATK:30, DEF:30, STM:60, Waga:12.8g"
-  },
-  {
-    "name": "AeroPegasus",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeAeroPegasus.webp",
-    "stats": "ATK:70, DEF:30, STM:35, Waga:38.3g"
-  },
-  {
-    "name": "ClockMirage",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeClockMirage.webp",
-    "stats": "ATK:10, DEF:10, STM:80, Waga:37.6g"
-  },
-  {
-    "name": "DranBuster",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeDranBuster.webp",
-    "stats": "ATK:70, DEF:20, STM:10, Waga:36.5g"
-  },
-  {
-    "name": "GhostCircle",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeGhostCircle.webp",
-    "stats": "ATK:5, DEF:40, STM:55, Waga:26.7g"
-  },
-  {
-    "name": "GolemRock",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeGolemRock.webp",
-    "stats": "ATK:30, DEF:60, STM:10, Waga:34g"
-  },
-  {
-    "name": "HellsHammer",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeHellsHammer.webp",
-    "stats": "ATK:50, DEF:25, STM:25, Waga:33g"
-  },
-  {
-    "name": "ImpactDrake",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeImpactDrake.webp",
-    "stats": "ATK:75, DEF:25, STM:10, Waga:39g"
-  },
-  {
-    "name": "KnightMail",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeKnightMail.webp",
-    "stats": "ATK:10, DEF:65, STM:35, Waga:36.7g"
-  },
-  {
-    "name": "LeonCrest",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeLeonCrest.webp",
-    "stats": "ATK:15, DEF:70, STM:15, Waga:35g"
-  },
-  {
-    "name": "MeteorDragoon BETA",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMeteorDragoon.png",
-    "stats": "ATK:75, DEF:15, STM:35, Waga:0g"
-  },
-  {
-    "name": "MummyCurse BETA",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeMummyCurse.png",
-    "stats": "ATK:30, DEF:60, STM:20, Waga:0g"
-  },
-  {
-    "name": "OrochiCluster BETA",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeOrochiCluster.png",
-    "stats": "ATK:0, DEF:0, STM:0, Waga:0g"
-  },
-  {
-    "name": "PhoenixRudder",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladePhoenixRudder.webp",
-    "stats": "ATK:10, DEF:35, STM:55, Waga:34.5g"
-  },
-  {
-    "name": "SamuraiSaber",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSamuraiSaber.webp",
-    "stats": "ATK:65, DEF:20, STM:25, Waga:36.5g"
-  },
-  {
-    "name": "ScorpioSpear",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeScorpioSpear.webp",
-    "stats": "ATK:25, DEF:55, STM:30, Waga:39.6g"
-  },
-  {
-    "name": "SharkScale",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSharkScale.webp",
-    "stats": "ATK:70, DEF:15, STM:15, Waga:37.6g"
-  },
-  {
-    "name": "ShinobiShadow",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeShinobiShadow.webp",
-    "stats": "ATK:10, DEF:70, STM:20, Waga:28.2g"
-  },
-  {
-    "name": "SilverWolf",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeSilverWolf.webp",
-    "stats": "ATK:15, DEF:30, STM:65, Waga:36.8g"
-  },
-  {
-    "name": "WizardRod",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWizardRod.webp",
-    "stats": "ATK:15, DEF:25, STM:60, Waga:35.3g"
-  },
-  {
-    "name": "WyvernHover",
-    "type": "Ux Blade",
-    "imageUrl": "https://papaananase-beep.github.io/Beyblade-app/img/BladeWyvernHover.webp",
-    "stats": "ATK:13, DEF:60, STM:27, Waga:35g"
-  }
+	{
+		"name": "Accel",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitAccel.webp",
+		"stats": "ATK:40, DEF:10, STM:10, Waga:2.6g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Ball",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitBall.webp",
+		"stats": "ATK:15, DEF:25, STM:50, Waga:2.1g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Bound Spike",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitBoundSpike.webp",
+		"stats": "ATK:5, DEF:60, STM:30, Waga:2g, DASH:5, B-RES:30"
+	},
+	{
+		"name": "Cyclone",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitCyclone.webp",
+		"stats": "ATK:40, DEF:5, STM:10, Waga:2.1g, DASH:45, B-RES:80"
+	},
+	{
+		"name": "Disk Ball",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitDiskBall.webp",
+		"stats": "ATK:15, DEF:20, STM:55, Waga:3.2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Dot",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitDot.webp",
+		"stats": "ATK:10, DEF:55, STM:25, Waga:2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Elevate",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitElevate.webp",
+		"stats": "ATK:30, DEF:15, STM:20, Waga:3.2g, DASH:35, B-RES:30"
+	},
+	{
+		"name": "Flat",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitFlat.webp",
+		"stats": "ATK:40, DEF:15, STM:10, Waga:2.2g, DASH:35, B-RES:80"
+	},
+	{
+		"name": "Free Ball",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitFreeBall.webp",
+		"stats": "ATK:10, DEF:25, STM:60, Waga:1.9g, DASH:15, B-RES:30"
+	},
+	{
+		"name": "Gear Ball",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGearBall.webp",
+		"stats": "ATK:10, DEF:15, STM:45, Waga:2g, DASH:30, B-RES:30"
+	},
+	{
+		"name": "Gear Flat",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGearFlat.webp",
+		"stats": "ATK:50, DEF:5, STM:5, Waga:2.3g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Gear Needle",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGearNeedle.webp",
+		"stats": "ATK:20, DEF:40, STM:10, Waga:2g, DASH:30, B-RES:30"
+	},
+	{
+		"name": "Gear Point",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGearPoint.webp",
+		"stats": "ATK:30, DEF:25, STM:15, Waga:2.3g, DASH:30, B-RES:80"
+	},
+	{
+		"name": "Gear Rush",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGearRush.webp",
+		"stats": "ATK:45, DEF:10, STM:10, Waga:2.1g, DASH:35, B-RES:80"
+	},
+	{
+		"name": "Glide",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitGlide.webp",
+		"stats": "ATK:20, DEF:10, STM:55, Waga:2.5g, DASH:15, B-RES:30"
+	},
+	{
+		"name": "Hexa",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitHexa.webp",
+		"stats": "ATK:30, DEF:35, STM:20, Waga:2.6g, DASH:15, B-RES:80"
+	},
+	{
+		"name": "High Needle",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitHighNeedle.webp",
+		"stats": "ATK:15, DEF:55, STM:20, Waga:2.2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "High Taper",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitHighTaper.webp",
+		"stats": "ATK:30, DEF:25, STM:20, Waga:2.2g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Jolt BETA",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitJolt.png",
+		"stats": "ATK:35, DEF:10, STM:15, Waga:0g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Kick",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitKick.webp",
+		"stats": "ATK:35, DEF:25, STM:15, Waga:2.2g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Level",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitLevel.webp",
+		"stats": "ATK:40, DEF:5, STM:15, Waga:2.7g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Low Flat",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitLowFlat.webp",
+		"stats": "ATK:45, DEF:5, STM:10, Waga:2.1g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Low Orb",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitLowOrb.webp",
+		"stats": "ATK:5, DEF:25, STM:55, Waga:1.85g, DASH:15, B-RES:30"
+	},
+	{
+		"name": "Low Rush",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitLowRush.webp",
+		"stats": "ATK:45, DEF:5, STM:10, Waga:1.9g, DASH:35, B-RES:80"
+	},
+	{
+		"name": "Merge",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitMerge.webp",
+		"stats": "ATK:50, DEF:20, STM:10, Waga:3.4g, DASH:20, B-RES:80"
+	},
+	{
+		"name": "Metal Needle",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitMetalNeedle.webp",
+		"stats": "ATK:8, DEF:57, STM:30, Waga:2.8g, DASH:5, B-RES:30"
+	},
+	{
+		"name": "Needle",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitNeedle.webp",
+		"stats": "ATK:10, DEF:50, STM:30, Waga:2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Orb",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitOrb.webp",
+		"stats": "ATK:10, DEF:30, STM:50, Waga:2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Point",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitPoint.webp",
+		"stats": "ATK:25, DEF:25, STM:25, Waga:2.2g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Quake",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitQuake.webp",
+		"stats": "ATK:55, DEF:15, STM:5, Waga:2.2g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Rubber Accel",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitRubberAccel.webp",
+		"stats": "ATK:60, DEF:17, STM:3, Waga:3.1g, DASH:20, B-RES:80"
+	},
+	{
+		"name": "Rush",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitRush.webp",
+		"stats": "ATK:40, DEF:10, STM:20, Waga:2.1g, DASH:30, B-RES:80"
+	},
+	{
+		"name": "Spike",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitSpike.webp",
+		"stats": "ATK:10, DEF:45, STM:35, Waga:2g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Taper",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitTaper.webp",
+		"stats": "ATK:35, DEF:20, STM:20, Waga:2.2g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Trans Kick",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitTransKick.webp",
+		"stats": "ATK:35, DEF:30, STM:20, Waga:2.3g, DASH:15, B-RES:80"
+	},
+	{
+		"name": "Trans Point",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitTransPoint.webp",
+		"stats": "ATK:35, DEF:25, STM:25, Waga:2.4g, DASH:15, B-RES:80"
+	},
+	{
+		"name": "Under Flat",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitUnderFlat.webp",
+		"stats": "ATK:55, DEF:5, STM:5, Waga:2g, DASH:35, B-RES:80"
+	},
+	{
+		"name": "Under Needle",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitUnderNeedle.webp",
+		"stats": "ATK:10, DEF:60, STM:20, Waga:1.9g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Unite",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitUnite.webp",
+		"stats": "ATK:25, DEF:25, STM:30, Waga:2.1g, DASH:25, B-RES:80"
+	},
+	{
+		"name": "Vortex",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitVortex.webp",
+		"stats": "ATK:45, DEF:10, STM:5, Waga:2.2g, DASH:40, B-RES:80"
+	},
+	{
+		"name": "Wall Ball",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitWallBall.webp",
+		"stats": "ATK:15, DEF:30, STM:45, Waga:2.41g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Wedge",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitWedge.webp",
+		"stats": "ATK:5, DEF:55, STM:30, Waga:1.83g, DASH:10, B-RES:30"
+	},
+	{
+		"name": "Zap",
+		"type": "Bit",
+		"imageUrl": "/parts/bits/BitZap.webp",
+		"stats": "ATK:30, DEF:20, STM:15, Waga:2.5g, DASH:35, B-RES:80"
+	},
+	{
+		"name": "BearScratch",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSavage-Bear.webp",
+		"stats": "ATK:25, DEF:45, STM:30, Waga:29.6g"
+	},
+	{
+		"name": "Bite Croc",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeBite-Croc.webp",
+		"stats": "ATK:60, DEF:22, STM:18, Waga:34.1g"
+	},
+	{
+		"name": "BlackShell",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeBlackShell.webp",
+		"stats": "ATK:10, DEF:65, STM:25, Waga:32.4g"
+	},
+	{
+		"name": "Bumblebee",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeBumblebee.webp",
+		"stats": "ATK:21, DEF:55, STM:24, Waga:34.8g"
+	},
+	{
+		"name": "Captain America",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeCaptainAmerica.webp",
+		"stats": "ATK:55, DEF:28, STM:17, Waga:32.3g"
+	},
+	{
+		"name": "Chewbacca",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeChewbacca.webp",
+		"stats": "ATK:22, DEF:23, STM:55, Waga:31.8g"
+	},
+	{
+		"name": "CobaltDragoon",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeCobaltDragoon.webp",
+		"stats": "ATK:60, DEF:15, STM:25, Waga:37.8g"
+	},
+	{
+		"name": "CobaltDrake",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeCobaltDrake.webp",
+		"stats": "ATK:65, DEF:30, STM:20, Waga:37.3g"
+	},
+	{
+		"name": "CrimsonGaruda",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeCrimsonGaruda.webp",
+		"stats": "ATK:45, DEF:25, STM:30, Waga:35g"
+	},
+	{
+		"name": "Darth Vader",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDarth_Vader.webp",
+		"stats": "ATK:28, DEF:60, STM:12, Waga:30.7g"
+	},
+	{
+		"name": "DracielShield",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDracielShield.webp",
+		"stats": "ATK:30, DEF:50, STM:20, Waga:28g"
+	},
+	{
+		"name": "DragoonStorm",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDragoon-Storm.webp",
+		"stats": "ATK:55, DEF:30, STM:15, Waga:25.1g"
+	},
+	{
+		"name": "DranDagger",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDranDagger.webp",
+		"stats": "ATK:50, DEF:25, STM:25, Waga:36g"
+	},
+	{
+		"name": "DranSword",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDranSword.webp",
+		"stats": "ATK:55, DEF:25, STM:20, Waga:35.1g"
+	},
+	{
+		"name": "DranzerSpiral",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDranzerSpiral.webp",
+		"stats": "ATK:35, DEF:30, STM:35, Waga:27.7g"
+	},
+	{
+		"name": "DrigerSlash",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeDrigerSlash.webp",
+		"stats": "ATK:40, DEF:35, STM:25, Waga:28.6g"
+	},
+	{
+		"name": "General Grievous",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeGeneral_Grievous.webp",
+		"stats": "ATK:22, DEF:55, STM:28, Waga:31g"
+	},
+	{
+		"name": "GillShark",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeGill-Shark.webp",
+		"stats": "ATK:20, DEF:25, STM:55, Waga:29.6g"
+	},
+	{
+		"name": "GoatTackle",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTackle-Goat.webp",
+		"stats": "ATK:13, DEF:65, STM:22, Waga:31.5g"
+	},
+	{
+		"name": "Green Goblin",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeGreen_Goblin.webp",
+		"stats": "ATK:17, DEF:28, STM:55, Waga:31.7g"
+	},
+	{
+		"name": "HellsChain",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeHellsChain.webp",
+		"stats": "ATK:35, DEF:40, STM:25, Waga:32.2g"
+	},
+	{
+		"name": "HellsScythe",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeHellsScythe.webp",
+		"stats": "ATK:30, DEF:35, STM:35, Waga:33g"
+	},
+	{
+		"name": "Iron Man",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeIron_Man.webp",
+		"stats": "ATK:17, DEF:55, STM:28, Waga:33.6g"
+	},
+	{
+		"name": "KnightLance",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeKnightLance.webp",
+		"stats": "ATK:25, DEF:60, STM:15, Waga:32.9g"
+	},
+	{
+		"name": "KnightShield",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeKnightShield.webp",
+		"stats": "ATK:20, DEF:55, STM:25, Waga:34.8g"
+	},
+	{
+		"name": "KongYell",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeYell-Kong.webp",
+		"stats": "ATK:13, DEF:37, STM:50, Waga:31.1g"
+	},
+	{
+		"name": "LeonClaw",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeLeonClaw.webp",
+		"stats": "ATK:40, DEF:40, STM:20, Waga:31.4g"
+	},
+	{
+		"name": "Lightning L-Drago (Rapid-Hit Type)",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeLightningL_(Rapid-Hit_Type).webp",
+		"stats": "ATK:50, DEF:30, STM:20, Waga:33.5g"
+	},
+	{
+		"name": "Lightning L-Drago (Upper Type)",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeLightningL_(Upper_Type).webp",
+		"stats": "ATK:55, DEF:25, STM:20, Waga:34g"
+	},
+	{
+		"name": "Luke Skywalker",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeLuke_Skywalker.webp",
+		"stats": "ATK:23, DEF:55, STM:22, Waga:31.5g"
+	},
+	{
+		"name": "MammothTusk",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTusk-Mammoth.webp",
+		"stats": "ATK:33, DEF:35, STM:32, Waga:32g"
+	},
+	{
+		"name": "Mandalorian",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeMandalorian.webp",
+		"stats": "ATK:30.3, DEF:40, STM:43, Waga:17g"
+	},
+	{
+		"name": "Megatron",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeMegatron.webp",
+		"stats": "ATK:27, DEF:35, STM:38, Waga:31.1g"
+	},
+	{
+		"name": "Miles Morales",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeMiles_Morales.webp",
+		"stats": "ATK:12, DEF:33, STM:55, Waga:31.7g"
+	},
+	{
+		"name": "Moff Gideon",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeMoff_Gideon.webp",
+		"stats": "ATK:32, DEF:35, STM:33, Waga:30.5g"
+	},
+	{
+		"name": "Obi-Wan Kenobi",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeObi-Wan_Kenobi.webp",
+		"stats": "ATK:23, DEF:60, STM:17, Waga:30.6g"
+	},
+	{
+		"name": "Optimus Primal",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeOptimus_Primal.webp",
+		"stats": "ATK:60, DEF:27, STM:13, Waga:35.7g"
+	},
+	{
+		"name": "Optimus Prime",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeOptimus_Prime.webp",
+		"stats": "ATK:22, DEF:55, STM:23, Waga:33.3g"
+	},
+	{
+		"name": "PhoenixFeather",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladePhoenixFeather.webp",
+		"stats": "ATK:50, DEF:20, STM:30, Waga:33.3g"
+	},
+	{
+		"name": "PhoenixWing",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladePhoenixWing.webp",
+		"stats": "ATK:60, DEF:25, STM:15, Waga:39g"
+	},
+	{
+		"name": "PteraSwing",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTalon-Ptera.webp",
+		"stats": "ATK:27, DEF:23, STM:50, Waga:34.4g"
+	},
+	{
+		"name": "Quetzalcoatlus",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeQuetzalcoatlus.webp",
+		"stats": "ATK:27, DEF:23, STM:50, Waga:34.3g"
+	},
+	{
+		"name": "Red Hulk",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeRed_Hulk.webp",
+		"stats": "ATK:65, DEF:27, STM:8, Waga:36.3g"
+	},
+	{
+		"name": "RhinoHorn",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeRhinoHorn.webp",
+		"stats": "ATK:20, DEF:50, STM:30, Waga:32.7g"
+	},
+	{
+		"name": "Rock Leone",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeRock-Leone.webp",
+		"stats": "ATK:30, DEF:55, STM:15, Waga:29.8g"
+	},
+	{
+		"name": "SamuraiCalibur",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSamuraiCalibur.webp",
+		"stats": "ATK:40, DEF:30, STM:30, Waga:36g"
+	},
+	{
+		"name": "SamuraiSteel",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSteel-Samurai.webp",
+		"stats": "ATK:40, DEF:37, STM:23, Waga:31.2g"
+	},
+	{
+		"name": "SharkEdge",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSharkEdge.webp",
+		"stats": "ATK:60, DEF:25, STM:15, Waga:34.5g"
+	},
+	{
+		"name": "ShelterDrake",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeShelterDrake.webp",
+		"stats": "ATK:25, DEF:40, STM:35, Waga:32.6g"
+	},
+	{
+		"name": "ShinobiKnife",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeKnifeShinobi.webp",
+		"stats": "ATK:23, DEF:50, STM:27, Waga:30.9g"
+	},
+	{
+		"name": "Shockwave",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeShockwave.webp",
+		"stats": "ATK:32, DEF:18, STM:50, Waga:34.7g"
+	},
+	{
+		"name": "SphinxCowl",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSphinxCowl.webp",
+		"stats": "ATK:35, DEF:55, STM:10, Waga:32.7g"
+	},
+	{
+		"name": "Spider-Man",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSpider-Man.webp",
+		"stats": "ATK:33, DEF:17, STM:50, Waga:33.2g"
+	},
+	{
+		"name": "Spinosaurus",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeSpinosaurus.webp",
+		"stats": "ATK:60, DEF:28, STM:12, Waga:36g"
+	},
+	{
+		"name": "Starscream",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeStarscream.webp",
+		"stats": "ATK:18, DEF:27, STM:55, Waga:29.5g"
+	},
+	{
+		"name": "StormPegasis",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeStorm-Pegasis.webp",
+		"stats": "ATK:55, DEF:15, STM:30, Waga:31g"
+	},
+	{
+		"name": "Stormtrooper",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeStormtrooper.webp",
+		"stats": "ATK:18, DEF:50, STM:32, Waga:33.6g"
+	},
+	{
+		"name": "T.Rex",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeT._Rex.webp",
+		"stats": "ATK:65, DEF:30, STM:5, Waga:37g"
+	},
+	{
+		"name": "Thanos",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeThanos.webp",
+		"stats": "ATK:22, DEF:60, STM:18, Waga:29.5g"
+	},
+	{
+		"name": "TriceraPress",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTriceraPress.webp",
+		"stats": "ATK:20, DEF:65, STM:15, Waga:36.5g"
+	},
+	{
+		"name": "TriceraSpiky",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTriceraSpiky.webp",
+		"stats": "ATK:32, DEF:55, STM:13, Waga:29.9g"
+	},
+	{
+		"name": "Trypio BETA",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/Trypio_3-60N.webp",
+		"stats": "ATK:0, DEF:0, STM:0, Waga:0g"
+	},
+	{
+		"name": "TyrannoBeat",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeTyrannoBeat.webp",
+		"stats": "ATK:65, DEF:30, STM:5, Waga:37g"
+	},
+	{
+		"name": "TyrannoRoar",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeRoar-Tyranno.webp",
+		"stats": "ATK:60, DEF:28, STM:12, Waga:36g"
+	},
+	{
+		"name": "UnicornSting",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeUnicornSting.webp",
+		"stats": "ATK:35, DEF:35, STM:30, Waga:34g"
+	},
+	{
+		"name": "Venom",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeVenom.webp",
+		"stats": "ATK:55, DEF:22, STM:23, Waga:34.3g"
+	},
+	{
+		"name": "VictoryValkyrie",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeVictory-Valkyrie.webp",
+		"stats": "ATK:55, DEF:20, STM:25, Waga:33.2g"
+	},
+	{
+		"name": "ViperTail",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeViperTail.webp",
+		"stats": "ATK:30, DEF:20, STM:50, Waga:34.7g"
+	},
+	{
+		"name": "WeissTiger",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeWeissTiger.webp",
+		"stats": "ATK:45, DEF:30, STM:25, Waga:34.6g"
+	},
+	{
+		"name": "WhaleWave",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeWhaleWave.webp",
+		"stats": "ATK:45, DEF:35, STM:20, Waga:38.2g"
+	},
+	{
+		"name": "WizardArrow",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeWizardArrow.webp",
+		"stats": "ATK:15, DEF:30, STM:55, Waga:31.8g"
+	},
+	{
+		"name": "WyvernGale",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeWyvernGale.webp",
+		"stats": "ATK:10, DEF:40, STM:50, Waga:31.9g"
+	},
+	{
+		"name": "XenoXcalibur",
+		"type": "Blade",
+		"imageUrl": "/parts/blades/BladeXenoXcalibur.webp",
+		"stats": "ATK:65, DEF:25, STM:10, Waga:31g"
+	},
+	{
+		"name": "Assault",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeAssault.webp",
+		"stats": "ATK:25, DEF:10, STM:5, Waga:5g"
+	},
+	{
+		"name": "Bumper",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeBumper.webp",
+		"stats": "ATK:10, DEF:20, STM:10, Waga:5.3g"
+	},
+	{
+		"name": "Charge",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeCharge.webp",
+		"stats": "ATK:15, DEF:20, STM:5, Waga:5g"
+	},
+	{
+		"name": "Dual (Upper)",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeDualUpper.webp",
+		"stats": "ATK:17, DEF:13, STM:10, Waga:5.9g"
+	},
+	{
+		"name": "Dual (Smash)",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeDualSmash.webp",
+		"stats": "ATK:13, DEF:17, STM:10, Waga:5.9g"
+	},
+	{
+		"name": "Free",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeFree.webp",
+		"stats": "ATK:5, DEF:20, STM:25, Waga:5.8g"
+	},
+	{
+		"name": "Heavy",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeHeavy.webp",
+		"stats": "ATK:17, DEF:17, STM:11, Waga:7.8g"
+	},
+	{
+		"name": "Jaggy",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeJaggy.webp",
+		"stats": "ATK:20, DEF:15, STM:5, Waga:4.9g"
+	},
+	{
+		"name": "Massive",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeMassive.webp",
+		"stats": "ATK:15, DEF:15, STM:10, Waga:5.3g"
+	},
+	{
+		"name": "Round",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeRound.webp",
+		"stats": "ATK:10, DEF:10, STM:20, Waga:4.7g"
+	},
+	{
+		"name": "Slash",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeSlash.webp",
+		"stats": "ATK:10, DEF:20, STM:10, Waga:4.7g"
+	},
+	{
+		"name": "Turn (Stamina)",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeTurnStamina.webp",
+		"stats": "ATK:10, DEF:10, STM:20, Waga:5.9g"
+	},
+	{
+		"name": "Turn (Attack)",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeTurnAttack.webp",
+		"stats": "ATK:15, DEF:10, STM:15, Waga:5.9g"
+	},
+	{
+		"name": "Wheel",
+		"type": "Cx Assist Blade",
+		"imageUrl": "/parts/assist_blades/AssistBladeWheel.webp",
+		"stats": "ATK:5, DEF:15, STM:20, Waga:7.2g"
+	},
+	{
+		"name": "Cerberus",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipCerberus.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Dran",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipDran.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Emperor",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipEmperor.webp",
+		"stats": "Waga:4.7g"
+	},
+	{
+		"name": "Fox",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipFox.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Hells",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipHells.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Hornet",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipHornet.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Kraken",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipKraken.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Leon",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipLeon.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Pegasus",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipPegasus.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Perseus",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipPerseus.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Rhino",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipRhino.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Sol",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipSol.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Stag",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipStag.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Valkyrie",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipValkyrie.webp",
+		"stats": "Waga:5.6g"
+	},
+	{
+		"name": "Whale",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipWhale.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Wizard",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipWizard.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Wolf",
+		"type": "Cx Lock Chip",
+		"imageUrl": "/parts/lock_chips/LockChipWolf.webp",
+		"stats": "Waga:1.7g"
+	},
+	{
+		"name": "Antler",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/Antler.webp",
+		"stats": "ATK:8, DEF:15, STM:37, Waga:28.8g"
+	},
+	{
+		"name": "Arc",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeArc.webp",
+		"stats": "ATK:10, DEF:10, STM:40, Waga:29.2g"
+	},
+	{
+		"name": "Blast",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeBlast.webp",
+		"stats": "ATK:50, DEF:10, STM:15, Waga:32.8g"
+	},
+	{
+		"name": "Brave",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeBrave.webp",
+		"stats": "ATK:40, DEF:10, STM:10, Waga:31.2g"
+	},
+	{
+		"name": "Brush",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeBrush.webp",
+		"stats": "ATK:40, DEF:15, STM:5, Waga:30.3g"
+	},
+	{
+		"name": "Dark",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeDark.webp",
+		"stats": "ATK:10, DEF:40, STM:10, Waga:30.3g"
+	},
+	{
+		"name": "Eclipse (Upper)",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/EclipseUpper.webp",
+		"stats": "ATK:30, DEF:20, STM:10, Waga:32.3g"
+	},
+	{
+		"name": "Eclipse (Smash)",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/EclipseSmash.webp",
+		"stats": "ATK:20, DEF:30, STM:10, Waga:32.3g"
+	},
+	{
+		"name": "Fang",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeFang.webp",
+		"stats": "ATK:35, DEF:10, STM:15, Waga:29.1g"
+	},
+	{
+		"name": "Flame",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeFlame.webp",
+		"stats": "ATK:5, DEF:15, STM:40, Waga:28.5g"
+	},
+	{
+		"name": "Fort",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeFort.webp",
+		"stats": "ATK:24, DEF:12, STM:24, Waga:29g"
+	},
+	{
+		"name": "Hunt",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeHunt.webp",
+		"stats": "ATK:20, DEF:10, STM:30, Waga:31.6g"
+	},
+	{
+		"name": "Might",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeMight.webp",
+		"stats": "ATK:25, DEF:25, STM:25, Waga:33.1g"
+	},
+	{
+		"name": "Reaper",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeReaper.webp",
+		"stats": "ATK:25, DEF:10, STM:25, Waga:29g"
+	},
+	{
+		"name": "Volt",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeVolt.webp",
+		"stats": "ATK:45, DEF:15, STM:15, Waga:31g"
+	},
+	{
+		"name": "Wriggle",
+		"type": "Cx Main Blade",
+		"imageUrl": "/parts/blades/MainBladeWriggle.webp",
+		"stats": "ATK:18, DEF:2, STM:40, Waga:29.3g"
+	},
+	{
+		"name": "0-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet0-60.webp",
+		"stats": "ATK:3, DEF:14, STM:13, Waga:6.9g"
+	},
+	{
+		"name": "0-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet0-70.webp",
+		"stats": "ATK:3, DEF:13, STM:14, Waga:7g"
+	},
+	{
+		"name": "0-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet0-80.webp",
+		"stats": "ATK:3, DEF:12, STM:15, Waga:7.6g"
+	},
+	{
+		"name": "1-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet1-60.webp",
+		"stats": "ATK:17, DEF:9, STM:4, Waga:6g"
+	},
+	{
+		"name": "1-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet1-70.webp",
+		"stats": "ATK:17, DEF:6, STM:7, Waga:7.3g"
+	},
+	{
+		"name": "1-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet1-80.webp",
+		"stats": "ATK:17, DEF:4, STM:9, Waga:6.7g"
+	},
+	{
+		"name": "2-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet2-60.webp",
+		"stats": "ATK:16, DEF:8, STM:6, Waga:6.2g"
+	},
+	{
+		"name": "2-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet2-70.webp",
+		"stats": "ATK:10, DEF:12, STM:8, Waga:6.4g"
+	},
+	{
+		"name": "2-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet2-80.webp",
+		"stats": "ATK:10, DEF:11, STM:9, Waga:6.9g"
+	},
+	{
+		"name": "3-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet3-60.webp",
+		"stats": "ATK:15, DEF:9, STM:6, Waga:6.4g"
+	},
+	{
+		"name": "3-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet3-70.webp",
+		"stats": "ATK:15, DEF:8, STM:7, Waga:6.4g"
+	},
+	{
+		"name": "3-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet3-80.webp",
+		"stats": "ATK:15, DEF:7, STM:8, Waga:7.1g"
+	},
+	{
+		"name": "3-85",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet3-85.webp",
+		"stats": "ATK:5, DEF:15, STM:10, Waga:4.7g"
+	},
+	{
+		"name": "4-50",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet4-50.webp",
+		"stats": "ATK:12, DEF:13, STM:5, Waga:5.9g"
+	},
+	{
+		"name": "4-55",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet4-55.webp",
+		"stats": "ATK:7, DEF:11, STM:12, Waga:4.8g"
+	},
+	{
+		"name": "4-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet4-60.webp",
+		"stats": "ATK:11, DEF:13, STM:6, Waga:6.3g"
+	},
+	{
+		"name": "4-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet4-70.webp",
+		"stats": "ATK:11, DEF:12, STM:7, Waga:6.4g"
+	},
+	{
+		"name": "4-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet4-80.webp",
+		"stats": "ATK:11, DEF:11, STM:8, Waga:7g"
+	},
+	{
+		"name": "5-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet5-60.webp",
+		"stats": "ATK:12, DEF:9, STM:9, Waga:6.6g"
+	},
+	{
+		"name": "5-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet5-70.webp",
+		"stats": "ATK:12, DEF:8, STM:10, Waga:6.7g"
+	},
+	{
+		"name": "5-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet5-80.webp",
+		"stats": "ATK:12, DEF:8, STM:10, Waga:7.3g"
+	},
+	{
+		"name": "6-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet6-60.webp",
+		"stats": "ATK:14, DEF:8, STM:8, Waga:6.1g"
+	},
+	{
+		"name": "6-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet6-70.webp",
+		"stats": "ATK:14, DEF:7, STM:9, Waga:7.3g"
+	},
+	{
+		"name": "6-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet6-80.webp",
+		"stats": "ATK:14, DEF:6, STM:10, Waga:6.9g"
+	},
+	{
+		"name": "7-55 BETA",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet7-55.webp",
+		"stats": "ATK:6, DEF:14, STM:10, Waga:0g"
+	},
+	{
+		"name": "7-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet7-60.webp",
+		"stats": "ATK:8, DEF:14, STM:8, Waga:7.1g"
+	},
+	{
+		"name": "7-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet7-70.webp",
+		"stats": "ATK:8, DEF:12, STM:10, Waga:7.3g"
+	},
+	{
+		"name": "7-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet7-80.webp",
+		"stats": "ATK:7, DEF:14, STM:9, Waga:7.8g"
+	},
+	{
+		"name": "9-60",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet9-60.webp",
+		"stats": "ATK:13, DEF:10, STM:7, Waga:6.2g"
+	},
+	{
+		"name": "9-65",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet9-65.webp",
+		"stats": "ATK:8, DEF:19, STM:13, Waga:10.6g"
+	},
+	{
+		"name": "9-70",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet9-70.webp",
+		"stats": "ATK:13, DEF:10, STM:7, Waga:6.3g"
+	},
+	{
+		"name": "9-80",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/Ratchet9-80.webp",
+		"stats": "ATK:13, DEF:10, STM:7, Waga:6.9g"
+	},
+	{
+		"name": "M-85",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/RatchetM-85.webp",
+		"stats": "ATK:8, DEF:19, STM:13, Waga:10.6g"
+	},
+	{
+		"name": "Operate (Defence)",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/RachetBitOperate.webp",
+		"stats": "ATK:20, DEF:50, STM:50, Waga:14.13g"
+	},
+	{
+		"name": "Operate (Attack)",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/RachetBitOperate.webp",
+		"stats": "ATK:50, DEF:35, STM:10, Waga:14.13g"
+	},
+	{
+		"name": "Turbo (Stamina)",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/RatchetBitTurbo.webp",
+		"stats": "ATK:30, DEF:30, STM:60, Waga:12.8g"
+	},
+	{
+		"name": "Turbo (Attack)",
+		"type": "Rachet",
+		"imageUrl": "/parts/ratchets/RatchetBitTurbo.webp",
+		"stats": "ATK:55, DEF:20, STM:10, Waga:9g"
+	},
+	{
+		"name": "AeroPegasus",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeAeroPegasus.webp",
+		"stats": "ATK:70, DEF:30, STM:35, Waga:38.3g"
+	},
+	{
+		"name": "ClockMirage",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeClockMirage.webp",
+		"stats": "ATK:10, DEF:10, STM:80, Waga:37.6g"
+	},
+	{
+		"name": "DranBuster",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeDranBuster.webp",
+		"stats": "ATK:70, DEF:20, STM:10, Waga:36.5g"
+	},
+	{
+		"name": "GhostCircle",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeGhostCircle.webp",
+		"stats": "ATK:5, DEF:40, STM:55, Waga:26.7g"
+	},
+	{
+		"name": "GolemRock",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeGolemRock.webp",
+		"stats": "ATK:30, DEF:60, STM:10, Waga:34g"
+	},
+	{
+		"name": "HellsHammer",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeHellsHammer.webp",
+		"stats": "ATK:50, DEF:25, STM:25, Waga:33g"
+	},
+	{
+		"name": "ImpactDrake",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeImpactDrake.webp",
+		"stats": "ATK:75, DEF:25, STM:10, Waga:39g"
+	},
+	{
+		"name": "KnightMail",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeKnightMail.webp",
+		"stats": "ATK:10, DEF:65, STM:35, Waga:36.7g"
+	},
+	{
+		"name": "LeonCrest",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeLeonCrest.webp",
+		"stats": "ATK:15, DEF:70, STM:15, Waga:35g"
+	},
+	{
+		"name": "MeteorDragoon BETA",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeMeteorDragoon.png",
+		"stats": "ATK:75, DEF:15, STM:35, Waga:0g"
+	},
+	{
+		"name": "MummyCurse BETA",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeMummyCurse.png",
+		"stats": "ATK:30, DEF:60, STM:20, Waga:0g"
+	},
+	{
+		"name": "OrochiCluster BETA",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeOrochiCluster.png",
+		"stats": "ATK:0, DEF:0, STM:0, Waga:0g"
+	},
+	{
+		"name": "PhoenixRudder",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladePhoenixRudder.webp",
+		"stats": "ATK:10, DEF:35, STM:55, Waga:34.5g"
+	},
+	{
+		"name": "SamuraiSaber",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeSamuraiSaber.webp",
+		"stats": "ATK:65, DEF:20, STM:25, Waga:36.5g"
+	},
+	{
+		"name": "ScorpioSpear",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeScorpioSpear.webp",
+		"stats": "ATK:25, DEF:55, STM:30, Waga:39.6g"
+	},
+	{
+		"name": "SharkScale",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeSharkScale.webp",
+		"stats": "ATK:70, DEF:15, STM:15, Waga:37.6g"
+	},
+	{
+		"name": "ShinobiShadow",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeShinobiShadow.webp",
+		"stats": "ATK:10, DEF:70, STM:20, Waga:28.2g"
+	},
+	{
+		"name": "SilverWolf",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeSilverWolf.webp",
+		"stats": "ATK:15, DEF:30, STM:65, Waga:36.8g"
+	},
+	{
+		"name": "WizardRod",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeWizardRod.webp",
+		"stats": "ATK:15, DEF:25, STM:60, Waga:35.3g"
+	},
+	{
+		"name": "WyvernHover",
+		"type": "Ux Blade",
+		"imageUrl": "/parts/blades/BladeWyvernHover.webp",
+		"stats": "ATK:13, DEF:60, STM:27, Waga:35g"
+	}
 ]

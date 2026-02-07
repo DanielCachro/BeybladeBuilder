@@ -1,8 +1,10 @@
 'use client'
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import Image from 'next/image'
 import {motion} from 'framer-motion'
-import {PartWithUsage, ensureFakePart} from '../actions'
 import {useState} from 'react'
+import {PartWithUsage, ensureFakePart} from '../actions'
 
 type PartPickerProps = {
 	parts: PartWithUsage[]
@@ -55,13 +57,13 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	const fakesMap = new Map(fakeParts.map(p => [`${p.name}-${p.isCX ? 'CX' : ''}`, p]))
 
 	return (
-		<div className='fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4'>
+		<div className='fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4'>
 			<motion.div
 				initial={{scale: 0.9, opacity: 0}}
 				animate={{scale: 1, opacity: 1}}
-				className='bg-slate-900 w-full max-w-4xl max-h-[80vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl shadow-black'>
+				className='bg-slate-900 w-full max-w-5xl max-h-[85vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl shadow-black'>
 				<div className='p-4 border-b border-slate-700 flex justify-between items-center bg-slate-800'>
-					<h3 className='text-xl font-bold text-white'>Select {type.replace('_', ' ')}</h3>
+					<h3 className='text-xl font-bold text-white capitalize'>Select {type.replace('_', ' ').toLowerCase()}</h3>
 					<button
 						onClick={onClose}
 						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors'>
@@ -69,7 +71,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 					</button>
 				</div>
 
-				<div className='p-4 overflow-y-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3'>
+				<div className='p-4 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'>
 					{genuineParts.map(part => {
 						const fakeVariant = fakesMap.get(`${part.name}-${part.isCX ? 'CX' : ''}`)
 
@@ -83,57 +85,78 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 						const isRealMissing = realAvailable <= 0
 						const isFakeMissing = fakeAvailable <= 0
 
-						const hasReal = part.quantity > 0
-						const hasFake = fakeVariant && fakeVariant.quantity > 0
-
-						// If user has NEITHER, show disabled state or maybe hidden?
-						// Usually pickers show everything but grayed out.
-
 						return (
 							<div
 								key={part.id}
-								className={`p-3 rounded-xl border text-left bg-slate-800 transition-all flex flex-col h-full border-slate-700`}>
-								<div className='flex items-center justify-between mb-2'>
+								className={`
+                  group relative flex flex-col min-h-72 rounded-xl overflow-hidden border border-slate-700 bg-slate-800/50 
+                  hover:border-slate-500 hover:bg-slate-800 transition-all shadow-lg
+                `}>
+								{/* Part Image & Name Header */}
+								<div className='relative  p-3 flex flex-col items-center gap-2'>
 									{part.isCX && (
-										<span className='text-[8px] px-1 rounded border border-purple-500 text-purple-200 bg-purple-900/50'>
+										<span className='absolute top-2 right-2 z-10 text-[9px] font-black px-1.5 py-0.5 rounded bg-purple-600 text-white shadow-sm'>
 											CX
 										</span>
 									)}
-									{!part.isCX && <span></span>}
+
+									<div className='relative w-full h-32 flex items-center justify-center bg-slate-900/30 rounded-lg'>
+										{part.image ? (
+											/* eslint-disable-next-line @next/next/no-img-element */
+											<img
+												src={part.image}
+												alt={part.name}
+												className='w-full h-full object-contain p-2 hover:scale-110 transition-transform duration-300'
+											/>
+										) : (
+											<span className='text-xs text-slate-600 font-mono'>No Image</span>
+										)}
+									</div>
+
+									<div className='w-full text-center'>
+										<div className='font-bold text-slate-100 text-sm leading-tight line-clamp-2 min-h-[2.5em] flex items-center justify-center'>
+											{part.name}
+										</div>
+									</div>
 								</div>
 
-								<div className='font-bold text-white text-sm truncate mb-auto'>{part.name}</div>
-
-								<div className='mt-3 space-y-1.5'>
+								{/* Selection Actions */}
+								<div className='grid grid-cols-2 divide-x divide-slate-700 border-t border-slate-700 mt-auto bg-slate-900/50'>
 									{/* Real Button */}
 									<button
 										onClick={() => onSelect(part)}
-										className={`w-full text-xs flex justify-between items-center p-1.5 rounded border transition-colors
-                                            ${
-																							isRealMissing
-																								? 'border-slate-600 bg-slate-800/20 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-500'
-																								: 'border-blue-700 bg-blue-900/30 text-blue-100 hover:bg-blue-900/50 hover:border-blue-500'
-																						}
-                                        `}>
-										<span className='font-bold opacity-70'>ORIGINAL</span>
-										<span className='font-mono'>{realAvailable}</span>
+										className={`
+                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800
+                      ${isRealMissing ? 'opacity-50 grayscale' : 'hover:bg-blue-900/20'}
+                    `}
+										title={isRealMissing ? 'Out of Stock' : 'Select Genuine'}>
+										<span
+											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${isRealMissing ? 'text-slate-500' : 'text-blue-400'}`}>
+											Real
+										</span>
+										<span
+											className={`text-base font-mono font-bold leading-none ${isRealMissing ? 'text-slate-600' : 'text-slate-200'}`}>
+											{realAvailable}
+										</span>
 									</button>
 
 									{/* Fake Button */}
 									<button
 										onClick={() => handleSelectFake(part, fakeVariant)}
 										disabled={loadingFakes.has(part.id)}
-										className={`w-full text-xs flex justify-between items-center p-1.5 rounded border transition-colors
-                                            ${
-																							!fakeVariant || isFakeMissing || loadingFakes.has(part.id)
-																								? 'border-slate-600 bg-slate-800/20 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-500'
-																								: 'border-red-800 bg-red-900/20 text-red-100 hover:bg-red-900/40 hover:border-red-500'
-																						}
-                                        `}>
-										<span className='font-bold opacity-70'>
-											{loadingFakes.has(part.id) ? 'CREATING...' : 'COUNTERFEIT'}
+										className={`
+                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800
+                      ${isFakeMissing && fakeVariant ? 'opacity-50 grayscale' : 'hover:bg-red-900/20'}
+                    `}
+										title='Select Counterfeit'>
+										<span
+											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${!fakeVariant || isFakeMissing ? 'text-slate-500' : 'text-red-400'}`}>
+											{loadingFakes.has(part.id) ? '...' : 'Fake'}
 										</span>
-										<span className='font-mono'>{fakeAvailable}</span>
+										<span
+											className={`text-base font-mono font-bold leading-none ${!fakeVariant || isFakeMissing ? 'text-slate-600' : 'text-slate-200'}`}>
+											{fakeAvailable}
+										</span>
 									</button>
 								</div>
 							</div>
@@ -141,7 +164,10 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 					})}
 
 					{genuineParts.length === 0 && (
-						<div className='col-span-full text-center p-8 text-slate-500'>No parts found matching filters</div>
+						<div className='col-span-full h-64 flex flex-col items-center justify-center text-slate-500 gap-2'>
+							<div className='text-4xl'>🔍</div>
+							<p>No parts found matching &quot;{search}&quot;</p>
+						</div>
 					)}
 				</div>
 			</motion.div>
