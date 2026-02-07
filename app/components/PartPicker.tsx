@@ -5,6 +5,7 @@ import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {useState, useEffect, useRef} from 'react'
 import {PartWithUsage, ensureFakePart} from '../actions'
+import SearchBar from './SearchBar'
 
 type PartPickerProps = {
 	parts: PartWithUsage[]
@@ -21,13 +22,14 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	// We want to show ONE card per part name used
 	// And inside that card allow selecting Real or Fake
 
+	const [searchQuery, setSearchQuery] = useState(search)
 	const [loadingFakes, setLoadingFakes] = useState<Set<string>>(new Set())
 	const [visibleCount, setVisibleCount] = useState(20)
 	const observerTarget = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
 		setVisibleCount(20)
-	}, [type, search])
+	}, [type, searchQuery]) // Reset visible count when search changes
 
 	const handleSelectFake = async (part: PartWithUsage, fakeVariant?: PartWithUsage) => {
 		if (fakeVariant) {
@@ -53,7 +55,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	}
 
 	const fakeParts = parts.filter(
-		p => p.type === type && p.isFake && p.name.toLowerCase().includes(search.toLowerCase()),
+		p => p.type === type && p.isFake && p.name.toLowerCase().includes(searchQuery.toLowerCase()),
 	)
 
 	// Create a map of fakes for quick lookup
@@ -65,7 +67,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	}
 
 	const genuineParts = parts
-		.filter(p => p.type === type && !p.isFake && p.name.toLowerCase().includes(search.toLowerCase()))
+		.filter(p => p.type === type && !p.isFake && p.name.toLowerCase().includes(searchQuery.toLowerCase()))
 		.sort((a, b) => {
 			const fakeA = fakesMap.get(`${a.name}-${a.isCX ? 'CX' : ''}`)
 			const totalA = getAvailable(a) + (fakeA ? getAvailable(fakeA) : 0)
@@ -107,11 +109,16 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 				initial={{scale: 0.9, opacity: 0}}
 				animate={{scale: 1, opacity: 1}}
 				className='bg-slate-900 w-full max-w-5xl max-h-[85vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl shadow-black'>
-				<div className='p-4 border-b border-slate-700 flex justify-between items-center bg-slate-800'>
-					<h3 className='text-xl font-bold text-white capitalize'>Select {type.replace('_', ' ').toLowerCase()}</h3>
+				<div className='p-4 border-b border-slate-700 flex justify-between items-center bg-slate-800 gap-4'>
+					<h3 className='text-xl font-bold text-white capitalize shrink-0'>
+						Select {type.replace('_', ' ').toLowerCase()}
+					</h3>
+					<div className='flex-1 max-w-md'>
+						<SearchBar value={searchQuery} onChange={setSearchQuery} />
+					</div>
 					<button
 						onClick={onClose}
-						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors cursor-pointer'>
+						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors cursor-pointer shrink-0'>
 						Close
 					</button>
 				</div>

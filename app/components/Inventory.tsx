@@ -5,6 +5,7 @@ import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
 import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
+import SearchBar from './SearchBar'
 
 // Helper to group genuine and fake parts together
 type GroupedPart = {
@@ -40,31 +41,41 @@ export default function Inventory({parts}: {parts: PartWithUsage[]}) {
 }
 
 function InventorySection({parts}: {parts: GroupedPart[]}) {
+	const [search, setSearch] = useState('')
+
 	if (parts.length === 0) return null
 
+	const filteredParts = parts.filter(p => p.original.name.toLowerCase().includes(search.toLowerCase()))
 	const sortByName = (a: GroupedPart, b: GroupedPart) => a.original.name.localeCompare(b.original.name)
 
 	const grouped = {
-		BLADE: parts.filter(p => p.original.type === 'BLADE').sort(sortByName),
-		ASSIST_BLADE: parts.filter(p => p.original.type === 'ASSIST_BLADE').sort(sortByName),
-		RATCHET: parts.filter(p => p.original.type === 'RATCHET').sort(sortByName),
-		BIT: parts.filter(p => p.original.type === 'BIT').sort(sortByName),
-		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
+		BLADE: filteredParts.filter(p => p.original.type === 'BLADE').sort(sortByName),
+		ASSIST_BLADE: filteredParts.filter(p => p.original.type === 'ASSIST_BLADE').sort(sortByName),
+		RATCHET: filteredParts.filter(p => p.original.type === 'RATCHET').sort(sortByName),
+		BIT: filteredParts.filter(p => p.original.type === 'BIT').sort(sortByName),
+		LOCK_CHIP: filteredParts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
 	}
 
 	const validGroups = Object.entries(grouped).filter(([, items]) => items.length > 0)
 
 	return (
 		<div className='bg-slate-900/50 border border-slate-800 p-6 rounded-2xl'>
+			<div className='mb-6 max-w-md'>
+				<SearchBar value={search} onChange={setSearch} />
+			</div>
 			<div className='space-y-8'>
-				{validGroups.map(([type, items], index) => (
-					<div key={type}>
-						<h4 className='text-sm font-bold text-slate-500 uppercase tracking-wider mb-3'>
-							{type.replace('_', ' ')}S
-						</h4>
-						<LazyInventoryGroup items={items} startVisible={index === 0} />
-					</div>
-				))}
+				{validGroups.length > 0 ? (
+					validGroups.map(([type, items], index) => (
+						<div key={type}>
+							<h4 className='text-sm font-bold text-slate-500 uppercase tracking-wider mb-3'>
+								{type.replace('_', ' ')}S <span className='text-xs opacity-50'>({items.length})</span>
+							</h4>
+							<LazyInventoryGroup items={items} startVisible={index === 0} />
+						</div>
+					))
+				) : (
+					<div className='text-center py-10 text-slate-500'>No parts found matching &ldquo;{search}&rdquo;</div>
+				)}
 			</div>
 		</div>
 	)
