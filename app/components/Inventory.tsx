@@ -1,6 +1,6 @@
 'use client'
 
-import {useState} from 'react'
+import {useState, useRef, useEffect} from 'react'
 import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
@@ -51,27 +51,61 @@ function InventorySection({parts}: {parts: GroupedPart[]}) {
 		BIT: parts.filter(p => p.original.type === 'BIT').sort(sortByName),
 		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
 	}
+ 
+	const validGroups = Object.entries(grouped).filter(([, items]) => items.length > 0)
 
 	return (
 		<div className='bg-slate-900/50 border border-slate-800 p-6 rounded-2xl'>
 			<div className='space-y-8'>
-				{Object.entries(grouped).map(
-					([type, items]) =>
-						items.length > 0 && (
-							<div key={type}>
-								<h4 className='text-sm font-bold text-slate-500 uppercase tracking-wider mb-3'>
-									{type.replace('_', ' ')}S
-								</h4>
-								<div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4'>
-									{items.map(item => (
-										<PartCard key={item.original.id} item={item} />
-									))}
-								</div>
-							</div>
-						),
-				)}
+				{validGroups.map(([type, items], index) => (
+					<div key={type}>
+						<h4 className='text-sm font-bold text-slate-500 uppercase tracking-wider mb-3'>
+							{type.replace('_', ' ')}S
+						</h4>
+						<LazyInventoryGroup items={items} startVisible={index === 0} />
+					</div>
+				))}
 			</div>
 		</div>
+	)
+}
+
+function LazyInventoryGroup({items, startVisible = false}: {items: GroupedPart[]; startVisible?: boolean}) {
+	const [visibleCount, setVisibleCount] = useState(startVisible ? 20 : 0)
+	const observerTarget = useRef<HTMLDivElement>(null)
+
+	useEffect(() => {
+		const observer = new IntersectionObserver(
+			entries => {
+				if (entries[0].isIntersecting) {
+					setVisibleCount(prev => Math.min(prev + 20, items.length))
+				}
+			},
+			{threshold: 0.1, rootMargin: '100px'},
+		)
+
+		if (observerTarget.current) {
+			observer.observe(observerTarget.current)
+		}
+
+		return () => observer.disconnect()
+	}, [items.length])
+
+	const visibleItems = items.slice(0, visibleCount)
+
+	return (
+		<>
+			<div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4'>
+				{visibleItems.map(item => (
+					<PartCard key={item.original.id} item={item} />
+				))}
+			</div>
+			{visibleCount < items.length && (
+				<div ref={observerTarget} className='h-20 w-full flex justify-center items-center'>
+					<div className='animate-pulse text-slate-600 text-xs'>Loading more parts...</div>
+				</div>
+			)}
+		</>
 	)
 }
 
