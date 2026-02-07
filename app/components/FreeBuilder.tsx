@@ -167,7 +167,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 				<h2 className='text-3xl font-bold text-white'>Free Builder</h2>
 				<button
 					onClick={() => setIsCreating(true)}
-					className='bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors'>
+					className='bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors cursor-pointer'>
 					<Plus size={20} /> Create New Bey
 				</button>
 			</div>
@@ -297,10 +297,14 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 								<div className='flex justify-between items-start mb-4'>
 									<h4 className='font-bold text-xl text-white'>{build.name}</h4>
 									<div className='flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity'>
-										<button onClick={() => startEdit(build)} className='text-slate-500 hover:text-blue-400'>
+										<button
+											onClick={() => startEdit(build)}
+											className='text-slate-500 hover:text-blue-400 cursor-pointer'>
 											<Edit2 size={18} />
 										</button>
-										<button onClick={() => handleDelete(build.id)} className='text-slate-500 hover:text-red-400'>
+										<button
+											onClick={() => handleDelete(build.id)}
+											className='text-slate-500 hover:text-red-400 cursor-pointer'>
 											<Trash size={18} />
 										</button>
 									</div>

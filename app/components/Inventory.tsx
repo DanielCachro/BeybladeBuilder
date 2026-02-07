@@ -51,7 +51,7 @@ function InventorySection({parts}: {parts: GroupedPart[]}) {
 		BIT: parts.filter(p => p.original.type === 'BIT').sort(sortByName),
 		LOCK_CHIP: parts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
 	}
- 
+
 	const validGroups = Object.entries(grouped).filter(([, items]) => items.length > 0)
 
 	return (
@@ -195,11 +195,13 @@ function PartCard({item}: {item: GroupedPart}) {
 						<button
 							onClick={() => updateReal(qtyReal - 1)}
 							disabled={qtyReal <= 0}
-							className='p-1 text-slate-400 hover:text-white disabled:opacity-20'>
+							className='p-1 text-slate-400 hover:text-white disabled:opacity-20 cursor-pointer'>
 							<Minus size={12} />
 						</button>
 						<span className={`text-xs font-bold ${qtyReal > 0 ? 'text-white' : 'text-slate-600'}`}>{qtyReal}</span>
-						<button onClick={() => updateReal(qtyReal + 1)} className='p-1 text-slate-400 hover:text-white'>
+						<button
+							onClick={() => updateReal(qtyReal + 1)}
+							className='p-1 text-slate-400 hover:text-white cursor-pointer'>
 							<Plus size={12} />
 						</button>
 					</div>
@@ -214,11 +216,13 @@ function PartCard({item}: {item: GroupedPart}) {
 						<button
 							onClick={() => updateFake(qtyFake - 1)}
 							disabled={qtyFake <= 0}
-							className='p-1 text-slate-400 hover:text-white disabled:opacity-20'>
+							className='p-1 text-slate-400 hover:text-white disabled:opacity-20 cursor-pointer'>
 							<Minus size={12} />
 						</button>
 						<span className={`text-xs font-bold ${qtyFake > 0 ? 'text-white' : 'text-slate-600'}`}>{qtyFake}</span>
-						<button onClick={() => updateFake(qtyFake + 1)} className='p-1 text-slate-400 hover:text-white'>
+						<button
+							onClick={() => updateFake(qtyFake + 1)}
+							className='p-1 text-slate-400 hover:text-white cursor-pointer'>
 							<Plus size={12} />
 						</button>
 					</div>

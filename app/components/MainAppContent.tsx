@@ -32,7 +32,7 @@ export default function MainAppContent({initialParts, initialBuilds, initialDeck
 							key={tab.id}
 							onClick={() => setActiveTab(tab.id)}
 							className={`
-                relative px-6 py-3 rounded-lg flex items-center gap-2 font-medium transition-colors
+                relative px-6 py-3 rounded-lg flex items-center gap-2 font-medium transition-colors cursor-pointer
                 ${activeTab === tab.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'}
               `}>
 							{activeTab === tab.id && (

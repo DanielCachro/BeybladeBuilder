@@ -66,7 +66,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 					<h3 className='text-xl font-bold text-white capitalize'>Select {type.replace('_', ' ').toLowerCase()}</h3>
 					<button
 						onClick={onClose}
-						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors'>
+						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors cursor-pointer'>
 						Close
 					</button>
 				</div>
@@ -126,16 +126,16 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 									<button
 										onClick={() => onSelect(part)}
 										className={`
-                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800
+                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800 cursor-pointer
                       ${isRealMissing ? 'opacity-50 grayscale' : 'hover:bg-blue-900/20'}
                     `}
 										title={isRealMissing ? 'Out of Stock' : 'Select Genuine'}>
 										<span
-											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${isRealMissing ? 'text-slate-500' : 'text-blue-400'}`}>
-											Real
+											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${isRealMissing ? 'text-slate-400' : 'text-blue-400'}`}>
+											Original
 										</span>
 										<span
-											className={`text-base font-mono font-bold leading-none ${isRealMissing ? 'text-slate-600' : 'text-slate-200'}`}>
+											className={`text-base font-mono font-bold leading-none ${isRealMissing ? 'text-slate-500' : 'text-slate-200'}`}>
 											{realAvailable}
 										</span>
 									</button>
@@ -145,16 +145,16 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 										onClick={() => handleSelectFake(part, fakeVariant)}
 										disabled={loadingFakes.has(part.id)}
 										className={`
-                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800
-                      ${isFakeMissing && fakeVariant ? 'opacity-50 grayscale' : 'hover:bg-red-900/20'}
+                      flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800 cursor-pointer
+                      ${isFakeMissing ? 'opacity-50 grayscale' : 'hover:bg-red-900/20'}
                     `}
 										title='Select Counterfeit'>
 										<span
-											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${!fakeVariant || isFakeMissing ? 'text-slate-500' : 'text-red-400'}`}>
-											{loadingFakes.has(part.id) ? '...' : 'Fake'}
+											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${!fakeVariant || isFakeMissing ? 'text-slate-400' : 'text-red-400'}`}>
+											{loadingFakes.has(part.id) ? '...' : 'Counterfeit'}
 										</span>
 										<span
-											className={`text-base font-mono font-bold leading-none ${!fakeVariant || isFakeMissing ? 'text-slate-600' : 'text-slate-200'}`}>
+											className={`text-base font-mono font-bold leading-none ${!fakeVariant || isFakeMissing ? 'text-slate-500' : 'text-slate-200'}`}>
 											{fakeAvailable}
 										</span>
 									</button>
