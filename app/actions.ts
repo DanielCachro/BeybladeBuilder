@@ -169,6 +169,7 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 				isCX: original.isCX,
 				isFake: true,
 				quantity: 0, // Start with 0 stock
+				stats: original.stats,
 			},
 			include: {
 				_count: {

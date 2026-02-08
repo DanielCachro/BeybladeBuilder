@@ -746,6 +746,7 @@ export const PartScalarFieldEnum = {
   isFake: 'isFake',
   image: 'image',
   quantity: 'quantity',
+  stats: 'stats',
   isCX: 'isCX',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

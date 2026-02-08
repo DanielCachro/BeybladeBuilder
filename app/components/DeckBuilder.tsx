@@ -8,6 +8,8 @@ import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
 import AlertDialog, {AlertType} from './AlertDialog'
+import {calculateBuildStats} from '../utils/stats'
+import StatsDisplay from './StatsDisplay'
 
 type DeckWithRelations = Awaited<ReturnType<typeof import('../actions').getDecks>>[number]
 
@@ -98,7 +100,13 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	>([{}, {}, {}]) // Start with 3 empty slots
 
 	const [activeSlot, setActiveSlot] = useState<{buildIndex: number; partType: string} | null>(null)
-	const [alertState, setAlertState] = useState<{isOpen: boolean; title: string; message: string; type: AlertType}>({
+	const [alertState, setAlertState] = useState<{
+		isOpen: boolean
+		title: string
+		message: string
+		type: AlertType
+		onConfirm?: () => void
+	}>({
 		isOpen: false,
 		title: '',
 		message: '',
@@ -276,7 +284,13 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	}
 
 	const handleDelete = async (id: string) => {
-		if (confirm('Delete this deck?')) await deleteDeck(id)
+		setAlertState({
+			isOpen: true,
+			title: 'Delete Deck',
+			message: 'Are you sure you want to delete this tournament deck?',
+			type: 'confirm',
+			onConfirm: async () => await deleteDeck(id),
+		})
 	}
 
 	// Filter parts to only originals for the picker
@@ -290,6 +304,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 				title={alertState.title}
 				message={alertState.message}
 				type={alertState.type}
+				onConfirm={alertState.onConfirm}
 			/>
 
 			<div className='flex justify-between items-center'>
@@ -324,6 +339,10 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 									placeholder='e.g. Regionals 2026'
 								/>
 							</div>
+							{/* Debug Stats: To be removed */}
+							{currentBuilds[0].blade && (
+								<div className='hidden'>Debug Blade Stats: {currentBuilds[0].blade.stats}</div>
+							)}
 							<div className='bg-slate-800 p-1 rounded-lg flex gap-1 h-10.5'>
 								<button
 									onClick={() => handleBuildCountChange(3)}
@@ -402,6 +421,9 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 											/>
 										</div>
 									</div>
+									<div className='mt-3 pt-3 border-t border-slate-700/50'>
+										<StatsDisplay stats={calculateBuildStats(build)} compact />
+									</div>
 								</div>
 							))}
 						</div>
@@ -478,6 +500,11 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 												)}
 											</div>
 										)}
+
+										<div className='mt-2 pt-2 border-t border-slate-700/50 relative z-10'>
+											<StatsDisplay stats={calculateBuildStats(build)} compact />
+										</div>
+
 										<div className='relative z-10'>
 											<BuildStatusAlert status={status} />
 										</div>

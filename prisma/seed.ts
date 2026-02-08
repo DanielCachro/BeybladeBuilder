@@ -57,23 +57,29 @@ async function main() {
 
 			if (existing) {
 				// Update image if it changed
-				if (existing.image !== item.imageUrl) {
-					console.log(`Updating image for ${item.name}...`)
+				if (existing.image !== item.imageUrl || existing.stats !== item.stats) {
+					console.log(`Updating metadata for ${item.name}...`)
 					await prisma.part.update({
 						where: {id: existing.id},
-						data: {image: item.imageUrl},
+						data: {
+							image: item.imageUrl,
+							stats: item.stats,
+						},
 					})
 				}
 
-				// Ensure fakes are synced (even if genuine didn't change this run)
+				// Ensure fakes are synced
 				await prisma.part.updateMany({
 					where: {
 						name: item.name,
 						type: type,
 						isFake: true,
-						NOT: {image: item.imageUrl},
+						NOT: {image: item.imageUrl, stats: item.stats},
 					},
-					data: {image: item.imageUrl},
+					data: {
+						image: item.imageUrl,
+						stats: item.stats,
+					},
 				})
 			} else {
 				console.log(`Creating new part ${item.name}...`)
@@ -85,6 +91,7 @@ async function main() {
 						isCX: isCX,
 						isFake: false,
 						quantity: 0,
+						stats: item.stats,
 					},
 				})
 			}

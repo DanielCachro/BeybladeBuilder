@@ -6,6 +6,8 @@ import {motion} from 'framer-motion'
 import {useState, useEffect, useRef} from 'react'
 import {PartWithUsage, ensureFakePart} from '../actions'
 import SearchBar from './SearchBar'
+import AlertDialog, {AlertType} from './AlertDialog'
+import {parseStats} from '../utils/stats'
 
 type PartPickerProps = {
 	parts: PartWithUsage[]
@@ -35,6 +37,16 @@ export default function PartPicker({
 	const [loadingFakes, setLoadingFakes] = useState<Set<string>>(new Set())
 	const [visibleCount, setVisibleCount] = useState(20)
 	const observerTarget = useRef<HTMLDivElement>(null)
+	const [alertState, setAlertState] = useState<{isOpen: boolean; title: string; message: string; type: AlertType}>({
+		isOpen: false,
+		title: '',
+		message: '',
+		type: 'info',
+	})
+
+	const showAlert = (title: string, message: string, type: AlertType = 'info') => {
+		setAlertState({isOpen: true, title, message, type})
+	}
 
 	useEffect(() => {
 		setVisibleCount(20)
@@ -53,7 +65,7 @@ export default function PartPicker({
 			onSelect(newFake)
 		} catch (error) {
 			console.error('Failed to ensure fake part', error)
-			alert('Error creating counterfeit part entry')
+			showAlert('Error', 'Error creating counterfeit part entry', 'error')
 		} finally {
 			setLoadingFakes(prev => {
 				const next = new Set(prev)
@@ -113,6 +125,13 @@ export default function PartPicker({
 		<div
 			className='fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4'
 			onClick={onClose}>
+			<AlertDialog
+				isOpen={alertState.isOpen}
+				onClose={() => setAlertState(prev => ({...prev, isOpen: false}))}
+				title={alertState.title}
+				message={alertState.message}
+				type={alertState.type}
+			/>
 			<motion.div
 				onClick={e => e.stopPropagation()}
 				initial={{scale: 0.9, opacity: 0}}
@@ -141,6 +160,8 @@ export default function PartPicker({
 
 						const isRealMissing = realAvailable <= 0
 						const isFakeMissing = fakeAvailable <= 0
+
+						const stats = parseStats(part.stats)
 
 						return (
 							<div
@@ -174,6 +195,34 @@ export default function PartPicker({
 										<div className='font-bold text-slate-100 text-sm leading-tight line-clamp-2 min-h-[2.5em] flex items-center justify-center'>
 											{part.name}
 										</div>
+									</div>
+
+									{/* Stats Row */}
+									<div className='flex gap-1 justify-center flex-wrap w-full mt-1'>
+										{stats.ATK !== undefined && (
+											<div className='flex flex-col items-center bg-slate-800/50 rounded px-1.5 py-0.5 min-w-7'>
+												<span className='text-[7px] text-slate-500 font-bold'>ATK</span>
+												<span className='text-[9px] text-slate-300 font-mono'>{stats.ATK}</span>
+											</div>
+										)}
+										{stats.DEF !== undefined && (
+											<div className='flex flex-col items-center bg-slate-800/50 rounded px-1.5 py-0.5 min-w-7'>
+												<span className='text-[7px] text-slate-500 font-bold'>DEF</span>
+												<span className='text-[9px] text-slate-300 font-mono'>{stats.DEF}</span>
+											</div>
+										)}
+										{stats.STM !== undefined && (
+											<div className='flex flex-col items-center bg-slate-800/50 rounded px-1.5 py-0.5 min-w-7'>
+												<span className='text-[7px] text-slate-500 font-bold'>STM</span>
+												<span className='text-[9px] text-slate-300 font-mono'>{stats.STM}</span>
+											</div>
+										)}
+										{stats.Waga !== undefined && (
+											<div className='flex flex-col items-center bg-slate-800/50 rounded px-1.5 py-0.5 min-w-7'>
+												<span className='text-[7px] text-slate-500 font-bold'>WGT</span>
+												<span className='text-[9px] text-slate-300 font-mono'>{stats.Waga}</span>
+											</div>
+										)}
 									</div>
 								</div>
 

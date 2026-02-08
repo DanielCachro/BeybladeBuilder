@@ -17,6 +17,7 @@ model Part {
   isFake    Boolean  @default(false)
   image     String?  // Optional image URL/path
   quantity  Int      @default(0)
+  stats     String?  // Copied from JSON ("ATK:10, ...")
   
   // Specific to type=BLADE
   isCX      Boolean  @default(false)

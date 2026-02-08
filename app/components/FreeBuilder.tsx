@@ -7,6 +7,9 @@ import {PartWithUsage, createFreeBuild, deleteFreeBuild} from '../actions'
 import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
+import AlertDialog, {AlertType} from './AlertDialog'
+import {calculateBuildStats} from '../utils/stats'
+import StatsDisplay from './StatsDisplay'
 
 type FreeBuildWithRelations = Awaited<ReturnType<typeof import('../actions').getFreeBuilds>>[number]
 
@@ -89,6 +92,18 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 	const globalUsage = calculateGlobalUsage(builds)
 
 	const [pickingSlot, setPickingSlot] = useState<string | null>(null) // 'BLADE', 'RATCHET', etc.
+	const [alertState, setAlertState] = useState<{
+		isOpen: boolean
+		title: string
+		message: string
+		type: AlertType
+		onConfirm?: () => void
+	}>({
+		isOpen: false,
+		title: '',
+		message: '',
+		type: 'info',
+	})
 
 	const startEdit = (build: FreeBuildWithRelations) => {
 		setEditingId(build.id)
@@ -158,13 +173,27 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 	}
 
 	const handleDelete = async (id: string) => {
-		if (confirm('Delete this build?')) await deleteFreeBuild(id)
+		setAlertState({
+			isOpen: true,
+			title: 'Delete Build',
+			message: 'Are you sure you want to delete this build?',
+			type: 'confirm',
+			onConfirm: async () => await deleteFreeBuild(id),
+		})
 	}
 
 	const canAddAssist = newBuild.blade?.isCX
 
 	return (
 		<div className='space-y-8'>
+			<AlertDialog
+				isOpen={alertState.isOpen}
+				onClose={() => setAlertState(prev => ({...prev, isOpen: false}))}
+				title={alertState.title}
+				message={alertState.message}
+				type={alertState.type}
+				onConfirm={alertState.onConfirm}
+			/>
 			<div className='flex justify-between items-center'>
 				<h2 className='text-3xl font-bold text-white'>Free Builder</h2>
 				<button
@@ -261,6 +290,12 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 							</div>
 						</div>
 
+						{/* Live Stats Preview */}
+						<div className='mb-8'>
+							<h4 className='text-sm font-bold text-slate-400 mb-2 uppercase tracking-wider'>Projected Stats</h4>
+							<StatsDisplay stats={calculateBuildStats(newBuild)} />
+						</div>
+
 						<div className='flex justify-end'>
 							<button
 								onClick={handleSave}
@@ -322,6 +357,10 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 										)}
 									</div>
 								)}
+
+								<div className='mt-4 pt-4 border-t border-slate-700/50'>
+									<StatsDisplay stats={calculateBuildStats(build)} compact />
+								</div>
 
 								{!status.isValid && (
 									<div className='relative z-10'>

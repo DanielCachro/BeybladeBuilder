@@ -6,6 +6,7 @@ import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
 import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
 import SearchBar from './SearchBar'
+import {parseStats} from '../utils/stats'
 
 // Helper to group genuine and fake parts together
 type GroupedPart = {
@@ -152,6 +153,19 @@ function PartCard({item}: {item: GroupedPart}) {
 	const isFakeShort = (fake?.usedInFreeBuilds || 0) > qtyFake
 	const isAnyShort = isRealShort || isFakeShort
 
+	// Parse Stats
+	const stats = parseStats(original.stats)
+
+	const renderMiniStat = (label: string, value?: number) => {
+		if (value === undefined) return null
+		return (
+			<div className='flex flex-col items-center bg-slate-950/40 rounded p-1 min-w-8'>
+				<span className='text-[8px] text-slate-500 font-bold uppercase'>{label}</span>
+				<span className='text-[10px] text-slate-300 font-mono leading-none'>{value}</span>
+			</div>
+		)
+	}
+
 	return (
 		<motion.div
 			layout
@@ -195,6 +209,17 @@ function PartCard({item}: {item: GroupedPart}) {
 					{original.name}
 				</h4>
 			</div>
+
+			{/* Stats Grid */}
+			<div className='grid grid-cols-4 gap-1 mb-3'>
+				{renderMiniStat('ATK', stats.ATK)}
+				{renderMiniStat('DEF', stats.DEF)}
+				{renderMiniStat('STM', stats.STM)}
+				{renderMiniStat('WGT', stats.Waga)}
+				{stats.DASH !== undefined && renderMiniStat('DSH', stats.DASH)}
+				{stats['B-RES'] !== undefined && renderMiniStat('RES', stats['B-RES'])}
+			</div>
+
 			{/* Controls Container */}
 			<div className='space-y-2 mt-3'>
 				{/* Genuine Controls */}
