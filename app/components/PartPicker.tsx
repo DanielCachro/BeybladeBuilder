@@ -15,9 +15,18 @@ type PartPickerProps = {
 	onClose: () => void
 	// Optional override for calculating availability (e.g. for Deck builder)
 	getAvailableCount?: (part: PartWithUsage) => number
+	allowFakes?: boolean
 }
 
-export default function PartPicker({parts, type, search, onSelect, onClose, getAvailableCount}: PartPickerProps) {
+export default function PartPicker({
+	parts,
+	type,
+	search,
+	onSelect,
+	onClose,
+	getAvailableCount,
+	allowFakes = true,
+}: PartPickerProps) {
 	// Group parts for display
 	// We want to show ONE card per part name used
 	// And inside that card allow selecting Real or Fake
@@ -175,7 +184,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 										onClick={() => onSelect(part)}
 										className={`
                       flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800 cursor-pointer
-                      ${isRealMissing ? 'opacity-50 grayscale' : 'hover:bg-blue-900/20'}
+                      ${isRealMissing ? 'opacity-50 grayscale' : 'hover:bg-blue-900/20'} ${!allowFakes ? 'col-span-full' : ''}
                     `}
 										title={isRealMissing ? 'Out of Stock' : 'Select Genuine'}>
 										<span
@@ -189,23 +198,25 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 									</button>
 
 									{/* Fake Button */}
-									<button
-										onClick={() => handleSelectFake(part, fakeVariant)}
-										disabled={loadingFakes.has(part.id)}
-										className={`
+									{allowFakes && (
+										<button
+											onClick={() => handleSelectFake(part, fakeVariant)}
+											disabled={loadingFakes.has(part.id)}
+											className={`
                       flex flex-col items-center justify-center p-2 transition-colors hover:bg-slate-800 cursor-pointer
                       ${isFakeMissing ? 'opacity-50 grayscale' : 'hover:bg-red-900/20'}
                     `}
-										title='Select Counterfeit'>
-										<span
-											className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${!fakeVariant || isFakeMissing ? 'text-slate-400' : 'text-red-400'}`}>
-											{loadingFakes.has(part.id) ? '...' : 'Counterfeit'}
-										</span>
-										<span
-											className={`text-base font-mono font-bold leading-none ${!fakeVariant || isFakeMissing ? 'text-slate-500' : 'text-slate-200'}`}>
-											{fakeAvailable}
-										</span>
-									</button>
+											title='Select Counterfeit'>
+											<span
+												className={`text-[10px] uppercase font-bold tracking-wider mb-0.5 ${!fakeVariant || isFakeMissing ? 'text-slate-400' : 'text-red-400'}`}>
+												{loadingFakes.has(part.id) ? '...' : 'Counterfeit'}
+											</span>
+											<span
+												className={`text-base font-mono font-bold leading-none ${!fakeVariant || isFakeMissing ? 'text-slate-500' : 'text-slate-200'}`}>
+												{fakeAvailable}
+											</span>
+										</button>
+									)}
 								</div>
 							</div>
 						)

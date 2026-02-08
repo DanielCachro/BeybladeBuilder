@@ -7,6 +7,7 @@ import {PartWithUsage, saveDeck, updateDeck, deleteDeck} from '../actions'
 import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
+import AlertDialog, {AlertType} from './AlertDialog'
 
 type DeckWithRelations = Awaited<ReturnType<typeof import('../actions').getDecks>>[number]
 
@@ -97,6 +98,16 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	>([{}, {}, {}]) // Start with 3 empty slots
 
 	const [activeSlot, setActiveSlot] = useState<{buildIndex: number; partType: string} | null>(null)
+	const [alertState, setAlertState] = useState<{isOpen: boolean; title: string; message: string; type: AlertType}>({
+		isOpen: false,
+		title: '',
+		message: '',
+		type: 'info',
+	})
+
+	const showAlert = (title: string, message: string, type: AlertType = 'info') => {
+		setAlertState({isOpen: true, title, message, type})
+	}
 
 	const startEdit = (deck: DeckWithRelations) => {
 		setEditingId(deck.id)
@@ -125,6 +136,29 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	const handleSelectPart = (part: PartWithUsage) => {
 		if (!activeSlot) return
 		const {buildIndex, partType} = activeSlot
+
+		// Uniqueness Check before selecting
+		// Check if this part (ID) is already used in ANY OTHER build slot (not the current one we are editing)
+		if (part.type !== 'LOCK_CHIP') {
+			const isUsedInOtherBuild = currentBuilds.some((build, idx) => {
+				if (idx === buildIndex) return false // Skip current build being edited
+				return (
+					build.blade?.id === part.id ||
+					build.ratchet?.id === part.id ||
+					build.bit?.id === part.id ||
+					build.assistBlade?.id === part.id
+				)
+			})
+
+			if (isUsedInOtherBuild) {
+				showAlert(
+					'Part Already Used',
+					'This part is already used in another Beyblade in this deck. Tournament decks must have unique parts (except Lock Chips).',
+					'error',
+				)
+				return
+			}
+		}
 
 		const newBuilds = [...currentBuilds]
 		const currentBuild = newBuilds[buildIndex]
@@ -155,20 +189,64 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 		if (part.isFake) return 0 // Should be filtered out anyway
 
 		let usedInDeck = 0
-		currentBuilds.forEach(b => {
-			if (b.blade?.id === part.id) usedInDeck++
-			if (b.ratchet?.id === part.id) usedInDeck++
-			if (b.bit?.id === part.id) usedInDeck++
-			if (b.assistBlade?.id === part.id) usedInDeck++
-			if (b.lockChip?.id === part.id) usedInDeck++
+		let usedInOtherSlots = 0
+
+		currentBuilds.forEach((b, idx) => {
+			let usedInBuild = 0
+			if (b.blade?.id === part.id) usedInBuild++
+			if (b.ratchet?.id === part.id) usedInBuild++
+			if (b.bit?.id === part.id) usedInBuild++
+			if (b.assistBlade?.id === part.id) usedInBuild++
+			if (b.lockChip?.id === part.id) usedInBuild++
+
+			usedInDeck += usedInBuild
+
+			// Track if used in a DIFFERENT beyblade slot
+			if (activeSlot && activeSlot.buildIndex !== idx && usedInBuild > 0) {
+				usedInOtherSlots++
+			}
 		})
+
+		// Uniqueness Rule: In Tournament Decks, parts (except Lock Chips) cannot be repeated across beys.
+		if (part.type !== 'LOCK_CHIP' && usedInOtherSlots > 0) {
+			return 0
+		}
 
 		return part.quantity - usedInDeck
 	}
 
 	const handleSave = async () => {
 		// Validate name
-		if (!deckName) return alert('Deck name is required')
+		if (!deckName) {
+			showAlert('Missing Name', 'Deck name is required', 'error')
+			return
+		}
+
+		// Validate Uniqueness (Final Check)
+		const usedPartIds = new Set<string>()
+		for (let i = 0; i < currentBuilds.length; i++) {
+			const b = currentBuilds[i]
+			const partsToCheck = [
+				{p: b.blade, type: 'Blade'},
+				{p: b.ratchet, type: 'Ratchet'},
+				{p: b.bit, type: 'Bit'},
+				{p: b.assistBlade, type: 'Assist Blade'},
+			]
+
+			for (const {p, type} of partsToCheck) {
+				if (p) {
+					if (usedPartIds.has(p.id)) {
+						showAlert(
+							'Duplicate Part Detected',
+							`${p.name} (${type}) is used multiple times. Tournament decks must have unique parts (except Lock Chips).`,
+							'error',
+						)
+						return
+					}
+					usedPartIds.add(p.id)
+				}
+			}
+		}
 
 		// Map to simple ID structure for action
 		const buildsData = currentBuilds.map(b => ({
@@ -206,6 +284,14 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 
 	return (
 		<div className='space-y-8'>
+			<AlertDialog
+				isOpen={alertState.isOpen}
+				onClose={() => setAlertState(prev => ({...prev, isOpen: false}))}
+				title={alertState.title}
+				message={alertState.message}
+				type={alertState.type}
+			/>
+
 			<div className='flex justify-between items-center'>
 				<h2 className='text-3xl font-bold text-white flex items-center gap-3'>
 					<Trophy className='text-yellow-500' /> Tournament Decks
@@ -416,6 +502,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 					onSelect={handleSelectPart}
 					onClose={() => setActiveSlot(null)}
 					getAvailableCount={getAvailableCount}
+					allowFakes={false}
 				/>
 			)}
 		</div>
