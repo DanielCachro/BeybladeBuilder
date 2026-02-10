@@ -24,10 +24,7 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 	const missingParts: string[] = []
 	const lowStockParts: string[] = []
 
-	const checkStock = (
-		part: {id: string; name: string; quantity: number; fakeQuantity: number} | null | undefined,
-		type: string,
-	) => {
+	const checkStock = (part: {id: string; name: string; quantity: number} | null | undefined, type: string) => {
 		if (!part) {
 			missingParts.push(type)
 			return
@@ -36,7 +33,7 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 		// Calculate total used in this deck vs quantity owned
 		// If usageMap is provided, use it. Otherwise fall back to simple quantity check (for safety)
 		const usedInDeck = usageMap ? usageMap.get(part.id) || 0 : 1
-		const totalOwned = part.quantity + (part.fakeQuantity || 0)
+		const totalOwned = part.quantity
 
 		// If we use more than we have (remaining < 0), or we have 0 or less to start with
 		// Ideally: quantity >= usedInDeck
@@ -59,7 +56,7 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 	// Assist check
 	if (build.assistBlade) {
 		const usedInDeck = usageMap ? usageMap.get(build.assistBlade.id) || 0 : 1
-		const totalOwned = build.assistBlade.quantity + (build.assistBlade.fakeQuantity || 0)
+		const totalOwned = build.assistBlade.quantity
 		if (totalOwned < usedInDeck || totalOwned <= 0) {
 			lowStockParts.push(`Assist (${totalOwned} owned, ${usedInDeck} used)`)
 		}
@@ -246,7 +243,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			return 0
 		}
 
-		return part.quantity + part.fakeQuantity - usedInDeck
+		return part.quantity - usedInDeck
 	}
 
 	const handleSave = async () => {

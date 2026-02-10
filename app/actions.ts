@@ -45,7 +45,6 @@ export type PartWithUsage = Omit<PartWithCounts, '_count' | 'createdAt' | 'updat
 	usedInFreeBuilds: number
 	usedInDecks: number
 	quantity: number
-	fakeQuantity: number
 	createdAt: string
 	updatedAt: string
 }
@@ -68,14 +67,14 @@ export async function getParts(): Promise<PartWithUsage[]> {
 		orderBy: {createdAt: 'desc'},
 	})
 
-	const userPartsMap = new Map<string, {quantity: number; fakeQuantity: number}>()
+	const userPartsMap = new Map<string, {quantity: number}>()
 	const deckUsageMap = new Map<string, number>()
 
 	if (user) {
 		const userInventory = await prisma.userPart.findMany({
 			where: {userId: user.id},
 		})
-		userInventory.forEach(up => userPartsMap.set(up.partId, {quantity: up.quantity, fakeQuantity: up.fakeQuantity}))
+		userInventory.forEach(up => userPartsMap.set(up.partId, {quantity: up.quantity}))
 
 		// Calculate max usage per part across all decks
 		const decks = await prisma.deck.findMany({
@@ -119,12 +118,11 @@ export async function getParts(): Promise<PartWithUsage[]> {
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		const {_count, ...rest} = p
 
-		const counts = userPartsMap.get(p.id) ?? {quantity: 0, fakeQuantity: 0}
+		const counts = userPartsMap.get(p.id) ?? {quantity: 0}
 
 		return {
 			...rest,
 			quantity: counts.quantity,
-			fakeQuantity: counts.fakeQuantity,
 			createdAt: p.createdAt.toISOString(),
 			updatedAt: p.updatedAt.toISOString(),
 			usedInFreeBuilds: usedFree,
@@ -145,17 +143,13 @@ export async function createPart(data: {name: string; type: string; isCX: boolea
 	revalidatePath('/')
 }
 
-export async function updatePart(
-	id: string,
-	data: Partial<{name: string; quantity: number; fakeQuantity: number; isCX: boolean}>,
-) {
+export async function updatePart(id: string, data: Partial<{name: string; quantity: number; isCX: boolean}>) {
 	const user = await getCurrentUser()
 
-	if ((data.quantity !== undefined || data.fakeQuantity !== undefined) && user) {
+	if (data.quantity !== undefined && user) {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const updateData: any = {}
 		if (data.quantity !== undefined) updateData.quantity = data.quantity
-		if (data.fakeQuantity !== undefined) updateData.fakeQuantity = data.fakeQuantity
 
 		await prisma.userPart.upsert({
 			where: {
@@ -168,14 +162,13 @@ export async function updatePart(
 				userId: user.id,
 				partId: id,
 				quantity: data.quantity ?? 0,
-				fakeQuantity: data.fakeQuantity ?? 0,
 			},
 			update: updateData,
 		})
 	}
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const {quantity, fakeQuantity, ...otherData} = data
+	const {quantity, ...otherData} = data
 	if (Object.keys(otherData).length > 0) {
 		await prisma.part.update({
 			where: {id},
@@ -184,18 +177,6 @@ export async function updatePart(
 	}
 
 	revalidatePath('/')
-}
-
-export async function updateFakeStock(partId: string, fakeQuantity: number) {
-	return updatePart(partId, {fakeQuantity})
-}
-
-// Deprecated/Legacy stub to prevent breakage if called
-export async function ensureFakePart(partId: string): Promise<PartWithUsage> {
-	const parts = await getParts()
-	const p = parts.find(x => x.id === partId)
-	if (!p) throw new Error('Part not found')
-	return p
 }
 
 // --- DECK & BUILD ACTIONS ---
@@ -207,7 +188,6 @@ function mapPartWithStock(part: any, userParts: any[]) {
 	return {
 		...part,
 		quantity: up?.quantity ?? 0,
-		fakeQuantity: up?.fakeQuantity ?? 0,
 	}
 }
 

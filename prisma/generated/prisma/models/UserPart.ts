@@ -28,12 +28,10 @@ export type AggregateUserPart = {
 
 export type UserPartAvgAggregateOutputType = {
   quantity: number | null
-  fakeQuantity: number | null
 }
 
 export type UserPartSumAggregateOutputType = {
   quantity: number | null
-  fakeQuantity: number | null
 }
 
 export type UserPartMinAggregateOutputType = {
@@ -41,7 +39,6 @@ export type UserPartMinAggregateOutputType = {
   userId: string | null
   partId: string | null
   quantity: number | null
-  fakeQuantity: number | null
 }
 
 export type UserPartMaxAggregateOutputType = {
@@ -49,7 +46,6 @@ export type UserPartMaxAggregateOutputType = {
   userId: string | null
   partId: string | null
   quantity: number | null
-  fakeQuantity: number | null
 }
 
 export type UserPartCountAggregateOutputType = {
@@ -57,19 +53,16 @@ export type UserPartCountAggregateOutputType = {
   userId: number
   partId: number
   quantity: number
-  fakeQuantity: number
   _all: number
 }
 
 
 export type UserPartAvgAggregateInputType = {
   quantity?: true
-  fakeQuantity?: true
 }
 
 export type UserPartSumAggregateInputType = {
   quantity?: true
-  fakeQuantity?: true
 }
 
 export type UserPartMinAggregateInputType = {
@@ -77,7 +70,6 @@ export type UserPartMinAggregateInputType = {
   userId?: true
   partId?: true
   quantity?: true
-  fakeQuantity?: true
 }
 
 export type UserPartMaxAggregateInputType = {
@@ -85,7 +77,6 @@ export type UserPartMaxAggregateInputType = {
   userId?: true
   partId?: true
   quantity?: true
-  fakeQuantity?: true
 }
 
 export type UserPartCountAggregateInputType = {
@@ -93,7 +84,6 @@ export type UserPartCountAggregateInputType = {
   userId?: true
   partId?: true
   quantity?: true
-  fakeQuantity?: true
   _all?: true
 }
 
@@ -188,7 +178,6 @@ export type UserPartGroupByOutputType = {
   userId: string
   partId: string
   quantity: number
-  fakeQuantity: number
   _count: UserPartCountAggregateOutputType | null
   _avg: UserPartAvgAggregateOutputType | null
   _sum: UserPartSumAggregateOutputType | null
@@ -219,7 +208,6 @@ export type UserPartWhereInput = {
   userId?: Prisma.StringFilter<"UserPart"> | string
   partId?: Prisma.StringFilter<"UserPart"> | string
   quantity?: Prisma.IntFilter<"UserPart"> | number
-  fakeQuantity?: Prisma.IntFilter<"UserPart"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   part?: Prisma.XOR<Prisma.PartScalarRelationFilter, Prisma.PartWhereInput>
 }
@@ -229,7 +217,6 @@ export type UserPartOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   partId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   part?: Prisma.PartOrderByWithRelationInput
 }
@@ -243,7 +230,6 @@ export type UserPartWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"UserPart"> | string
   partId?: Prisma.StringFilter<"UserPart"> | string
   quantity?: Prisma.IntFilter<"UserPart"> | number
-  fakeQuantity?: Prisma.IntFilter<"UserPart"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   part?: Prisma.XOR<Prisma.PartScalarRelationFilter, Prisma.PartWhereInput>
 }, "id" | "userId_partId">
@@ -253,7 +239,6 @@ export type UserPartOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   partId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
   _count?: Prisma.UserPartCountOrderByAggregateInput
   _avg?: Prisma.UserPartAvgOrderByAggregateInput
   _max?: Prisma.UserPartMaxOrderByAggregateInput
@@ -269,13 +254,11 @@ export type UserPartScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"UserPart"> | string
   partId?: Prisma.StringWithAggregatesFilter<"UserPart"> | string
   quantity?: Prisma.IntWithAggregatesFilter<"UserPart"> | number
-  fakeQuantity?: Prisma.IntWithAggregatesFilter<"UserPart"> | number
 }
 
 export type UserPartCreateInput = {
   id?: string
   quantity?: number
-  fakeQuantity?: number
   user: Prisma.UserCreateNestedOneWithoutInventoryInput
   part: Prisma.PartCreateNestedOneWithoutUserPartsInput
 }
@@ -285,13 +268,11 @@ export type UserPartUncheckedCreateInput = {
   userId: string
   partId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryNestedInput
   part?: Prisma.PartUpdateOneRequiredWithoutUserPartsNestedInput
 }
@@ -301,7 +282,6 @@ export type UserPartUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   partId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartCreateManyInput = {
@@ -309,13 +289,11 @@ export type UserPartCreateManyInput = {
   userId: string
   partId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartUncheckedUpdateManyInput = {
@@ -323,7 +301,6 @@ export type UserPartUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   partId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartListRelationFilter = {
@@ -346,12 +323,10 @@ export type UserPartCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   partId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
 }
 
 export type UserPartAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
 }
 
 export type UserPartMaxOrderByAggregateInput = {
@@ -359,7 +334,6 @@ export type UserPartMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   partId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
 }
 
 export type UserPartMinOrderByAggregateInput = {
@@ -367,12 +341,10 @@ export type UserPartMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   partId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
 }
 
 export type UserPartSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
-  fakeQuantity?: Prisma.SortOrder
 }
 
 export type UserPartCreateNestedManyWithoutUserInput = {
@@ -470,7 +442,6 @@ export type UserPartUncheckedUpdateManyWithoutPartNestedInput = {
 export type UserPartCreateWithoutUserInput = {
   id?: string
   quantity?: number
-  fakeQuantity?: number
   part: Prisma.PartCreateNestedOneWithoutUserPartsInput
 }
 
@@ -478,7 +449,6 @@ export type UserPartUncheckedCreateWithoutUserInput = {
   id?: string
   partId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartCreateOrConnectWithoutUserInput = {
@@ -514,13 +484,11 @@ export type UserPartScalarWhereInput = {
   userId?: Prisma.StringFilter<"UserPart"> | string
   partId?: Prisma.StringFilter<"UserPart"> | string
   quantity?: Prisma.IntFilter<"UserPart"> | number
-  fakeQuantity?: Prisma.IntFilter<"UserPart"> | number
 }
 
 export type UserPartCreateWithoutPartInput = {
   id?: string
   quantity?: number
-  fakeQuantity?: number
   user: Prisma.UserCreateNestedOneWithoutInventoryInput
 }
 
@@ -528,7 +496,6 @@ export type UserPartUncheckedCreateWithoutPartInput = {
   id?: string
   userId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartCreateOrConnectWithoutPartInput = {
@@ -560,13 +527,11 @@ export type UserPartCreateManyUserInput = {
   id?: string
   partId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   part?: Prisma.PartUpdateOneRequiredWithoutUserPartsNestedInput
 }
 
@@ -574,27 +539,23 @@ export type UserPartUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartCreateManyPartInput = {
   id?: string
   userId: string
   quantity?: number
-  fakeQuantity?: number
 }
 
 export type UserPartUpdateWithoutPartInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryNestedInput
 }
 
@@ -602,14 +563,12 @@ export type UserPartUncheckedUpdateWithoutPartInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserPartUncheckedUpdateManyWithoutPartInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  fakeQuantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -619,7 +578,6 @@ export type UserPartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   userId?: boolean
   partId?: boolean
   quantity?: boolean
-  fakeQuantity?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   part?: boolean | Prisma.PartDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userPart"]>
@@ -629,7 +587,6 @@ export type UserPartSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   userId?: boolean
   partId?: boolean
   quantity?: boolean
-  fakeQuantity?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   part?: boolean | Prisma.PartDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userPart"]>
@@ -639,7 +596,6 @@ export type UserPartSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   userId?: boolean
   partId?: boolean
   quantity?: boolean
-  fakeQuantity?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   part?: boolean | Prisma.PartDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userPart"]>
@@ -649,10 +605,9 @@ export type UserPartSelectScalar = {
   userId?: boolean
   partId?: boolean
   quantity?: boolean
-  fakeQuantity?: boolean
 }
 
-export type UserPartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "partId" | "quantity" | "fakeQuantity", ExtArgs["result"]["userPart"]>
+export type UserPartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "partId" | "quantity", ExtArgs["result"]["userPart"]>
 export type UserPartInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   part?: boolean | Prisma.PartDefaultArgs<ExtArgs>
@@ -677,7 +632,6 @@ export type $UserPartPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     userId: string
     partId: string
     quantity: number
-    fakeQuantity: number
   }, ExtArgs["result"]["userPart"]>
   composites: {}
 }
@@ -1107,7 +1061,6 @@ export interface UserPartFieldRefs {
   readonly userId: Prisma.FieldRef<"UserPart", 'String'>
   readonly partId: Prisma.FieldRef<"UserPart", 'String'>
   readonly quantity: Prisma.FieldRef<"UserPart", 'Int'>
-  readonly fakeQuantity: Prisma.FieldRef<"UserPart", 'Int'>
 }
     
 

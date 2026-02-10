@@ -903,8 +903,7 @@ export const UserPartScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   partId: 'partId',
-  quantity: 'quantity',
-  fakeQuantity: 'fakeQuantity'
+  quantity: 'quantity'
 } as const
 
 export type UserPartScalarFieldEnum = (typeof UserPartScalarFieldEnum)[keyof typeof UserPartScalarFieldEnum]

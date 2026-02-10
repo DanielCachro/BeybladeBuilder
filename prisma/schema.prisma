@@ -26,8 +26,7 @@ model UserPart {
   id       String @id @default(cuid())
   userId   String
   partId   String
-  quantity Int    @default(0) // Quantity of "Real" parts
-  fakeQuantity Int @default(0) // Quantity of "Fake" parts
+  quantity Int    @default(0)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   part Part @relation(fields: [partId], references: [id], onDelete: Cascade)

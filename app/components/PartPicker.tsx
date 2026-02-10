@@ -17,7 +17,6 @@ type PartPickerProps = {
 	onClose: () => void
 	// Optional override for calculating availability (e.g. for Deck builder)
 	getAvailableCount?: (part: PartWithUsage) => number
-	allowFakes?: boolean
 }
 
 export default function PartPicker({parts, type, search, onSelect, onClose, getAvailableCount}: PartPickerProps) {
@@ -52,7 +51,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 	const getAvailable = (p: PartWithUsage) => {
 		if (getAvailableCount) return getAvailableCount(p)
 
-		const totalOwned = p.quantity + p.fakeQuantity
+		const totalOwned = p.quantity
 		return totalOwned - p.usedInFreeBuilds
 	}
 
@@ -196,9 +195,7 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 											className={`text-lg font-mono font-bold leading-none ${isMissing ? 'text-slate-500' : 'text-blue-400'}`}>
 											{available}
 										</span>
-										<span className='text-[9px] text-slate-500'>
-											({part.quantity} / {part.fakeQuantity})
-										</span>
+										<span className='text-[9px] text-slate-500'>/ {part.quantity}</span>
 									</div>
 								</div>
 							</button>

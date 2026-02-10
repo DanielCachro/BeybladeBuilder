@@ -4,7 +4,7 @@ import {useState, useRef, useEffect} from 'react'
 import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
-import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
+import {updatePart, PartWithUsage} from '../actions'
 import SearchBar from './SearchBar'
 import {parseStats} from '@/utils/stats'
 
@@ -101,29 +101,18 @@ function LazyInventoryGroup({items, startVisible = false}: {items: PartWithUsage
 }
 
 function PartCard({item}: {item: PartWithUsage}) {
-	const [qtyReal, setQtyReal] = useState(item.quantity)
-	const [qtyFake, setQtyFake] = useState(item.fakeQuantity)
+	const [qty, setQty] = useState(item.quantity)
+	const [isUpdating, setIsUpdating] = useState(false)
 
-	const [isUpdatingReal, setIsUpdatingReal] = useState(false)
-	const [isUpdatingFake, setIsUpdatingFake] = useState(false)
-
-	const updateReal = async (newQty: number) => {
+	const updateStock = async (newQty: number) => {
 		if (newQty < 0) return
-		setQtyReal(newQty)
-		setIsUpdatingReal(true)
+		setQty(newQty)
+		setIsUpdating(true)
 		await updatePart(item.id, {quantity: newQty})
-		setIsUpdatingReal(false)
+		setIsUpdating(false)
 	}
 
-	const updateFake = async (newQty: number) => {
-		if (newQty < 0) return
-		setQtyFake(newQty)
-		setIsUpdatingFake(true)
-		await updateFakeStock(item.id, newQty)
-		setIsUpdatingFake(false)
-	}
-
-	const totalOwned = qtyReal + qtyFake
+	const totalOwned = qty
 	const isActive = totalOwned > 0
 
 	// Shortage logic: Total Used vs Total Owned
@@ -200,40 +189,18 @@ function PartCard({item}: {item: PartWithUsage}) {
 			</div>
 
 			{/* Controls Container */}
-			<div className='space-y-2 mt-3'>
-				{/* Genuine Controls */}
+			<div className='mt-3'>
 				<div className='flex items-center justify-between gap-4'>
-					<span className={`text-[10px] font-bold w-16 text-blue-300`}>ORIGINAL</span>
+					<span className={`text-[10px] font-bold text-slate-500`}>IN STOCK</span>
 					<div className='flex items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
 						<button
-							onClick={() => updateReal(qtyReal - 1)}
-							disabled={qtyReal <= 0}
+							onClick={() => updateStock(qty - 1)}
+							disabled={qty <= 0}
 							className='p-1 text-slate-400 hover:text-white disabled:opacity-20 cursor-pointer'>
 							<Minus size={12} />
 						</button>
-						<span className={`text-xs font-bold ${qtyReal > 0 ? 'text-white' : 'text-slate-600'}`}>{qtyReal}</span>
-						<button
-							onClick={() => updateReal(qtyReal + 1)}
-							className='p-1 text-slate-400 hover:text-white cursor-pointer'>
-							<Plus size={12} />
-						</button>
-					</div>
-				</div>
-
-				{/* Fake Controls */}
-				<div className='flex items-center justify-between gap-4'>
-					<span className={`text-[10px] font-bold w-16 text-red-300`}>COUNTERFEIT</span>
-					<div className='flex items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
-						<button
-							onClick={() => updateFake(qtyFake - 1)}
-							disabled={qtyFake <= 0}
-							className='p-1 text-slate-400 hover:text-white disabled:opacity-20 cursor-pointer'>
-							<Minus size={12} />
-						</button>
-						<span className={`text-xs font-bold ${qtyFake > 0 ? 'text-white' : 'text-slate-600'}`}>{qtyFake}</span>
-						<button
-							onClick={() => updateFake(qtyFake + 1)}
-							className='p-1 text-slate-400 hover:text-white cursor-pointer'>
+						<span className={`text-xs font-bold ${qty > 0 ? 'text-white' : 'text-slate-600'}`}>{qty}</span>
+						<button onClick={() => updateStock(qty + 1)} className='p-1 text-slate-400 hover:text-white cursor-pointer'>
 							<Plus size={12} />
 						</button>
 					</div>
@@ -241,9 +208,9 @@ function PartCard({item}: {item: PartWithUsage}) {
 			</div>
 			<div className='flex justify-between items-center mt-2 h-3'>
 				<div className={`text-[10px] ${isShort ? 'text-red-400 font-bold' : 'text-slate-400'}`}>
-					Used: {item.usedInFreeBuilds} {isShort && `(Short by ${item.usedInFreeBuilds - totalOwned})`}
+					Used: {Math.max(item.usedInFreeBuilds, item.usedInDecks)} {isShort && `(Short by ${required - totalOwned})`}
 				</div>
-				{(isUpdatingReal || isUpdatingFake) && <div className='text-[10px] text-blue-500 animate-pulse'>...</div>}
+				{isUpdating && <div className='text-[10px] text-blue-500 animate-pulse'>...</div>}
 			</div>
 		</motion.div>
 	)
