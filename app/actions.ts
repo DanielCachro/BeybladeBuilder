@@ -113,7 +113,13 @@ export async function updateFakeStock(originalPartId: string, quantity: number) 
 	if (fake) {
 		await prisma.part.update({
 			where: {id: fake.id},
-			data: {quantity},
+			data: {
+				quantity,
+				// Sync metadata just in case it drifted or wasn't set
+				image: original.image,
+				stats: original.stats,
+				hasIntegratedBit: original.hasIntegratedBit,
+			},
 		})
 	} else {
 		// Even if quantity is 0, if called explicitly we might want to create IT?
@@ -125,6 +131,8 @@ export async function updateFakeStock(originalPartId: string, quantity: number) 
 					name: original.name,
 					type: original.type,
 					image: original.image, // Copy image
+					stats: original.stats, // Copy stats
+					hasIntegratedBit: original.hasIntegratedBit, // Copy integrated bit flag
 					isCX: original.isCX,
 					isFake: true,
 					quantity: quantity,
@@ -170,6 +178,7 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 				isFake: true,
 				quantity: 0, // Start with 0 stock
 				stats: original.stats,
+				hasIntegratedBit: original.hasIntegratedBit,
 			},
 			include: {
 				_count: {
@@ -184,6 +193,34 @@ export async function ensureFakePart(originalId: string): Promise<PartWithUsage>
 			},
 		})
 		revalidatePath('/')
+	} else {
+		// Verify stats match original and self-heal if needed
+		if (
+			fake.stats !== original.stats ||
+			fake.hasIntegratedBit !== original.hasIntegratedBit ||
+			fake.image !== original.image
+		) {
+			fake = await prisma.part.update({
+				where: {id: fake.id},
+				data: {
+					stats: original.stats,
+					hasIntegratedBit: original.hasIntegratedBit,
+					image: original.image,
+				},
+				include: {
+					_count: {
+						select: {
+							freeBuildBlades: true,
+							freeBuildRatchets: true,
+							freeBuildBits: true,
+							freeBuildAssistBlades: true,
+							freeBuildLockChips: true,
+						},
+					},
+				},
+			})
+			revalidatePath('/')
+		}
 	}
 
 	// Map to PartWithUsage structure
@@ -220,6 +257,7 @@ export async function getFreeBuilds() {
 		},
 		orderBy: {createdAt: 'desc'},
 	})
+
 	return JSON.parse(JSON.stringify(builds))
 }
 

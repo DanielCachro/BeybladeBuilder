@@ -18,6 +18,7 @@ model Part {
   image     String?  // Optional image URL/path
   quantity  Int      @default(0)
   stats     String?  // Copied from JSON ("ATK:10, ...")
+  hasIntegratedBit Boolean @default(false)
   
   // Specific to type=BLADE
   isCX      Boolean  @default(false)

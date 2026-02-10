@@ -11,10 +11,20 @@ type PartTileProps = {
 	} | null
 	isExtra?: boolean
 	usageMap?: Map<string, number>
+	placeholder?: string
 }
 
-export default function PartTile({label, part, isExtra, usageMap}: PartTileProps) {
+export default function PartTile({label, part, isExtra, usageMap, placeholder}: PartTileProps) {
 	if (!part) {
+		if (placeholder) {
+			return (
+				<div className='flex flex-col items-center justify-center p-2 rounded bg-slate-800/50 text-slate-500 border border-slate-700/50 min-h-24'>
+					<span className='text-[10px] font-bold opacity-70 mb-1'>{label}</span>
+					<span className='font-medium text-slate-400 text-[10px] text-center italic leading-tight'>{placeholder}</span>
+				</div>
+			)
+		}
+
 		return (
 			<div className='flex flex-col items-center justify-center p-2 rounded bg-red-900/20 text-red-300 border border-red-900/30 min-h-24'>
 				<span className='text-[10px] font-bold opacity-70 mb-1'>{label}</span>

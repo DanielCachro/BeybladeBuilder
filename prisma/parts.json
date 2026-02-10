@@ -1179,25 +1179,29 @@
 		"name": "Operate (Defence)",
 		"type": "Rachet",
 		"imageUrl": "/parts/ratchets/RachetBitOperate.webp",
-		"stats": "ATK:20, DEF:50, STM:50, Waga:14.13g"
+		"stats": "ATK:20, DEF:50, STM:50, Waga:14.13g",
+		"hasIntegratedBit": true
 	},
 	{
 		"name": "Operate (Attack)",
 		"type": "Rachet",
 		"imageUrl": "/parts/ratchets/RachetBitOperate.webp",
-		"stats": "ATK:50, DEF:35, STM:10, Waga:14.13g"
+		"stats": "ATK:50, DEF:35, STM:10, Waga:14.13g",
+		"hasIntegratedBit": true
 	},
 	{
 		"name": "Turbo (Stamina)",
 		"type": "Rachet",
 		"imageUrl": "/parts/ratchets/RatchetBitTurbo.webp",
-		"stats": "ATK:30, DEF:30, STM:60, Waga:12.8g"
+		"stats": "ATK:30, DEF:30, STM:60, Waga:12.8g",
+		"hasIntegratedBit": true
 	},
 	{
 		"name": "Turbo (Attack)",
 		"type": "Rachet",
 		"imageUrl": "/parts/ratchets/RatchetBitTurbo.webp",
-		"stats": "ATK:55, DEF:20, STM:10, Waga:9g"
+		"stats": "ATK:55, DEF:20, STM:10, Waga:9g",
+		"hasIntegratedBit": true
 	},
 	{
 		"name": "AeroPegasus",

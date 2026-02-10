@@ -13,6 +13,12 @@ import StatsDisplay from './StatsDisplay'
 
 type DeckWithRelations = Awaited<ReturnType<typeof import('../actions').getDecks>>[number]
 
+// Helper to check if a ratchet has an integrated bit (robust check)
+function isRatchetIntegrated(ratchet: {hasIntegratedBit: boolean; name: string} | null | undefined) {
+	if (!ratchet) return false
+	return ratchet.hasIntegratedBit || ratchet.name.includes('Operate') || ratchet.name.includes('Turbo')
+}
+
 // Helper to check if a single build in a deck is valid
 function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: Map<string, number>) {
 	const missingParts: string[] = []
@@ -37,7 +43,13 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 
 	checkStock(build.blade, 'Blade')
 	checkStock(build.ratchet, 'Ratchet')
-	checkStock(build.bit, 'Bit')
+
+	// Check if ratchet has integrated bit (either via DB flag or naming fallback)
+	const isIntegrated = isRatchetIntegrated(build.ratchet)
+
+	if (!isIntegrated) {
+		checkStock(build.bit, 'Bit')
+	}
 
 	if (build.blade?.isCX && !build.assistBlade) missingParts.push('Assist Blade')
 	// Assist check
@@ -179,6 +191,9 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			currentBuild.blade = part
 		} else if (partType === 'RATCHET') {
 			currentBuild.ratchet = part
+			if (part.hasIntegratedBit) {
+				currentBuild.bit = null
+			}
 		} else if (partType === 'BIT') {
 			currentBuild.bit = part
 		} else if (partType === 'ASSIST_BLADE') {
@@ -382,16 +397,24 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 												setCurrentBuilds(newBuilds)
 											}}
 										/>
-										<DeckSlot
-											label='Bit'
-											part={build.bit}
-											onClick={() => setActiveSlot({buildIndex: idx, partType: 'BIT'})}
-											onRemove={() => {
-												const newBuilds = [...currentBuilds]
-												newBuilds[idx] = {...newBuilds[idx], bit: null}
-												setCurrentBuilds(newBuilds)
-											}}
-										/>
+										<div
+											className={`transition-all duration-300 ${
+												isRatchetIntegrated(build.ratchet) ? 'opacity-30 grayscale cursor-not-allowed' : 'opacity-100'
+											}`}>
+											<DeckSlot
+												label='Bit'
+												part={build.bit}
+												onClick={() =>
+													!isRatchetIntegrated(build.ratchet) && setActiveSlot({buildIndex: idx, partType: 'BIT'})
+												}
+												onRemove={() => {
+													const newBuilds = [...currentBuilds]
+													newBuilds[idx] = {...newBuilds[idx], bit: null}
+													setCurrentBuilds(newBuilds)
+												}}
+												placeholder={isRatchetIntegrated(build.ratchet) ? 'Integrated with Ratchet' : undefined}
+											/>
+										</div>
 										<div
 											title={!build.blade?.isCX ? 'Requires CX Blade' : undefined}
 											className={`space-y-2 transition-all duration-300 ${
@@ -488,7 +511,12 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 										<div className='grid grid-cols-3 gap-2 mb-2 relative z-10'>
 											<PartTile label='Blade' part={build.blade} usageMap={deckUsage} />
 											<PartTile label='Ratchet' part={build.ratchet} usageMap={deckUsage} />
-											<PartTile label='Bit' part={build.bit} usageMap={deckUsage} />
+											<PartTile
+												label='Bit'
+												part={build.bit}
+												usageMap={deckUsage}
+												placeholder={isRatchetIntegrated(build.ratchet) ? 'Integrated' : undefined}
+											/>
 										</div>
 										{(build.assistBlade || build.lockChip) && (
 											<div className='grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-slate-700/50'>
@@ -543,6 +571,7 @@ function DeckSlot({
 	onRemove,
 	color,
 	bg,
+	placeholder,
 }: {
 	label: string
 	part?: {name: string; image?: string | null} | null
@@ -551,6 +580,7 @@ function DeckSlot({
 	isExtra?: boolean
 	color?: string
 	bg?: string
+	placeholder?: string
 }) {
 	const defaultBg = 'bg-black/20 hover:bg-black/40 border border-slate-700/50'
 
@@ -573,7 +603,7 @@ function DeckSlot({
 					<div className='w-8 h-8 shrink-0' />
 				)}
 				<span className={`truncate flex-1 font-medium ${part ? 'text-white' : 'text-slate-600'}`}>
-					{part ? part.name : 'Select...'}
+					{part ? part.name : placeholder || 'Select...'}
 				</span>
 			</button>
 			{part && onRemove && (

@@ -42,6 +42,7 @@ export type PartMinAggregateOutputType = {
   image: string | null
   quantity: number | null
   stats: string | null
+  hasIntegratedBit: boolean | null
   isCX: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +56,7 @@ export type PartMaxAggregateOutputType = {
   image: string | null
   quantity: number | null
   stats: string | null
+  hasIntegratedBit: boolean | null
   isCX: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -68,6 +70,7 @@ export type PartCountAggregateOutputType = {
   image: number
   quantity: number
   stats: number
+  hasIntegratedBit: number
   isCX: number
   createdAt: number
   updatedAt: number
@@ -91,6 +94,7 @@ export type PartMinAggregateInputType = {
   image?: true
   quantity?: true
   stats?: true
+  hasIntegratedBit?: true
   isCX?: true
   createdAt?: true
   updatedAt?: true
@@ -104,6 +108,7 @@ export type PartMaxAggregateInputType = {
   image?: true
   quantity?: true
   stats?: true
+  hasIntegratedBit?: true
   isCX?: true
   createdAt?: true
   updatedAt?: true
@@ -117,6 +122,7 @@ export type PartCountAggregateInputType = {
   image?: true
   quantity?: true
   stats?: true
+  hasIntegratedBit?: true
   isCX?: true
   createdAt?: true
   updatedAt?: true
@@ -217,6 +223,7 @@ export type PartGroupByOutputType = {
   image: string | null
   quantity: number
   stats: string | null
+  hasIntegratedBit: boolean
   isCX: boolean
   createdAt: Date
   updatedAt: Date
@@ -253,6 +260,7 @@ export type PartWhereInput = {
   image?: Prisma.StringNullableFilter<"Part"> | string | null
   quantity?: Prisma.IntFilter<"Part"> | number
   stats?: Prisma.StringNullableFilter<"Part"> | string | null
+  hasIntegratedBit?: Prisma.BoolFilter<"Part"> | boolean
   isCX?: Prisma.BoolFilter<"Part"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Part"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Part"> | Date | string
@@ -276,6 +284,7 @@ export type PartOrderByWithRelationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   stats?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasIntegratedBit?: Prisma.SortOrder
   isCX?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -302,6 +311,7 @@ export type PartWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringNullableFilter<"Part"> | string | null
   quantity?: Prisma.IntFilter<"Part"> | number
   stats?: Prisma.StringNullableFilter<"Part"> | string | null
+  hasIntegratedBit?: Prisma.BoolFilter<"Part"> | boolean
   isCX?: Prisma.BoolFilter<"Part"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Part"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Part"> | Date | string
@@ -325,6 +335,7 @@ export type PartOrderByWithAggregationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   stats?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasIntegratedBit?: Prisma.SortOrder
   isCX?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -346,6 +357,7 @@ export type PartScalarWhereWithAggregatesInput = {
   image?: Prisma.StringNullableWithAggregatesFilter<"Part"> | string | null
   quantity?: Prisma.IntWithAggregatesFilter<"Part"> | number
   stats?: Prisma.StringNullableWithAggregatesFilter<"Part"> | string | null
+  hasIntegratedBit?: Prisma.BoolWithAggregatesFilter<"Part"> | boolean
   isCX?: Prisma.BoolWithAggregatesFilter<"Part"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Part"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Part"> | Date | string
@@ -359,6 +371,7 @@ export type PartCreateInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -382,6 +395,7 @@ export type PartUncheckedCreateInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -405,6 +419,7 @@ export type PartUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -428,6 +443,7 @@ export type PartUncheckedUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,6 +467,7 @@ export type PartCreateManyInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -464,6 +481,7 @@ export type PartUpdateManyMutationInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +495,7 @@ export type PartUncheckedUpdateManyInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +509,7 @@ export type PartCountOrderByAggregateInput = {
   image?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   stats?: Prisma.SortOrder
+  hasIntegratedBit?: Prisma.SortOrder
   isCX?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -507,6 +527,7 @@ export type PartMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   stats?: Prisma.SortOrder
+  hasIntegratedBit?: Prisma.SortOrder
   isCX?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -520,6 +541,7 @@ export type PartMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   stats?: Prisma.SortOrder
+  hasIntegratedBit?: Prisma.SortOrder
   isCX?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -726,6 +748,7 @@ export type PartCreateWithoutFreeBuildBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -748,6 +771,7 @@ export type PartUncheckedCreateWithoutFreeBuildBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -775,6 +799,7 @@ export type PartCreateWithoutFreeBuildRatchetsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -797,6 +822,7 @@ export type PartUncheckedCreateWithoutFreeBuildRatchetsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -824,6 +850,7 @@ export type PartCreateWithoutFreeBuildBitsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -846,6 +873,7 @@ export type PartUncheckedCreateWithoutFreeBuildBitsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -873,6 +901,7 @@ export type PartCreateWithoutFreeBuildAssistBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -895,6 +924,7 @@ export type PartUncheckedCreateWithoutFreeBuildAssistBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -922,6 +952,7 @@ export type PartCreateWithoutFreeBuildLockChipsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -944,6 +975,7 @@ export type PartUncheckedCreateWithoutFreeBuildLockChipsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -982,6 +1014,7 @@ export type PartUpdateWithoutFreeBuildBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1004,6 +1037,7 @@ export type PartUncheckedUpdateWithoutFreeBuildBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1037,6 +1071,7 @@ export type PartUpdateWithoutFreeBuildRatchetsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1059,6 +1094,7 @@ export type PartUncheckedUpdateWithoutFreeBuildRatchetsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1092,6 +1128,7 @@ export type PartUpdateWithoutFreeBuildBitsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1114,6 +1151,7 @@ export type PartUncheckedUpdateWithoutFreeBuildBitsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1147,6 +1185,7 @@ export type PartUpdateWithoutFreeBuildAssistBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1169,6 +1208,7 @@ export type PartUncheckedUpdateWithoutFreeBuildAssistBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1202,6 +1242,7 @@ export type PartUpdateWithoutFreeBuildLockChipsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1224,6 +1265,7 @@ export type PartUncheckedUpdateWithoutFreeBuildLockChipsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1246,6 +1288,7 @@ export type PartCreateWithoutDeckBuildBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1268,6 +1311,7 @@ export type PartUncheckedCreateWithoutDeckBuildBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1295,6 +1339,7 @@ export type PartCreateWithoutDeckBuildRatchetsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1317,6 +1362,7 @@ export type PartUncheckedCreateWithoutDeckBuildRatchetsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1344,6 +1390,7 @@ export type PartCreateWithoutDeckBuildBitsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1366,6 +1413,7 @@ export type PartUncheckedCreateWithoutDeckBuildBitsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1393,6 +1441,7 @@ export type PartCreateWithoutDeckBuildAssistBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1415,6 +1464,7 @@ export type PartUncheckedCreateWithoutDeckBuildAssistBladesInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1442,6 +1492,7 @@ export type PartCreateWithoutDeckBuildLockChipsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1464,6 +1515,7 @@ export type PartUncheckedCreateWithoutDeckBuildLockChipsInput = {
   image?: string | null
   quantity?: number
   stats?: string | null
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1502,6 +1554,7 @@ export type PartUpdateWithoutDeckBuildBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1524,6 +1577,7 @@ export type PartUncheckedUpdateWithoutDeckBuildBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1557,6 +1611,7 @@ export type PartUpdateWithoutDeckBuildRatchetsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1579,6 +1634,7 @@ export type PartUncheckedUpdateWithoutDeckBuildRatchetsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1612,6 +1668,7 @@ export type PartUpdateWithoutDeckBuildBitsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1634,6 +1691,7 @@ export type PartUncheckedUpdateWithoutDeckBuildBitsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1667,6 +1725,7 @@ export type PartUpdateWithoutDeckBuildAssistBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1689,6 +1748,7 @@ export type PartUncheckedUpdateWithoutDeckBuildAssistBladesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1722,6 +1782,7 @@ export type PartUpdateWithoutDeckBuildLockChipsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1744,6 +1805,7 @@ export type PartUncheckedUpdateWithoutDeckBuildLockChipsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   stats?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIntegratedBit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCX?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1878,6 +1940,7 @@ export type PartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   image?: boolean
   quantity?: boolean
   stats?: boolean
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1902,6 +1965,7 @@ export type PartSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   quantity?: boolean
   stats?: boolean
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1915,6 +1979,7 @@ export type PartSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   quantity?: boolean
   stats?: boolean
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1928,12 +1993,13 @@ export type PartSelectScalar = {
   image?: boolean
   quantity?: boolean
   stats?: boolean
+  hasIntegratedBit?: boolean
   isCX?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "isFake" | "image" | "quantity" | "stats" | "isCX" | "createdAt" | "updatedAt", ExtArgs["result"]["part"]>
+export type PartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "isFake" | "image" | "quantity" | "stats" | "hasIntegratedBit" | "isCX" | "createdAt" | "updatedAt", ExtArgs["result"]["part"]>
 export type PartInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   freeBuildBlades?: boolean | Prisma.Part$freeBuildBladesArgs<ExtArgs>
   freeBuildRatchets?: boolean | Prisma.Part$freeBuildRatchetsArgs<ExtArgs>
@@ -1972,6 +2038,7 @@ export type $PartPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     image: string | null
     quantity: number
     stats: string | null
+    hasIntegratedBit: boolean
     isCX: boolean
     createdAt: Date
     updatedAt: Date
@@ -2415,6 +2482,7 @@ export interface PartFieldRefs {
   readonly image: Prisma.FieldRef<"Part", 'String'>
   readonly quantity: Prisma.FieldRef<"Part", 'Int'>
   readonly stats: Prisma.FieldRef<"Part", 'String'>
+  readonly hasIntegratedBit: Prisma.FieldRef<"Part", 'Boolean'>
   readonly isCX: Prisma.FieldRef<"Part", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Part", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Part", 'DateTime'>

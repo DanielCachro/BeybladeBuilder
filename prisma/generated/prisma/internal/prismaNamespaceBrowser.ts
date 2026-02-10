@@ -78,6 +78,7 @@ export const PartScalarFieldEnum = {
   image: 'image',
   quantity: 'quantity',
   stats: 'stats',
+  hasIntegratedBit: 'hasIntegratedBit',
   isCX: 'isCX',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

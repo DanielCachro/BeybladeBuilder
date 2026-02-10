@@ -13,6 +13,12 @@ import StatsDisplay from './StatsDisplay'
 
 type FreeBuildWithRelations = Awaited<ReturnType<typeof import('../actions').getFreeBuilds>>[number]
 
+// Helper to check if a ratchet has an integrated bit (robust check)
+function isRatchetIntegrated(ratchet: {hasIntegratedBit: boolean; name: string} | null | undefined) {
+	if (!ratchet) return false
+	return ratchet.hasIntegratedBit || ratchet.name.includes('Operate') || ratchet.name.includes('Turbo')
+}
+
 // Helper to check if build is complete and has valid quantities
 function getBuildStatus(build: FreeBuildWithRelations, usageMap?: Map<string, number>) {
 	const missingParts: string[] = []
@@ -34,7 +40,13 @@ function getBuildStatus(build: FreeBuildWithRelations, usageMap?: Map<string, nu
 
 	checkStock(build.blade, 'Blade')
 	checkStock(build.ratchet, 'Ratchet')
-	checkStock(build.bit, 'Bit')
+
+	// Check if ratchet has integrated bit (either via DB flag or naming fallback)
+	const isIntegrated = isRatchetIntegrated(build.ratchet)
+
+	if (!isIntegrated) {
+		checkStock(build.bit, 'Bit')
+	}
 
 	if (build.blade?.isCX && !build.assistBlade) missingParts.push('Assist Blade (required for CX)')
 	if (build.blade?.isCX && !build.lockChip) missingParts.push('Lock Chip (required for CX)')
@@ -133,8 +145,13 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 				// CX blade selected
 				setNewBuild(prev => ({...prev, blade: part}))
 			}
-		} else if (pickingSlot === 'RATCHET') setNewBuild(prev => ({...prev, ratchet: part}))
-		else if (pickingSlot === 'BIT') setNewBuild(prev => ({...prev, bit: part}))
+		} else if (pickingSlot === 'RATCHET') {
+			setNewBuild(prev => ({
+				...prev,
+				ratchet: part,
+				bit: part.hasIntegratedBit ? null : prev.bit,
+			}))
+		} else if (pickingSlot === 'BIT') setNewBuild(prev => ({...prev, bit: part}))
 		else if (pickingSlot === 'ASSIST_BLADE') setNewBuild(prev => ({...prev, assistBlade: part}))
 		else if (pickingSlot === 'LOCK_CHIP') setNewBuild(prev => ({...prev, lockChip: part}))
 
@@ -253,14 +270,21 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 								color='text-blue-400'
 							/>
 							{/* Bit Slot */}
-							<BuildSlot
-								label='Bit'
-								part={newBuild.bit}
-								icon={<Circle size={20} />}
-								onClick={() => setPickingSlot('BIT')}
-								onRemove={() => setNewBuild(prev => ({...prev, bit: null}))}
-								color='text-green-400'
-							/>
+							<div
+								className={`transition-opacity ${isRatchetIntegrated(newBuild.ratchet) ? 'opacity-30 grayscale' : 'opacity-100'}`}>
+								<BuildSlot
+									label='Bit'
+									part={newBuild.bit}
+									icon={<Circle size={20} />}
+									onClick={() => !isRatchetIntegrated(newBuild.ratchet) && setPickingSlot('BIT')}
+									onRemove={() => setNewBuild(prev => ({...prev, bit: null}))}
+									color='text-green-400'
+									isEmpty={isRatchetIntegrated(newBuild.ratchet)}
+								/>
+								{isRatchetIntegrated(newBuild.ratchet) && (
+									<div className='text-xs text-center text-slate-500 mt-1'>Integrated with Ratchet</div>
+								)}
+							</div>
 							{/* Assist Slot */}
 							<div className={`transition-opacity ${canAddAssist ? 'opacity-100' : 'opacity-30 grayscale'}`}>
 								<BuildSlot
@@ -345,7 +369,12 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 								<div className='grid grid-cols-3 gap-2 mb-2'>
 									<PartTile label='Blade' part={build.blade} usageMap={globalUsage} />
 									<PartTile label='Ratchet' part={build.ratchet} usageMap={globalUsage} />
-									<PartTile label='Bit' part={build.bit} usageMap={globalUsage} />
+									<PartTile
+										label='Bit'
+										part={build.bit}
+										usageMap={globalUsage}
+										placeholder={isRatchetIntegrated(build.ratchet) ? 'Integrated' : undefined}
+									/>
 								</div>
 								{(build.assistBlade || build.lockChip) && (
 									<div className='grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-slate-700/50'>

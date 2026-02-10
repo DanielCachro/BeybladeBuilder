@@ -23,6 +23,7 @@ async function main() {
 
 		// Normalize type
 		const rawType = item.type.trim()
+		const hasIntegratedBit = !!item.hasIntegratedBit
 
 		// Mapping Logic
 		if (rawType === 'Bit') {
@@ -57,28 +58,33 @@ async function main() {
 
 			if (existing) {
 				// Update image if it changed
-				if (existing.image !== item.imageUrl || existing.stats !== item.stats) {
+				if (
+					existing.image !== item.imageUrl ||
+					existing.stats !== item.stats ||
+					existing.hasIntegratedBit !== hasIntegratedBit
+				) {
 					console.log(`Updating metadata for ${item.name}...`)
 					await prisma.part.update({
 						where: {id: existing.id},
 						data: {
 							image: item.imageUrl,
 							stats: item.stats,
+							hasIntegratedBit,
 						},
 					})
 				}
 
-				// Ensure fakes are synced
+				// Ensure fakes are synced (Unconditionally update to ensure NULLs and mismatches are fixed)
 				await prisma.part.updateMany({
 					where: {
 						name: item.name,
 						type: type,
 						isFake: true,
-						NOT: {image: item.imageUrl, stats: item.stats},
 					},
 					data: {
 						image: item.imageUrl,
 						stats: item.stats,
+						hasIntegratedBit,
 					},
 				})
 			} else {
@@ -92,6 +98,7 @@ async function main() {
 						isFake: false,
 						quantity: 0,
 						stats: item.stats,
+						hasIntegratedBit,
 					},
 				})
 			}
