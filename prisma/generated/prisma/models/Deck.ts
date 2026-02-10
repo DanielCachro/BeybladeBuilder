@@ -27,6 +27,7 @@ export type AggregateDeck = {
 export type DeckMinAggregateOutputType = {
   id: string | null
   name: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -34,6 +35,7 @@ export type DeckMinAggregateOutputType = {
 export type DeckMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,6 +43,7 @@ export type DeckMaxAggregateOutputType = {
 export type DeckCountAggregateOutputType = {
   id: number
   name: number
+  userId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -50,6 +53,7 @@ export type DeckCountAggregateOutputType = {
 export type DeckMinAggregateInputType = {
   id?: true
   name?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -57,6 +61,7 @@ export type DeckMinAggregateInputType = {
 export type DeckMaxAggregateInputType = {
   id?: true
   name?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -64,6 +69,7 @@ export type DeckMaxAggregateInputType = {
 export type DeckCountAggregateInputType = {
   id?: true
   name?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -144,6 +150,7 @@ export type DeckGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type DeckGroupByOutputType = {
   id: string
   name: string
+  userId: string | null
   createdAt: Date
   updatedAt: Date
   _count: DeckCountAggregateOutputType | null
@@ -172,16 +179,20 @@ export type DeckWhereInput = {
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   id?: Prisma.StringFilter<"Deck"> | string
   name?: Prisma.StringFilter<"Deck"> | string
+  userId?: Prisma.StringNullableFilter<"Deck"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   builds?: Prisma.DeckBuildListRelationFilter
 }
 
 export type DeckOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
   builds?: Prisma.DeckBuildOrderByRelationAggregateInput
 }
 
@@ -191,14 +202,17 @@ export type DeckWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DeckWhereInput[]
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   name?: Prisma.StringFilter<"Deck"> | string
+  userId?: Prisma.StringNullableFilter<"Deck"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   builds?: Prisma.DeckBuildListRelationFilter
 }, "id">
 
 export type DeckOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DeckCountOrderByAggregateInput
@@ -212,6 +226,7 @@ export type DeckScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DeckScalarWhereWithAggregatesInput | Prisma.DeckScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Deck"> | string
   name?: Prisma.StringWithAggregatesFilter<"Deck"> | string
+  userId?: Prisma.StringNullableWithAggregatesFilter<"Deck"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Deck"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Deck"> | Date | string
 }
@@ -221,12 +236,14 @@ export type DeckCreateInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutDecksInput
   builds?: Prisma.DeckBuildCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateInput = {
   id?: string
   name: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   builds?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutDeckInput
@@ -237,12 +254,14 @@ export type DeckUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutDecksNestedInput
   builds?: Prisma.DeckBuildUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   builds?: Prisma.DeckBuildUncheckedUpdateManyWithoutDeckNestedInput
@@ -251,6 +270,7 @@ export type DeckUncheckedUpdateInput = {
 export type DeckCreateManyInput = {
   id?: string
   name: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -265,13 +285,25 @@ export type DeckUpdateManyMutationInput = {
 export type DeckUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DeckListRelationFilter = {
+  every?: Prisma.DeckWhereInput
+  some?: Prisma.DeckWhereInput
+  none?: Prisma.DeckWhereInput
+}
+
+export type DeckOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type DeckCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -279,6 +311,7 @@ export type DeckCountOrderByAggregateInput = {
 export type DeckMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -286,6 +319,7 @@ export type DeckMaxOrderByAggregateInput = {
 export type DeckMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -293,6 +327,48 @@ export type DeckMinOrderByAggregateInput = {
 export type DeckScalarRelationFilter = {
   is?: Prisma.DeckWhereInput
   isNot?: Prisma.DeckWhereInput
+}
+
+export type DeckCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput> | Prisma.DeckCreateWithoutUserInput[] | Prisma.DeckUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutUserInput | Prisma.DeckCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.DeckCreateManyUserInputEnvelope
+  connect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+}
+
+export type DeckUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput> | Prisma.DeckCreateWithoutUserInput[] | Prisma.DeckUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutUserInput | Prisma.DeckCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.DeckCreateManyUserInputEnvelope
+  connect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+}
+
+export type DeckUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput> | Prisma.DeckCreateWithoutUserInput[] | Prisma.DeckUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutUserInput | Prisma.DeckCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.DeckUpsertWithWhereUniqueWithoutUserInput | Prisma.DeckUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.DeckCreateManyUserInputEnvelope
+  set?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  disconnect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  delete?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  connect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  update?: Prisma.DeckUpdateWithWhereUniqueWithoutUserInput | Prisma.DeckUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.DeckUpdateManyWithWhereWithoutUserInput | Prisma.DeckUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.DeckScalarWhereInput | Prisma.DeckScalarWhereInput[]
+}
+
+export type DeckUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput> | Prisma.DeckCreateWithoutUserInput[] | Prisma.DeckUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutUserInput | Prisma.DeckCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.DeckUpsertWithWhereUniqueWithoutUserInput | Prisma.DeckUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.DeckCreateManyUserInputEnvelope
+  set?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  disconnect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  delete?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  connect?: Prisma.DeckWhereUniqueInput | Prisma.DeckWhereUniqueInput[]
+  update?: Prisma.DeckUpdateWithWhereUniqueWithoutUserInput | Prisma.DeckUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.DeckUpdateManyWithWhereWithoutUserInput | Prisma.DeckUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.DeckScalarWhereInput | Prisma.DeckScalarWhereInput[]
 }
 
 export type DeckCreateNestedOneWithoutBuildsInput = {
@@ -309,16 +385,70 @@ export type DeckUpdateOneRequiredWithoutBuildsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DeckUpdateToOneWithWhereWithoutBuildsInput, Prisma.DeckUpdateWithoutBuildsInput>, Prisma.DeckUncheckedUpdateWithoutBuildsInput>
 }
 
+export type DeckCreateWithoutUserInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.DeckBuildCreateNestedManyWithoutDeckInput
+}
+
+export type DeckUncheckedCreateWithoutUserInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.DeckBuildUncheckedCreateNestedManyWithoutDeckInput
+}
+
+export type DeckCreateOrConnectWithoutUserInput = {
+  where: Prisma.DeckWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput>
+}
+
+export type DeckCreateManyUserInputEnvelope = {
+  data: Prisma.DeckCreateManyUserInput | Prisma.DeckCreateManyUserInput[]
+}
+
+export type DeckUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.DeckWhereUniqueInput
+  update: Prisma.XOR<Prisma.DeckUpdateWithoutUserInput, Prisma.DeckUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.DeckCreateWithoutUserInput, Prisma.DeckUncheckedCreateWithoutUserInput>
+}
+
+export type DeckUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.DeckWhereUniqueInput
+  data: Prisma.XOR<Prisma.DeckUpdateWithoutUserInput, Prisma.DeckUncheckedUpdateWithoutUserInput>
+}
+
+export type DeckUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.DeckScalarWhereInput
+  data: Prisma.XOR<Prisma.DeckUpdateManyMutationInput, Prisma.DeckUncheckedUpdateManyWithoutUserInput>
+}
+
+export type DeckScalarWhereInput = {
+  AND?: Prisma.DeckScalarWhereInput | Prisma.DeckScalarWhereInput[]
+  OR?: Prisma.DeckScalarWhereInput[]
+  NOT?: Prisma.DeckScalarWhereInput | Prisma.DeckScalarWhereInput[]
+  id?: Prisma.StringFilter<"Deck"> | string
+  name?: Prisma.StringFilter<"Deck"> | string
+  userId?: Prisma.StringNullableFilter<"Deck"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
+}
+
 export type DeckCreateWithoutBuildsInput = {
   id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutDecksInput
 }
 
 export type DeckUncheckedCreateWithoutBuildsInput = {
   id?: string
   name: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -344,9 +474,41 @@ export type DeckUpdateWithoutBuildsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutDecksNestedInput
 }
 
 export type DeckUncheckedUpdateWithoutBuildsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DeckCreateManyUserInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DeckUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.DeckBuildUpdateManyWithoutDeckNestedInput
+}
+
+export type DeckUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.DeckBuildUncheckedUpdateManyWithoutDeckNestedInput
+}
+
+export type DeckUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -387,8 +549,10 @@ export type DeckCountOutputTypeCountBuildsArgs<ExtArgs extends runtime.Types.Ext
 export type DeckSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
   builds?: boolean | Prisma.Deck$buildsArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["deck"]>
@@ -396,40 +560,52 @@ export type DeckSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type DeckSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
 }, ExtArgs["result"]["deck"]>
 
 export type DeckSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
 }, ExtArgs["result"]["deck"]>
 
 export type DeckSelectScalar = {
   id?: boolean
   name?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DeckOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["deck"]>
+export type DeckOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["deck"]>
 export type DeckInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
   builds?: boolean | Prisma.Deck$buildsArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type DeckIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type DeckIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DeckIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
+}
+export type DeckIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Deck$userArgs<ExtArgs>
+}
 
 export type $DeckPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Deck"
   objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
     builds: Prisma.$DeckBuildPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    userId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["deck"]>
@@ -826,6 +1002,7 @@ readonly fields: DeckFieldRefs;
  */
 export interface Prisma__DeckClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.Deck$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   builds<T extends Prisma.Deck$buildsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$buildsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -858,6 +1035,7 @@ export interface Prisma__DeckClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface DeckFieldRefs {
   readonly id: Prisma.FieldRef<"Deck", 'String'>
   readonly name: Prisma.FieldRef<"Deck", 'String'>
+  readonly userId: Prisma.FieldRef<"Deck", 'String'>
   readonly createdAt: Prisma.FieldRef<"Deck", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Deck", 'DateTime'>
 }
@@ -1107,6 +1285,10 @@ export type DeckCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Decks.
    */
   data: Prisma.DeckCreateManyInput | Prisma.DeckCreateManyInput[]
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeckIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1177,6 +1359,10 @@ export type DeckUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Decks to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeckIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1243,6 +1429,25 @@ export type DeckDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Decks to delete.
    */
   limit?: number
+}
+
+/**
+ * Deck.user
+ */
+export type Deck$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

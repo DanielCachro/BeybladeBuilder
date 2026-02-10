@@ -51,6 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  User: 'User',
+  UserPart: 'UserPart',
   Part: 'Part',
   FreeBuild: 'FreeBuild',
   Deck: 'Deck',
@@ -70,13 +72,32 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserPartScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  partId: 'partId',
+  quantity: 'quantity',
+  fakeQuantity: 'fakeQuantity'
+} as const
+
+export type UserPartScalarFieldEnum = (typeof UserPartScalarFieldEnum)[keyof typeof UserPartScalarFieldEnum]
+
+
 export const PartScalarFieldEnum = {
   id: 'id',
   name: 'name',
   type: 'type',
-  isFake: 'isFake',
   image: 'image',
-  quantity: 'quantity',
   stats: 'stats',
   hasIntegratedBit: 'hasIntegratedBit',
   isCX: 'isCX',
@@ -90,6 +111,7 @@ export type PartScalarFieldEnum = (typeof PartScalarFieldEnum)[keyof typeof Part
 export const FreeBuildScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  userId: 'userId',
   bladeId: 'bladeId',
   ratchetId: 'ratchetId',
   bitId: 'bitId',
@@ -105,6 +127,7 @@ export type FreeBuildScalarFieldEnum = (typeof FreeBuildScalarFieldEnum)[keyof t
 export const DeckScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -24,7 +24,10 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 	const missingParts: string[] = []
 	const lowStockParts: string[] = []
 
-	const checkStock = (part: {id: string; name: string; quantity: number} | null | undefined, type: string) => {
+	const checkStock = (
+		part: {id: string; name: string; quantity: number; fakeQuantity: number} | null | undefined,
+		type: string,
+	) => {
 		if (!part) {
 			missingParts.push(type)
 			return
@@ -33,11 +36,12 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 		// Calculate total used in this deck vs quantity owned
 		// If usageMap is provided, use it. Otherwise fall back to simple quantity check (for safety)
 		const usedInDeck = usageMap ? usageMap.get(part.id) || 0 : 1
+		const totalOwned = part.quantity + (part.fakeQuantity || 0)
 
 		// If we use more than we have (remaining < 0), or we have 0 or less to start with
 		// Ideally: quantity >= usedInDeck
-		if (part.quantity < usedInDeck || part.quantity <= 0) {
-			lowStockParts.push(`${type} (${part.quantity} owned, ${usedInDeck} used)`)
+		if (totalOwned < usedInDeck || totalOwned <= 0) {
+			lowStockParts.push(`${type} (${totalOwned} owned, ${usedInDeck} used)`)
 		}
 	}
 
@@ -55,8 +59,9 @@ function getBuildStatus(build: DeckWithRelations['builds'][number], usageMap?: M
 	// Assist check
 	if (build.assistBlade) {
 		const usedInDeck = usageMap ? usageMap.get(build.assistBlade.id) || 0 : 1
-		if (build.assistBlade.quantity < usedInDeck || build.assistBlade.quantity <= 0) {
-			lowStockParts.push(`Assist (${build.assistBlade.quantity} owned, ${usedInDeck} used)`)
+		const totalOwned = build.assistBlade.quantity + (build.assistBlade.fakeQuantity || 0)
+		if (totalOwned < usedInDeck || totalOwned <= 0) {
+			lowStockParts.push(`Assist (${totalOwned} owned, ${usedInDeck} used)`)
 		}
 	}
 
@@ -207,9 +212,8 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	}
 
 	const getAvailableCount = (part: PartWithUsage) => {
-		// Total Owned (Originals only) - Used in CURRENT DECK draft
+		// Total Owned - Used in CURRENT DECK draft
 		// Ignores FreeBuilds as requested
-		if (part.isFake) return 0 // Should be filtered out anyway
 
 		let usedInDeck = 0
 		let usedInOtherSlots = 0
@@ -235,7 +239,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			return 0
 		}
 
-		return part.quantity - usedInDeck
+		return part.quantity + part.fakeQuantity - usedInDeck
 	}
 
 	const handleSave = async () => {
@@ -271,25 +275,13 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			}
 		}
 
-		// Map to simple ID structure for action
-		const buildsData = currentBuilds.map(b => ({
-			bladeId: b.blade?.id || null,
-			ratchetId: b.ratchet?.id || null,
-			bitId: b.bit?.id || null,
-			assistBladeId: b.assistBlade?.id || null,
-			lockChipId: b.lockChip?.id || null,
-		}))
-
 		if (editingId) {
 			// Edit existing deck
-			await updateDeck(editingId, {
-				name: deckName,
-				builds: buildsData,
-			})
+			await updateDeck(editingId, deckName, currentBuilds)
 			setEditingId(null)
 		} else {
 			// Create new deck
-			await saveDeck(deckName, buildsData)
+			await saveDeck(deckName, currentBuilds)
 		}
 
 		setIsCreating(false)
@@ -307,9 +299,6 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			onConfirm: async () => await deleteDeck(id),
 		})
 	}
-
-	// Filter parts to only originals for the picker
-	const originalParts = parts.filter(p => !p.isFake)
 
 	return (
 		<div className='space-y-8'>
@@ -552,12 +541,11 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 			{activeSlot && (
 				<PartPicker
 					type={activeSlot.partType}
-					parts={originalParts}
+					parts={parts}
 					search=''
 					onSelect={handleSelectPart}
 					onClose={() => setActiveSlot(null)}
 					getAvailableCount={getAvailableCount}
-					allowFakes={false}
 				/>
 			)}
 		</div>

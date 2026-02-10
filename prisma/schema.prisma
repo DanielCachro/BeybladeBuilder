@@ -10,13 +10,38 @@ datasource db {
   provider = "sqlite"
 }
 
+model User {
+  id        String   @id // Maps to Supabase Auth ID
+  email     String   @unique
+  
+  inventory UserPart[]
+  decks     Deck[]
+  freeBuilds FreeBuild[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserPart {
+  id       String @id @default(cuid())
+  userId   String
+  partId   String
+  quantity Int    @default(0) // Quantity of "Real" parts
+  fakeQuantity Int @default(0) // Quantity of "Fake" parts
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  part Part @relation(fields: [partId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, partId])
+}
+
 model Part {
   id        String   @id @default(cuid())
   name      String
   type      String   // "BLADE", "RATCHET", "BIT", "ASSIST_BLADE"
-  isFake    Boolean  @default(false)
+  // Removed isFake
+  // Removed quantity (it was global stock)
   image     String?  // Optional image URL/path
-  quantity  Int      @default(0)
   stats     String?  // Copied from JSON ("ATK:10, ...")
   hasIntegratedBit Boolean @default(false)
   
@@ -25,6 +50,8 @@ model Part {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  userParts UserPart[]
 
   // Usage in Free Builds
   freeBuildBlades       FreeBuild[] @relation("FreeBuildBlade")
@@ -39,11 +66,16 @@ model Part {
   deckBuildBits         DeckBuild[] @relation("DeckBuildBit")
   deckBuildAssistBlades DeckBuild[] @relation("DeckBuildAssistBlade")
   deckBuildLockChips    DeckBuild[] @relation("DeckBuildLockChip")
+  
+  @@unique([name, type, isCX]) // Ensure uniqueness since we don't distinguish by Fake anymore
 }
 
 model FreeBuild {
   id String @id @default(cuid())
   name String
+
+  userId String?
+  user   User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   bladeId String?
   blade   Part?   @relation("FreeBuildBlade", fields: [bladeId], references: [id], onDelete: SetNull)
@@ -68,6 +100,9 @@ model Deck {
   id String @id @default(cuid())
   name String
   
+  userId String?
+  user   User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   builds DeckBuild[]
 
   createdAt DateTime @default(now())
@@ -80,7 +115,7 @@ model DeckBuild {
   deckId String
   deck   Deck   @relation(fields: [deckId], references: [id], onDelete: Cascade)
 
-  // In a deck, we only allow ORIGINAL parts (isFake: false) - enforced by application logic
+  // In a deck, we usually use real parts.
   bladeId String?
   blade   Part?   @relation("DeckBuildBlade", fields: [bladeId], references: [id], onDelete: SetNull)
 

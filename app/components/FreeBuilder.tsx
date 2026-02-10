@@ -432,7 +432,6 @@ function BuildSlot({
 	label: string
 	part?: {
 		name: string
-		isFake: boolean
 		image?: string | null
 	} | null
 	icon: React.ReactNode
@@ -462,10 +461,6 @@ function BuildSlot({
 				{part ? (
 					<>
 						<div className='font-bold text-white text-sm line-clamp-2'>{part.name}</div>
-						<div
-							className={`text-[10px] mt-1 px-1.5 rounded ${part.isFake ? 'bg-red-900/50 text-red-200' : 'bg-blue-900/50 text-blue-200'}`}>
-							{part.isFake ? 'COUNTERFEIT' : 'ORIGINAL'}
-						</div>
 					</>
 				) : (
 					<div className='text-slate-600 text-sm'>Select</div>

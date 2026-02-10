@@ -8,53 +8,32 @@ import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
 import SearchBar from './SearchBar'
 import {parseStats} from '@/utils/stats'
 
-// Helper to group genuine and fake parts together
-type GroupedPart = {
-	original: PartWithUsage
-	fake?: PartWithUsage
-}
-
 export default function Inventory({parts}: {parts: PartWithUsage[]}) {
-	// Group logic: Start with all Genuine parts.
-	// Then attach Fakes to them if they exist.
-	// If a Fake exists without a Genuine counterpart (unlikely in this seeded data, but possible), we might miss it if we only map Genuine.
-	// But since we are primarily driving from seeded Data, assuming Genuine exists is safe for now.
-
-	// Better strategy:
-	const genuine = parts.filter(p => !p.isFake)
-	const fakesMap = new Map(parts.filter(p => p.isFake).map(p => [`${p.name}-${p.type}`, p]))
-
-	// Create combined list
-	const combined: GroupedPart[] = genuine.map(g => ({
-		original: g,
-		fake: fakesMap.get(`${g.name}-${g.type}`),
-	}))
-
 	return (
 		<div className='space-y-8'>
 			<div className='flex justify-between items-center'>
 				<h2 className='text-3xl font-bold text-white'>Inventory</h2>
 			</div>
 
-			<InventorySection parts={combined} />
+			<InventorySection parts={parts} />
 		</div>
 	)
 }
 
-function InventorySection({parts}: {parts: GroupedPart[]}) {
+function InventorySection({parts}: {parts: PartWithUsage[]}) {
 	const [search, setSearch] = useState('')
 
 	if (parts.length === 0) return null
 
-	const filteredParts = parts.filter(p => p.original.name.toLowerCase().includes(search.toLowerCase()))
-	const sortByName = (a: GroupedPart, b: GroupedPart) => a.original.name.localeCompare(b.original.name)
+	const filteredParts = parts.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
+	const sortByName = (a: PartWithUsage, b: PartWithUsage) => a.name.localeCompare(b.name)
 
 	const grouped = {
-		BLADE: filteredParts.filter(p => p.original.type === 'BLADE').sort(sortByName),
-		ASSIST_BLADE: filteredParts.filter(p => p.original.type === 'ASSIST_BLADE').sort(sortByName),
-		RATCHET: filteredParts.filter(p => p.original.type === 'RATCHET').sort(sortByName),
-		BIT: filteredParts.filter(p => p.original.type === 'BIT').sort(sortByName),
-		LOCK_CHIP: filteredParts.filter(p => p.original.type === 'LOCK_CHIP').sort(sortByName),
+		BLADE: filteredParts.filter(p => p.type === 'BLADE').sort(sortByName),
+		ASSIST_BLADE: filteredParts.filter(p => p.type === 'ASSIST_BLADE').sort(sortByName),
+		RATCHET: filteredParts.filter(p => p.type === 'RATCHET').sort(sortByName),
+		BIT: filteredParts.filter(p => p.type === 'BIT').sort(sortByName),
+		LOCK_CHIP: filteredParts.filter(p => p.type === 'LOCK_CHIP').sort(sortByName),
 	}
 
 	const validGroups = Object.entries(grouped).filter(([, items]) => items.length > 0)
@@ -82,7 +61,7 @@ function InventorySection({parts}: {parts: GroupedPart[]}) {
 	)
 }
 
-function LazyInventoryGroup({items, startVisible = false}: {items: GroupedPart[]; startVisible?: boolean}) {
+function LazyInventoryGroup({items, startVisible = false}: {items: PartWithUsage[]; startVisible?: boolean}) {
 	const [visibleCount, setVisibleCount] = useState(startVisible ? 20 : 0)
 	const observerTarget = useRef<HTMLDivElement>(null)
 
@@ -109,7 +88,7 @@ function LazyInventoryGroup({items, startVisible = false}: {items: GroupedPart[]
 		<>
 			<div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4'>
 				{visibleItems.map(item => (
-					<PartCard key={item.original.id} item={item} />
+					<PartCard key={item.id} item={item} />
 				))}
 			</div>
 			{visibleCount < items.length && (
@@ -121,11 +100,9 @@ function LazyInventoryGroup({items, startVisible = false}: {items: GroupedPart[]
 	)
 }
 
-function PartCard({item}: {item: GroupedPart}) {
-	const {original, fake} = item
-
-	const [qtyReal, setQtyReal] = useState(original.quantity)
-	const [qtyFake, setQtyFake] = useState(fake?.quantity || 0)
+function PartCard({item}: {item: PartWithUsage}) {
+	const [qtyReal, setQtyReal] = useState(item.quantity)
+	const [qtyFake, setQtyFake] = useState(item.fakeQuantity)
 
 	const [isUpdatingReal, setIsUpdatingReal] = useState(false)
 	const [isUpdatingFake, setIsUpdatingFake] = useState(false)
@@ -134,7 +111,7 @@ function PartCard({item}: {item: GroupedPart}) {
 		if (newQty < 0) return
 		setQtyReal(newQty)
 		setIsUpdatingReal(true)
-		await updatePart(original.id, {quantity: newQty})
+		await updatePart(item.id, {quantity: newQty})
 		setIsUpdatingReal(false)
 	}
 
@@ -142,19 +119,21 @@ function PartCard({item}: {item: GroupedPart}) {
 		if (newQty < 0) return
 		setQtyFake(newQty)
 		setIsUpdatingFake(true)
-		await updateFakeStock(original.id, newQty)
+		await updateFakeStock(item.id, newQty)
 		setIsUpdatingFake(false)
 	}
 
 	const totalOwned = qtyReal + qtyFake
 	const isActive = totalOwned > 0
 
-	const isRealShort = original.usedInFreeBuilds > qtyReal
-	const isFakeShort = (fake?.usedInFreeBuilds || 0) > qtyFake
-	const isAnyShort = isRealShort || isFakeShort
+	// Shortage logic: Total Used vs Total Owned
+	// Effectively required = Max(Deck Requirement, Free Build Requirement)
+	// Since decks are containerized (non-additive between decks) and free builds are independent
+	const required = Math.max(item.usedInFreeBuilds, item.usedInDecks)
+	const isShort = required > totalOwned
 
 	// Parse Stats
-	const stats = parseStats(original.stats)
+	const stats = parseStats(item.stats)
 
 	const renderMiniStat = (label: string, value?: number) => {
 		if (value === undefined) return null
@@ -173,28 +152,28 @@ function PartCard({item}: {item: GroupedPart}) {
 			animate={{opacity: 1, scale: 1}}
 			className={`p-4 rounded-xl border relative group transition-all duration-200 
                 ${
-									isAnyShort
+									isShort
 										? 'bg-red-950/20 border-red-500/50'
 										: isActive
 											? 'bg-slate-800 border-slate-700 hover:border-blue-500/50'
 											: 'bg-slate-900/50 border-slate-800 opacity-60 hover:opacity-100 hover:bg-slate-800'
 								}`}>
-			{isAnyShort && (
+			{isShort && (
 				<div className='absolute -top-2 -right-2 bg-red-600 text-white rounded-full p-1 shadow-lg z-10'>
 					<AlertCircle size={14} />
 				</div>
 			)}
 			{/* Image */}
-			{original.image && (
+			{item.image && (
 				<div className='mb-3 h-24 w-full flex items-center justify-center bg-slate-950/30 rounded-lg overflow-hidden relative'>
 					<Image
-						src={original.image}
-						alt={original.name}
+						src={item.image}
+						alt={item.name}
 						fill
 						sizes='(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw'
 						className='object-contain p-2'
 					/>
-					{original.isCX && (
+					{item.isCX && (
 						<span className='absolute top-1 right-1 text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-purple-900 text-purple-100 border border-purple-500 z-10'>
 							CX
 						</span>
@@ -203,10 +182,10 @@ function PartCard({item}: {item: GroupedPart}) {
 			)}
 			<div className='mb-2'>
 				<div className='text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-0.5'>
-					{original.type.replace('_', ' ')}
+					{item.type.replace('_', ' ')}
 				</div>
-				<h4 className='font-bold text-sm text-white truncate text-ellipsis' title={original.name}>
-					{original.name}
+				<h4 className='font-bold text-sm text-white truncate text-ellipsis' title={item.name}>
+					{item.name}
 				</h4>
 			</div>
 
@@ -224,9 +203,7 @@ function PartCard({item}: {item: GroupedPart}) {
 			<div className='space-y-2 mt-3'>
 				{/* Genuine Controls */}
 				<div className='flex items-center justify-between gap-4'>
-					<span className={`text-[10px] font-bold w-16 ${isRealShort ? 'text-red-500' : 'text-blue-300'}`}>
-						ORIGINAL
-					</span>
+					<span className={`text-[10px] font-bold w-16 text-blue-300`}>ORIGINAL</span>
 					<div className='flex items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
 						<button
 							onClick={() => updateReal(qtyReal - 1)}
@@ -245,9 +222,7 @@ function PartCard({item}: {item: GroupedPart}) {
 
 				{/* Fake Controls */}
 				<div className='flex items-center justify-between gap-4'>
-					<span className={`text-[10px] font-bold w-16 ${isFakeShort ? 'text-red-500 animate-pulse' : 'text-red-300'}`}>
-						COUNTERFEIT
-					</span>
+					<span className={`text-[10px] font-bold w-16 text-red-300`}>COUNTERFEIT</span>
 					<div className='flex items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
 						<button
 							onClick={() => updateFake(qtyFake - 1)}
@@ -265,9 +240,8 @@ function PartCard({item}: {item: GroupedPart}) {
 				</div>
 			</div>
 			<div className='flex justify-between items-center mt-2 h-3'>
-				<div className='text-[10px] text-slate-400'>
-					Used: {original.usedInFreeBuilds}
-					{(fake?.usedInFreeBuilds || 0) > 0 && ` + ${fake?.usedInFreeBuilds} counterfeit`}
+				<div className={`text-[10px] ${isShort ? 'text-red-400 font-bold' : 'text-slate-400'}`}>
+					Used: {item.usedInFreeBuilds} {isShort && `(Short by ${item.usedInFreeBuilds - totalOwned})`}
 				</div>
 				{(isUpdatingReal || isUpdatingFake) && <div className='text-[10px] text-blue-500 animate-pulse'>...</div>}
 			</div>

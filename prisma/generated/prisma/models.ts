@@ -8,6 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User'
+export type * from './models/UserPart'
 export type * from './models/Part'
 export type * from './models/FreeBuild'
 export type * from './models/Deck'
