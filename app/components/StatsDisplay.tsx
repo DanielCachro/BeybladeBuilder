@@ -1,6 +1,6 @@
 'use client'
 
-import {Stats} from '../utils/stats'
+import {Stats} from '@/utils/stats'
 import {motion} from 'framer-motion'
 
 interface StatsDisplayProps {

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	// --- DODAJ TO TUTAJ ---
-	metadataBase: new URL('https://beyblade-builder.vercel.app'),
+	metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
 	// ----------------------
 
 	title: 'Beyblade X Builder - Deck & Inventory Tracker',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: 'website',
 		locale: 'en_US',
-		url: 'https://beyblade-builder.vercel.app',
+		url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
 		title: 'Beyblade X Builder - Deck & Inventory Tracker',
 		description:
 			'Build, track, and optimize your Beyblade X collection. Create tournament decks, manage your inventory, and check part availability.',

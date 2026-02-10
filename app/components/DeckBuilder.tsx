@@ -8,7 +8,7 @@ import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
 import AlertDialog, {AlertType} from './AlertDialog'
-import {calculateBuildStats} from '../utils/stats'
+import {calculateBuildStats} from '@/utils/stats'
 import StatsDisplay from './StatsDisplay'
 
 type DeckWithRelations = Awaited<ReturnType<typeof import('../actions').getDecks>>[number]

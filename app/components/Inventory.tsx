@@ -6,7 +6,7 @@ import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
 import {updatePart, updateFakeStock, PartWithUsage} from '../actions'
 import SearchBar from './SearchBar'
-import {parseStats} from '../utils/stats'
+import {parseStats} from '@/utils/stats'
 
 // Helper to group genuine and fake parts together
 type GroupedPart = {

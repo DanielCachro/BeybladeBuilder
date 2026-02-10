@@ -11,6 +11,8 @@
 	"dependencies": {
 		"@prisma/adapter-better-sqlite3": "^7.3.0",
 		"@prisma/client": "^7.3.0",
+		"@supabase/ssr": "^0.8.0",
+		"@supabase/supabase-js": "^2.95.3",
 		"button": "^1.1.1",
 		"clsx": "^2.1.1",
 		"dotenv": "^17.2.4",

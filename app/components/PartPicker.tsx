@@ -7,7 +7,7 @@ import {useState, useEffect, useRef} from 'react'
 import {PartWithUsage, ensureFakePart} from '../actions'
 import SearchBar from './SearchBar'
 import AlertDialog, {AlertType} from './AlertDialog'
-import {parseStats} from '../utils/stats'
+import {parseStats} from '@/utils/stats'
 
 type PartPickerProps = {
 	parts: PartWithUsage[]
