@@ -102,7 +102,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	const [isCreating, setIsCreating] = useState(false)
 	const [editingId, setEditingId] = useState<string | null>(null)
 	const [deckName, setDeckName] = useState('')
-	const [buildCount, setBuildCount] = useState<3 | 4>(3)
+	const [buildCount, setBuildCount] = useState<number>(3)
 
 	// Array of builds in the current deck being drafted
 	// Using explicit slots
@@ -137,7 +137,7 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 	const startEdit = (deck: DeckWithRelations) => {
 		setEditingId(deck.id)
 		setDeckName(deck.name)
-		setBuildCount(deck.builds.length as 3 | 4)
+		setBuildCount(deck.builds.length)
 		setCurrentBuilds(
 			deck.builds.map(b => ({
 				blade: b.blade as PartWithUsage | null,
@@ -149,12 +149,19 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 		)
 	}
 
-	const handleBuildCountChange = (count: 3 | 4) => {
+	const handleBuildCountChange = (count: number) => {
+		// Clamp between 3 and 6
+		if (count < 3 || count > 6) return
+
 		setBuildCount(count)
-		if (count === 3 && currentBuilds.length > 3) {
-			setCurrentBuilds(currentBuilds.slice(0, 3))
-		} else if (count === 4 && currentBuilds.length < 4) {
-			setCurrentBuilds([...currentBuilds, {}])
+
+		if (count > currentBuilds.length) {
+			// Add slots
+			const addedCount = count - currentBuilds.length
+			setCurrentBuilds([...currentBuilds, ...Array(addedCount).fill({} as any)])
+		} else if (count < currentBuilds.length) {
+			// Remove slots (from the end)
+			setCurrentBuilds(currentBuilds.slice(0, count))
 		}
 	}
 
@@ -348,16 +355,16 @@ export default function DeckBuilder({parts, decks}: {parts: PartWithUsage[]; dec
 								<div className='hidden'>Debug Blade Stats: {currentBuilds[0].blade.stats}</div>
 							)}
 							<div className='bg-slate-800 p-1 rounded-lg flex gap-1 h-10.5'>
-								<button
-									onClick={() => handleBuildCountChange(3)}
-									className={`px-4 rounded font-bold transition-all ${buildCount === 3 ? 'bg-yellow-600 text-black' : 'text-slate-400 hover:text-white'}`}>
-									3 Beys
-								</button>
-								<button
-									onClick={() => handleBuildCountChange(4)}
-									className={`px-4 rounded font-bold transition-all ${buildCount === 4 ? 'bg-yellow-600 text-black' : 'text-slate-400 hover:text-white'}`}>
-									4 Beys
-								</button>
+								{[3, 4, 5, 6].map(count => (
+									<button
+										key={count}
+										onClick={() => handleBuildCountChange(count)}
+										className={`px-3 md:px-4 rounded font-bold transition-all ${
+											buildCount === count ? 'bg-yellow-600 text-black' : 'text-slate-400 hover:text-white'
+										}`}>
+										{count}
+									</button>
+								))}
 							</div>
 						</div>
 
