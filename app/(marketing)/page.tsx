@@ -1,19 +1,17 @@
-import Link from 'next/link'
+import {Features} from './_components/Features'
+import {Footer} from './_components/Footer'
+import {ComboDisplay} from './_components/ComboDisplay'
+import {Hero} from './_components/Hero'
+import {Navbar} from './_components/Navbar'
 
 export default function LandingPage() {
 	return (
-		<main className='min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-100 p-4 font-sans'>
-			<div className='max-w-2xl text-center space-y-8'>
-				<h1 className='text-4xl font-bold'>Beyblade X Builder</h1>
-				<p className='text-xl text-slate-300'>
-					Manage your inventory, create builds, and track your decks with the ultimate Beyblade X companion app.
-				</p>
-				<Link
-					href='/auth/login'
-					className='inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg transition-colors'>
-					Login
-				</Link>
-			</div>
+		<main className='min-h-screen bg-[#0B0E14] text-gray-200 selection:bg-[#155dfc]/30 selection:text-white font-sans'>
+			<Navbar />
+			<Hero />
+			<Features />
+			<ComboDisplay />
+			<Footer />
 		</main>
 	)
 }
