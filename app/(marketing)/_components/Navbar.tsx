@@ -18,13 +18,10 @@ export const Navbar = () => {
 					</Link>
 				</div>
 				<div className='flex items-center gap-6'>
-					<Link href='/auth/login' className='text-sm font-medium text-gray-400 hover:text-white transition-colors'>
-						Log In
-					</Link>
 					<Link
 						href='/auth/login'
 						className='px-4 py-2 text-sm font-bold text-white bg-[#155dfc] rounded hover:bg-[#155dfc]/90 transition-all shadow-[0_0_15px_rgba(21,93,252,0.3)] hover:shadow-[0_0_25px_rgba(21,93,252,0.5)]'>
-						Get Started
+						Let It Rip!
 					</Link>
 				</div>
 			</div>

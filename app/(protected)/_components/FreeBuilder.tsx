@@ -3,7 +3,7 @@
 import {useState} from 'react'
 import {motion, AnimatePresence} from 'framer-motion'
 import {Plus, X, Trash, Edit2, Shield, Hexagon, Circle} from 'lucide-react'
-import {PartWithUsage, createFreeBuild, deleteFreeBuild} from '../actions'
+import {PartWithUsage, createFreeBuild, deleteFreeBuild} from '../../actions'
 import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
@@ -11,7 +11,7 @@ import AlertDialog, {AlertType} from './AlertDialog'
 import {calculateBuildStats} from '@/utils/stats'
 import StatsDisplay from './StatsDisplay'
 
-type FreeBuildWithRelations = Awaited<ReturnType<typeof import('../actions').getFreeBuilds>>[number]
+type FreeBuildWithRelations = Awaited<ReturnType<typeof import('../../actions').getFreeBuilds>>[number]
 
 // Helper to check if a ratchet has an integrated bit (robust check)
 function isRatchetIntegrated(ratchet: {hasIntegratedBit: boolean; name: string} | null | undefined) {
@@ -163,7 +163,7 @@ export default function FreeBuilder({parts, builds}: {parts: PartWithUsage[]; bu
 
 		if (editingId) {
 			// Edit existing build
-			const {updateFreeBuild} = await import('../actions')
+			const {updateFreeBuild} = await import('../../actions')
 			await updateFreeBuild(editingId, {
 				name: newBuild.name,
 				bladeId: newBuild.blade?.id || null,

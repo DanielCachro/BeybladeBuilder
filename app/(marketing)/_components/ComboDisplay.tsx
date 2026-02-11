@@ -16,7 +16,7 @@ export const ComboDisplay = () => {
 							className='object-cover transition-transform duration-500 group-hover:scale-105'
 						/>
 					</div>
-					<div className='relative group rounded-xl overflow-hidden border border-white/5 bg-[#0B0E14] aspect-video translate-y-16'>
+					<div className='relative group rounded-xl overflow-hidden border border-white/5 bg-[#0B0E14] aspect-video md:translate-y-16'>
 						<Image
 							src={images[1]}
 							alt='Tournament Deck Construction'

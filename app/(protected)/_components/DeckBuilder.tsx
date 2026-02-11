@@ -3,7 +3,7 @@
 import {useState} from 'react'
 import {motion, AnimatePresence} from 'framer-motion'
 import {Trash, Trophy, Swords, Edit2, X} from 'lucide-react'
-import {PartWithUsage, saveDeck, updateDeck, deleteDeck} from '../actions'
+import {PartWithUsage, saveDeck, updateDeck, deleteDeck} from '../../actions'
 import PartPicker from './PartPicker'
 import PartTile from './PartTile'
 import {BuildStatusAlert, BuildStatusOverlay} from './BuildStatus'
@@ -11,7 +11,7 @@ import AlertDialog, {AlertType} from './AlertDialog'
 import {calculateBuildStats} from '@/utils/stats'
 import StatsDisplay from './StatsDisplay'
 
-type DeckWithRelations = Awaited<ReturnType<typeof import('../actions').getDecks>>[number]
+type DeckWithRelations = Awaited<ReturnType<typeof import('../../actions').getDecks>>[number]
 
 // Helper to check if a ratchet has an integrated bit (robust check)
 function isRatchetIntegrated(ratchet: {hasIntegratedBit: boolean; name: string} | null | undefined) {

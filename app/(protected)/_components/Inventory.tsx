@@ -4,7 +4,7 @@ import {useState, useRef, useEffect} from 'react'
 import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {Plus, Minus, AlertCircle} from 'lucide-react'
-import {updatePart, PartWithUsage} from '../actions'
+import {updatePart, PartWithUsage} from '../../actions'
 import SearchBar from './SearchBar'
 import {parseStats} from '@/utils/stats'
 
@@ -190,18 +190,18 @@ function PartCard({item}: {item: PartWithUsage}) {
 
 			{/* Controls Container */}
 			<div className='mt-3'>
-				<div className='flex items-center justify-between gap-4'>
+				<div className='flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4'>
 					<span className={`text-[10px] font-bold text-slate-500`}>IN STOCK</span>
-					<div className='flex items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
+					<div className='flex w-full items-center bg-slate-950/50 rounded border border-slate-800 flex-1 justify-between'>
 						<button
 							onClick={() => updateStock(qty - 1)}
 							disabled={qty <= 0}
 							className='p-1 text-slate-400 hover:text-white disabled:opacity-20 cursor-pointer'>
-							<Minus size={12} />
+							<Minus className='w-6 h-6 md:w-4 md:h-4' />
 						</button>
 						<span className={`text-xs font-bold ${qty > 0 ? 'text-white' : 'text-slate-600'}`}>{qty}</span>
 						<button onClick={() => updateStock(qty + 1)} className='p-1 text-slate-400 hover:text-white cursor-pointer'>
-							<Plus size={12} />
+							<Plus className='w-6 h-6 md:w-4 md:h-4' />
 						</button>
 					</div>
 				</div>

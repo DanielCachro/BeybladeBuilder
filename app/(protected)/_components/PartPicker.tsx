@@ -4,7 +4,7 @@
 import Image from 'next/image'
 import {motion} from 'framer-motion'
 import {useState, useEffect, useRef} from 'react'
-import {PartWithUsage} from '../actions'
+import {PartWithUsage} from '../../actions'
 import SearchBar from './SearchBar'
 import AlertDialog, {AlertType} from './AlertDialog'
 import {parseStats} from '@/utils/stats'
@@ -102,16 +102,16 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 				initial={{scale: 0.9, opacity: 0}}
 				animate={{scale: 1, opacity: 1}}
 				className='bg-slate-900 w-full max-w-5xl max-h-[85vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl shadow-black'>
-				<div className='p-4 border-b border-slate-700 flex justify-between items-center bg-slate-800 gap-4'>
-					<h3 className='text-xl font-bold text-white capitalize shrink-0'>
+				<div className='p-4 border-b border-slate-700 flex flex-wrap sm:flex-nowrap justify-between items-center bg-slate-800 gap-3 sm:gap-4'>
+					<h3 className='text-xl font-bold text-white capitalize shrink-0 order-1'>
 						Select {type.replace('_', ' ').toLowerCase()}
 					</h3>
-					<div className='flex-1 max-w-md'>
+					<div className='w-full sm:w-auto sm:flex-1 sm:max-w-md order-3 sm:order-2'>
 						<SearchBar value={searchQuery} onChange={handleSearchChange} />
 					</div>
 					<button
 						onClick={onClose}
-						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors cursor-pointer shrink-0'>
+						className='text-slate-400 hover:text-white px-3 py-1 rounded hover:bg-slate-700 transition-colors cursor-pointer shrink-0 order-2 sm:order-3'>
 						Close
 					</button>
 				</div>
@@ -127,18 +127,18 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 								key={part.id}
 								onClick={() => onSelect(part)}
 								className={`
-                  group relative flex flex-col min-h-64 rounded-xl overflow-hidden border border-slate-700 bg-slate-800/50 
+                  group relative flex flex-col min-h-64 h-full rounded-xl overflow-hidden border border-slate-700 bg-slate-800/50 
                   hover:border-blue-500 hover:bg-slate-800 transition-all shadow-lg text-left
                 `}>
 								{/* Part Image & Name Header */}
-								<div className='relative flex-1 p-3 flex flex-col items-center gap-2 w-full'>
+								<div className='relative flex-1 p-2 sm:p-3 flex flex-col items-center gap-2 w-full'>
 									{part.isCX && (
 										<span className='absolute top-2 right-2 z-10 text-[9px] font-black px-1.5 py-0.5 rounded bg-purple-600 text-white shadow-sm'>
 											CX
 										</span>
 									)}
 
-									<div className='relative w-full h-24 flex items-center justify-center bg-slate-900/30 rounded-lg'>
+									<div className='relative w-full h-20 sm:h-24 flex items-center justify-center bg-slate-900/30 rounded-lg shrink-0'>
 										{part.image ? (
 											/* eslint-disable-next-line @next/next/no-img-element */
 											<img
@@ -188,7 +188,9 @@ export default function PartPicker({parts, type, search, onSelect, onClose, getA
 
 								{/* Availability Footer */}
 								<div
-									className={`w-full p-2 border-t border-slate-700 bg-slate-900/50 flex flex-col items-center justify-center gap-1 ${isMissing ? 'opacity-75' : ''}`}>
+									className={`w-full p-2 border-t border-slate-700 bg-slate-900/50 flex flex-col items-center justify-center gap-1 shrink-0 ${
+										isMissing ? 'opacity-75' : ''
+									}`}>
 									<span className='text-[10px] text-slate-400 uppercase font-bold tracking-wider'>Available</span>
 									<div className='flex items-baseline gap-1'>
 										<span

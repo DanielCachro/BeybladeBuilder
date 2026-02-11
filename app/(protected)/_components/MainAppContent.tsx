@@ -6,12 +6,12 @@ import {Package, RefreshCw, Trophy, LogOut} from 'lucide-react'
 import Inventory from './Inventory'
 import FreeBuilder from './FreeBuilder'
 import DeckBuilder from './DeckBuilder'
-import {PartWithUsage} from '../actions'
+import {PartWithUsage} from '../../actions'
 
 type Props = {
 	initialParts: PartWithUsage[]
-	initialBuilds: Awaited<ReturnType<typeof import('../actions').getFreeBuilds>>
-	initialDecks: Awaited<ReturnType<typeof import('../actions').getDecks>>
+	initialBuilds: Awaited<ReturnType<typeof import('../../actions').getFreeBuilds>>
+	initialDecks: Awaited<ReturnType<typeof import('../../actions').getDecks>>
 }
 
 const TABS = [
@@ -25,14 +25,20 @@ export default function MainAppContent({initialParts, initialBuilds, initialDeck
 
 	return (
 		<div>
-			<div className='flex justify-center mb-8 relative'>
-				<div className='bg-slate-900 p-1 rounded-xl flex gap-1 shadow-xl shadow-black/20'>
+			<div className='flex items-center justify-between mb-8 relative'>
+				<div className='flex items-center justify-start flex-1 min-w-0'>
+					<div className='hidden sm:flex items-center gap-2 px-4 py-2 opacity-0 pointer-events-none'>
+						<LogOut size={20} />
+					</div>
+				</div>
+
+				<div className='bg-slate-900 p-1 rounded-xl flex gap-1 shadow-xl shadow-black/20 shrink-0'>
 					{TABS.map(tab => (
 						<button
 							key={tab.id}
 							onClick={() => setActiveTab(tab.id)}
 							className={`
-                relative px-6 py-3 rounded-lg flex items-center gap-2 font-medium transition-colors cursor-pointer
+                relative px-6 sm:px-6 py-3 rounded-lg flex items-center gap-2 font-medium transition-colors cursor-pointer
                 ${activeTab === tab.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'}
               `}>
 							{activeTab === tab.id && (
@@ -43,13 +49,14 @@ export default function MainAppContent({initialParts, initialBuilds, initialDeck
 								/>
 							)}
 							<span className='relative z-10 flex items-center gap-2'>
-								<tab.icon size={18} />
-								{tab.label}
+								<tab.icon className='w-5 h-5 sm:w-4.5 sm:h-4.5' />
+								<span className='hidden sm:inline'>{tab.label}</span>
 							</span>
 						</button>
 					))}
 				</div>
-				<div className='absolute right-0 top-1/2 -translate-y-1/2'>
+
+				<div className='flex items-center justify-end flex-1'>
 					<a
 						href='/auth/logout'
 						className='flex items-center gap-2 px-4 py-2 text-slate-400 hover:text-red-400 transition-colors bg-slate-900/50 hover:bg-slate-900 rounded-lg'
