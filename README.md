@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beyblade Builder
+
+> **⚠️ CAUTION**
+>
+> This application is 90% "vibe coded" (AI-generated). I am aware that the codebase might be messy or suboptimal. I plan to rewrite this code manually in the future.
+>
+> I wanted to build this app as quickly as possible, initially just for my own use, but I decided to share it with the community. I also wanted to test the capabilities of AI in creating a full application, hence the "vibe coding" approach. This is not my default practice, and I do not recommend it for production applications.
+
+Web application for building and optimizing Beyblade combinations.
+
+## Features
+
+- **Deck Builder**: Create and customize your Beyblade decks.
+- **Part Picker**: Select parts (Blades, Ratchets, Bits, Assist Blades and Lock Chips) to build your ultimate Beyblade.
+- **Stats Analysis**: View stats of your builds.
+- **Inventory**: Manage your collection of parts.
+
+## Tech Stack
+
+- **Framework**: Next.js 15
+- **Language**: TypeScript
+- **Database**: PostgreSQL (via Supabase)
+- **ORM**: Prisma
+- **Styling**: Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables for Supabase and Database connection.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Open [http://localhost:3000](http://localhost:3000) with your browser.
