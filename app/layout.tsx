@@ -1,3 +1,5 @@
+import AnalyticsWrapper from '@/app/AnalyticsWrapper'
+import CookieConsent from '@/app/CookieConsent'
 import type {Metadata} from 'next'
 import {Geist, Geist_Mono} from 'next/font/google'
 import './globals.css'
@@ -60,7 +62,11 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='en'>
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+				<AnalyticsWrapper />
+				{children}
+				<CookieConsent />
+			</body>
 		</html>
 	)
 }

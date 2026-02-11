@@ -8,13 +8,13 @@ export const Footer = () => {
 					&copy; {new Date().getFullYear()} Beyblade X Builder. All rights reserved.
 				</div>
 				<div className='flex gap-6 text-sm font-medium text-gray-400'>
-					<Link href='#' className='hover:text-[#155dfc] transition-colors'>
+					<Link href='/privacy' className='hover:text-[#155dfc] transition-colors'>
 						Privacy
 					</Link>
-					<Link href='#' className='hover:text-[#155dfc] transition-colors'>
+					<Link href='/terms' className='hover:text-[#155dfc] transition-colors'>
 						Terms
 					</Link>
-					<Link href='#' className='hover:text-[#155dfc] transition-colors'>
+					<Link href='/credits' className='hover:text-[#155dfc] transition-colors'>
 						Credits
 					</Link>
 				</div>

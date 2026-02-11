@@ -31,13 +31,6 @@ export const Hero = () => {
 					animate={{opacity: 1, x: 0}}
 					transition={{duration: 0.8, ease: 'easeOut'}}
 					className='text-center lg:text-left space-y-8'>
-					<div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#155dfc] text-xs font-bold tracking-wide uppercase'>
-						<span className='relative flex h-2 w-2'>
-							<span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-[#155dfc] opacity-75'></span>
-							<span className='relative inline-flex rounded-full h-2 w-2 bg-[#155dfc]'></span>
-						</span>
-						Let It Rip!
-					</div>
 					<h1 className='text-5xl md:text-7xl font-black text-white leading-[1.1] tracking-tight'>
 						Master the Arena. <br />
 						<span className='text-transparent bg-clip-text bg-linear-to-r from-[#155dfc] to-blue-500'>
