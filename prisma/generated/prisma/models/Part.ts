@@ -2709,6 +2709,7 @@ export type PartCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * The data used to create many Parts.
    */
   data: Prisma.PartCreateManyInput | Prisma.PartCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2727,6 +2728,7 @@ export type PartCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Parts.
    */
   data: Prisma.PartCreateManyInput | Prisma.PartCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

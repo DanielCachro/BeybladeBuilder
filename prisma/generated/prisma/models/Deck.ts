@@ -408,6 +408,7 @@ export type DeckCreateOrConnectWithoutUserInput = {
 
 export type DeckCreateManyUserInputEnvelope = {
   data: Prisma.DeckCreateManyUserInput | Prisma.DeckCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckUpsertWithWhereUniqueWithoutUserInput = {
@@ -1267,6 +1268,7 @@ export type DeckCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * The data used to create many Decks.
    */
   data: Prisma.DeckCreateManyInput | Prisma.DeckCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1285,6 +1287,7 @@ export type DeckCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Decks.
    */
   data: Prisma.DeckCreateManyInput | Prisma.DeckCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

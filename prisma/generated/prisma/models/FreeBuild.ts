@@ -720,6 +720,7 @@ export type FreeBuildCreateOrConnectWithoutUserInput = {
 
 export type FreeBuildCreateManyUserInputEnvelope = {
   data: Prisma.FreeBuildCreateManyUserInput | Prisma.FreeBuildCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildUpsertWithWhereUniqueWithoutUserInput = {
@@ -785,6 +786,7 @@ export type FreeBuildCreateOrConnectWithoutBladeInput = {
 
 export type FreeBuildCreateManyBladeInputEnvelope = {
   data: Prisma.FreeBuildCreateManyBladeInput | Prisma.FreeBuildCreateManyBladeInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildCreateWithoutRatchetInput = {
@@ -818,6 +820,7 @@ export type FreeBuildCreateOrConnectWithoutRatchetInput = {
 
 export type FreeBuildCreateManyRatchetInputEnvelope = {
   data: Prisma.FreeBuildCreateManyRatchetInput | Prisma.FreeBuildCreateManyRatchetInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildCreateWithoutBitInput = {
@@ -851,6 +854,7 @@ export type FreeBuildCreateOrConnectWithoutBitInput = {
 
 export type FreeBuildCreateManyBitInputEnvelope = {
   data: Prisma.FreeBuildCreateManyBitInput | Prisma.FreeBuildCreateManyBitInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildCreateWithoutAssistBladeInput = {
@@ -884,6 +888,7 @@ export type FreeBuildCreateOrConnectWithoutAssistBladeInput = {
 
 export type FreeBuildCreateManyAssistBladeInputEnvelope = {
   data: Prisma.FreeBuildCreateManyAssistBladeInput | Prisma.FreeBuildCreateManyAssistBladeInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildCreateWithoutLockChipInput = {
@@ -917,6 +922,7 @@ export type FreeBuildCreateOrConnectWithoutLockChipInput = {
 
 export type FreeBuildCreateManyLockChipInputEnvelope = {
   data: Prisma.FreeBuildCreateManyLockChipInput | Prisma.FreeBuildCreateManyLockChipInput[]
+  skipDuplicates?: boolean
 }
 
 export type FreeBuildUpsertWithWhereUniqueWithoutBladeInput = {
@@ -2074,6 +2080,7 @@ export type FreeBuildCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many FreeBuilds.
    */
   data: Prisma.FreeBuildCreateManyInput | Prisma.FreeBuildCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2092,6 +2099,7 @@ export type FreeBuildCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many FreeBuilds.
    */
   data: Prisma.FreeBuildCreateManyInput | Prisma.FreeBuildCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

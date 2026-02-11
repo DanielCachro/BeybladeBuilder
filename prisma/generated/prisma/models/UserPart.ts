@@ -458,6 +458,7 @@ export type UserPartCreateOrConnectWithoutUserInput = {
 
 export type UserPartCreateManyUserInputEnvelope = {
   data: Prisma.UserPartCreateManyUserInput | Prisma.UserPartCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type UserPartUpsertWithWhereUniqueWithoutUserInput = {
@@ -505,6 +506,7 @@ export type UserPartCreateOrConnectWithoutPartInput = {
 
 export type UserPartCreateManyPartInputEnvelope = {
   data: Prisma.UserPartCreateManyPartInput | Prisma.UserPartCreateManyPartInput[]
+  skipDuplicates?: boolean
 }
 
 export type UserPartUpsertWithWhereUniqueWithoutPartInput = {
@@ -1290,6 +1292,7 @@ export type UserPartCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many UserParts.
    */
   data: Prisma.UserPartCreateManyInput | Prisma.UserPartCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1308,6 +1311,7 @@ export type UserPartCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many UserParts.
    */
   data: Prisma.UserPartCreateManyInput | Prisma.UserPartCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

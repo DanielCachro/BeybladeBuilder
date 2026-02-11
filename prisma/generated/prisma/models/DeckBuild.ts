@@ -648,6 +648,7 @@ export type DeckBuildCreateOrConnectWithoutBladeInput = {
 
 export type DeckBuildCreateManyBladeInputEnvelope = {
   data: Prisma.DeckBuildCreateManyBladeInput | Prisma.DeckBuildCreateManyBladeInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildCreateWithoutRatchetInput = {
@@ -675,6 +676,7 @@ export type DeckBuildCreateOrConnectWithoutRatchetInput = {
 
 export type DeckBuildCreateManyRatchetInputEnvelope = {
   data: Prisma.DeckBuildCreateManyRatchetInput | Prisma.DeckBuildCreateManyRatchetInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildCreateWithoutBitInput = {
@@ -702,6 +704,7 @@ export type DeckBuildCreateOrConnectWithoutBitInput = {
 
 export type DeckBuildCreateManyBitInputEnvelope = {
   data: Prisma.DeckBuildCreateManyBitInput | Prisma.DeckBuildCreateManyBitInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildCreateWithoutAssistBladeInput = {
@@ -729,6 +732,7 @@ export type DeckBuildCreateOrConnectWithoutAssistBladeInput = {
 
 export type DeckBuildCreateManyAssistBladeInputEnvelope = {
   data: Prisma.DeckBuildCreateManyAssistBladeInput | Prisma.DeckBuildCreateManyAssistBladeInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildCreateWithoutLockChipInput = {
@@ -756,6 +760,7 @@ export type DeckBuildCreateOrConnectWithoutLockChipInput = {
 
 export type DeckBuildCreateManyLockChipInputEnvelope = {
   data: Prisma.DeckBuildCreateManyLockChipInput | Prisma.DeckBuildCreateManyLockChipInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildUpsertWithWhereUniqueWithoutBladeInput = {
@@ -876,6 +881,7 @@ export type DeckBuildCreateOrConnectWithoutDeckInput = {
 
 export type DeckBuildCreateManyDeckInputEnvelope = {
   data: Prisma.DeckBuildCreateManyDeckInput | Prisma.DeckBuildCreateManyDeckInput[]
+  skipDuplicates?: boolean
 }
 
 export type DeckBuildUpsertWithWhereUniqueWithoutDeckInput = {
@@ -1879,6 +1885,7 @@ export type DeckBuildCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many DeckBuilds.
    */
   data: Prisma.DeckBuildCreateManyInput | Prisma.DeckBuildCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1897,6 +1904,7 @@ export type DeckBuildCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many DeckBuilds.
    */
   data: Prisma.DeckBuildCreateManyInput | Prisma.DeckBuildCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
