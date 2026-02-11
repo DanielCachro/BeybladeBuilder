@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import {getParts, getFreeBuilds, getDecks} from './actions'
-import MainApp from './components/MainApp'
+import {getParts, getFreeBuilds, getDecks} from '@/app/actions'
+import MainApp from '@/app/components/MainApp'
 
 export const dynamic = 'force-dynamic'
 

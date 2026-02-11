@@ -2,7 +2,7 @@
 
 import {useState} from 'react'
 import {motion} from 'framer-motion'
-import {Package, RefreshCw, Trophy} from 'lucide-react'
+import {Package, RefreshCw, Trophy, LogOut} from 'lucide-react'
 import Inventory from './Inventory'
 import FreeBuilder from './FreeBuilder'
 import DeckBuilder from './DeckBuilder'
@@ -25,7 +25,7 @@ export default function MainAppContent({initialParts, initialBuilds, initialDeck
 
 	return (
 		<div>
-			<div className='flex justify-center mb-8'>
+			<div className='flex justify-center mb-8 relative'>
 				<div className='bg-slate-900 p-1 rounded-xl flex gap-1 shadow-xl shadow-black/20'>
 					{TABS.map(tab => (
 						<button
@@ -48,6 +48,14 @@ export default function MainAppContent({initialParts, initialBuilds, initialDeck
 							</span>
 						</button>
 					))}
+				</div>
+				<div className='absolute right-0 top-1/2 -translate-y-1/2'>
+					<a
+						href='/auth/logout'
+						className='flex items-center gap-2 px-4 py-2 text-slate-400 hover:text-red-400 transition-colors bg-slate-900/50 hover:bg-slate-900 rounded-lg'
+						title='Logout'>
+						<LogOut size={20} />
+					</a>
 				</div>
 			</div>
 

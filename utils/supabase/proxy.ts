@@ -37,10 +37,21 @@ export async function updateSession(request: NextRequest) {
 
 	const user = data?.claims
 
-	if (!user && !request.nextUrl.pathname.startsWith('/auth')) {
-		// no user, potentially respond by redirecting the user to the login page
+	const publicPaths = ['/auth', '/terms', '/credits', '/privacy']
+	const isPublicPath =
+		request.nextUrl.pathname === '/' || publicPaths.some(path => request.nextUrl.pathname.startsWith(path))
+
+	// If the user is not authenticated and tries to access a protected path, redirect them to the root path
+	if (!user && !isPublicPath) {
 		const url = request.nextUrl.clone()
-		url.pathname = '/auth/login'
+		url.pathname = '/'
+		return NextResponse.redirect(url)
+	}
+
+	// If the user is authenticated and tries to access the root path, redirect them to the dashboard
+	if (user && request.nextUrl.pathname === '/') {
+		const url = request.nextUrl.clone()
+		url.pathname = '/dashboard'
 		return NextResponse.redirect(url)
 	}
 
